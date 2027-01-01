@@ -6,7 +6,7 @@ import json
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
-from bushhog.lookups import Predicate
+from brush_hog.lookups import Predicate
 
 
 def iter_find_key(

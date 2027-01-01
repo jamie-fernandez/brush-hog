@@ -1,17 +1,17 @@
-# 🌿 Bushhog
+# 🌿 BrushHog
 
 *Zero-dependency, fluent Python 3.10+ queries for messy, deeply nested dictionaries and JSON payloads.*
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushhog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/bushhog/actions/workflows/ci.yml)
-[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/bushhog)
-[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/bushhog/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/bushhog/blob/main/pyproject.toml)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/brush-hog/actions/workflows/ci.yml)
+[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/brush-hog)
+[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/brush-hog/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/brush-hog/blob/main/pyproject.toml)
 [![Strict Mypy Typing](https://img.shields.io/badge/typing-strict%20mypy-2A6DB2)](https://mypy-lang.org/)
-[![MIT License](https://img.shields.io/github/license/jamie-fernandez/bushhog?color=blue)](https://github.com/jamie-fernandez/bushhog/blob/main/LICENSE)
+[![MIT License](https://img.shields.io/github/license/jamie-fernandez/brush-hog?color=blue)](https://github.com/jamie-fernandez/brush-hog/blob/main/LICENSE)
 
 ---
 
-## ✨ Why Bushhog?
+## ✨ Why BrushHog?
 
 - 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
 - ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
@@ -22,22 +22,22 @@
 ## 📦 Installation
 
 ```bash
-uv add bushhog
+uv add brush-hog
 ```
 
 Or with `pip`:
 
 ```bash
-pip install bushhog
+pip install brush-hog
 ```
 
 ## 🚀 Quick Start
 
 ```python
-from bushhog import BQ, Bushhog
+from brush_hog import BQ, BrushHog
 
 flagged_invoices = (
-    Bushhog(payload)
+    BrushHog(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
@@ -51,7 +51,7 @@ flagged_invoices = (
 ```
 
 !!! tip "Why `BQ`?"
-    Boolean expressions use `BQ` (Bushhog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
+    Boolean expressions use `BQ` (BrushHog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
 ## 🧭 Next Steps
 

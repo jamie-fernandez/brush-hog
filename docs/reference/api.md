@@ -1,13 +1,13 @@
 # API Reference
 
-## `Bushhog`
+## `BrushHog`
 
-::: bushhog.Bushhog
+::: brush_hog.BrushHog
 
 ## `BQ`
 
-::: bushhog.BQ
+::: brush_hog.BQ
 
 ## Exceptions
 
-::: bushhog.exceptions
+::: brush_hog.exceptions

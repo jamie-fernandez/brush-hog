@@ -1,21 +1,21 @@
-# Contributing to Bushhog
+# Contributing to BrushHog
 
-Thank you for contributing to `bushhog`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
+Thank you for contributing to `brush-hog`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
 
 ## Before You Start
 
 - **Bug reports and feature requests:** Open a GitHub issue with a minimal reproduction or use case before starting large changes.
 - **Security vulnerabilities:** Do not open a public issue. Follow [SECURITY.md](SECURITY.md) to report vulnerabilities privately.
-- **Zero-dependency rule:** `bushhog` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
+- **Zero-dependency rule:** `brush-hog` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
 
 ## Local Setup
 
-`bushhog` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
+`brush-hog` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
 
 1. Fork and clone the repository:
    ```bash
-   git clone git@github.com:<your-username>/bushhog.git
-   cd bushhog
+   git clone git@github.com:<your-username>/brush-hog.git
+   cd brush-hog
    ```
 2. Install development dependencies:
    ```bash

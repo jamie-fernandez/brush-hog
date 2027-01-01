@@ -9,15 +9,15 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from bushhog.exceptions import MultipleResultsError, NotFoundError
-from bushhog.lookups import (
+from brush_hog.exceptions import MultipleResultsError, NotFoundError
+from brush_hog.lookups import (
     MISSING,
     Predicate,
     build_predicate,
     parse_field_path,
     resolve_path,
 )
-from bushhog.traversal import (
+from brush_hog.traversal import (
     dedupe_key,
     iter_find_key,
     iter_find_nodes,
@@ -37,10 +37,10 @@ def _make_extractor(key: KeyExtractor) -> Callable[[Any], Any]:
     return lambda item: resolve_path(item, path)
 
 
-class Bushhog:
+class BrushHog:
     """Fluent, immutable, lazy query pipeline for nested dicts and JSON structures.
 
-    Every chaining method returns a new `Bushhog` instance without mutating the
+    Every chaining method returns a new `BrushHog` instance without mutating the
     parent query or eagerly evaluating the data. Terminal methods (`.all()`,
     `.first()`, `.one()`, `.count()`, `.exists()`, etc.) execute the pipeline
     and short-circuit whenever possible.
@@ -59,19 +59,19 @@ class Bushhog:
     # ------------------------------------------------------------------
 
     @classmethod
-    def from_json(cls, raw: str | bytes | bytearray) -> Bushhog:
-        """Create a `Bushhog` query from a JSON string or bytes."""
+    def from_json(cls, raw: str | bytes | bytearray) -> BrushHog:
+        """Create a `BrushHog` query from a JSON string or bytes."""
         return cls(json.loads(raw))
 
     @classmethod
-    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> Bushhog:
-        """Create a `Bushhog` query by loading a JSON file from disk."""
+    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> BrushHog:
+        """Create a `BrushHog` query by loading a JSON file from disk."""
         with Path(path).open("r", encoding=encoding) as fh:
             return cls(json.load(fh))
 
     @classmethod
-    def from_iter(cls, items: Iterable[Any]) -> Bushhog:
-        """Create a `Bushhog` query whose initial stream yields each element of `items`.
+    def from_iter(cls, items: Iterable[Any]) -> BrushHog:
+        """Create a `BrushHog` query whose initial stream yields each element of `items`.
 
         If `items` is a single-use iterator, it is materialized into a tuple so the
         resulting query remains safely reusable across multiple terminal calls.
@@ -81,15 +81,15 @@ class Bushhog:
         cached = tuple(items)
         return cls(None, _stream=lambda: iter(cached))
 
-    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> Bushhog:
+    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> BrushHog:
         parent_stream = self._stream
-        return Bushhog(None, _stream=lambda: transform(parent_stream()))
+        return BrushHog(None, _stream=lambda: transform(parent_stream()))
 
     # ------------------------------------------------------------------
     # Navigation & traversal
     # ------------------------------------------------------------------
 
-    def at(self, *keys: str | int, default: Any = MISSING) -> Bushhog:
+    def at(self, *keys: str | int, default: Any = MISSING) -> BrushHog:
         """Navigate down `keys` (dict keys or list indices) on each streamed item.
 
         Items where the path does not exist are dropped unless `default` is provided.
@@ -110,7 +110,7 @@ class Bushhog:
     # Ergonomic alias for `.at()`
     get = at
 
-    def find(self, key: str, *, max_depth: int | None = None) -> Bushhog:
+    def find(self, key: str, *, max_depth: int | None = None) -> BrushHog:
         """Recursively find all values for `key` at any depth within each streamed item."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -124,7 +124,7 @@ class Bushhog:
         *predicates: Predicate,
         max_depth: int | None = None,
         **lookups: Any,
-    ) -> Bushhog:
+    ) -> BrushHog:
         """Recursively walk each streamed item and yield every node matching the criteria."""
         pred = build_predicate(predicates, lookups)
 
@@ -134,7 +134,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def walk(self, *, max_depth: int | None = None) -> Bushhog:
+    def walk(self, *, max_depth: int | None = None) -> BrushHog:
         """Recursively yield `(path_tuple, value)` pairs for every node in each item."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[tuple[tuple[str | int, ...], Any]]:
@@ -143,7 +143,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def each(self) -> Bushhog:
+    def each(self) -> BrushHog:
         """Expand `list`/`tuple` items into their individual elements.
 
         `None` items are skipped; non-sequence scalars/dicts are yielded as-is.
@@ -160,7 +160,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def keys(self) -> Bushhog:
+    def keys(self) -> BrushHog:
         """Yield all keys from each `Mapping` item in the stream."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -170,7 +170,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def values(self) -> Bushhog:
+    def values(self) -> BrushHog:
         """Yield all values from each `Mapping` item in the stream."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -180,7 +180,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def entries(self) -> Bushhog:
+    def entries(self) -> BrushHog:
         """Yield `(key, value)` pairs from each `Mapping` item in the stream."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[tuple[Any, Any]]:
@@ -190,7 +190,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def flatten(self, depth: int | None = 1) -> Bushhog:
+    def flatten(self, depth: int | None = 1) -> BrushHog:
         """Lazily flatten nested lists/tuples up to `depth` levels (`None` for deep flatten)."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -202,7 +202,7 @@ class Bushhog:
     # Filtering, deduplication & slicing
     # ------------------------------------------------------------------
 
-    def where(self, *predicates: Predicate, **lookups: Any) -> Bushhog:
+    def where(self, *predicates: Predicate, **lookups: Any) -> BrushHog:
         """Keep items matching all positional predicates/`BQ` objects and keyword lookups."""
         pred = build_predicate(predicates, lookups)
 
@@ -213,7 +213,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def exclude(self, *predicates: Predicate, **lookups: Any) -> Bushhog:
+    def exclude(self, *predicates: Predicate, **lookups: Any) -> BrushHog:
         """Drop items matching the given predicates/`BQ` objects and keyword lookups."""
         pred = build_predicate(predicates, lookups)
 
@@ -224,7 +224,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def compact(self) -> Bushhog:
+    def compact(self) -> BrushHog:
         """Drop `None` items from the stream."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -234,7 +234,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def unique(self, key: KeyExtractor | None = None) -> Bushhog:
+    def unique(self, key: KeyExtractor | None = None) -> BrushHog:
         """Lazily deduplicate items while preserving first-seen order."""
         extractor = _make_extractor(key) if key is not None else None
 
@@ -249,7 +249,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def take(self, n: int) -> Bushhog:
+    def take(self, n: int) -> BrushHog:
         """Yield at most the first `n` items."""
         if n < 0:
             raise ValueError("take(n) requires n >= 0")
@@ -261,7 +261,7 @@ class Bushhog:
 
     limit = take
 
-    def skip(self, n: int) -> Bushhog:
+    def skip(self, n: int) -> BrushHog:
         """Skip the first `n` items."""
         if n < 0:
             raise ValueError("skip(n) requires n >= 0")
@@ -278,7 +278,7 @@ class Bushhog:
         start: int | None,
         stop: int | None = None,
         step: int | None = None,
-    ) -> Bushhog:
+    ) -> BrushHog:
         """Lazily slice the stream using `itertools.islice` semantics."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -292,7 +292,7 @@ class Bushhog:
     # Projection, transformation & ordering
     # ------------------------------------------------------------------
 
-    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> Bushhog:
+    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> BrushHog:
         """Extract a single field (supports `__` nested paths) from each streamed item."""
         path = parse_field_path(field)
 
@@ -306,7 +306,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def select(self, *fields: str, default: Any = None, **renames: str) -> Bushhog:
+    def select(self, *fields: str, default: Any = None, **renames: str) -> BrushHog:
         """Project each item into a dict containing only the requested/renamed fields.
 
         Supports `__` nested paths in both positional fields and keyword aliases:
@@ -328,7 +328,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def omit(self, *fields: str) -> Bushhog:
+    def omit(self, *fields: str) -> BrushHog:
         """Return a shallow copy of each `Mapping` item without the specified top-level keys."""
         drop = frozenset(fields)
 
@@ -339,7 +339,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def map(self, fn: Callable[[Any], Any]) -> Bushhog:
+    def map(self, fn: Callable[[Any], Any]) -> BrushHog:
         """Lazily transform each item with `fn`."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -348,7 +348,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> Bushhog:
+    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> BrushHog:
         """Lazily apply `fn` returning an iterable and flatten one level."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -357,7 +357,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def tap(self, fn: Callable[[Any], Any]) -> Bushhog:
+    def tap(self, fn: Callable[[Any], Any]) -> BrushHog:
         """Invoke `fn(item)` for side effects (e.g. logging) and yield `item` unchanged."""
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -367,7 +367,7 @@ class Bushhog:
 
         return self._chain(_gen)
 
-    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> Bushhog:
+    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> BrushHog:
         """Sort items by a field path or callable; missing/`None` values are placed last."""
         extractor = _make_extractor(key)
 

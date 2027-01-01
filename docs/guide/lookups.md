@@ -17,7 +17,7 @@ Separate nested dictionary keys and list indices with double underscores (`__`),
 Use a leading double underscore to match the current item directly:
 
 ```python
-Bushhog.from_iter([1, 5, 10, 20]).where(__gte=10).all()
+BrushHog.from_iter([1, 5, 10, 20]).where(__gte=10).all()
 # [10, 20]
 ```
 
@@ -29,8 +29,8 @@ Bushhog.from_iter([1, 5, 10, 20]).where(__gte=10).all()
 Combine conditions with `&` (AND), `|` (OR), and `~` (NOT) using `BQ` (named `BQ` so it never clashes with Django's `Q`):
 
 ```python
-from bushhog import BQ, Bushhog
+from brush_hog import BQ, BrushHog
 
 expr = (BQ(status="pending") | BQ(meta__tier__gte=3)) & ~BQ(name__icontains="test")
-matches = Bushhog.from_iter(records).where(expr).all()
+matches = BrushHog.from_iter(records).where(expr).all()
 ```

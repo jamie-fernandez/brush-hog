@@ -1,8 +1,8 @@
-site_name: Bushhog
+site_name: BrushHog
 site_description: Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads.
-site_url: https://jamie-fernandez.github.io/bushhog/
-repo_name: jamie-fernandez/bushhog
-repo_url: https://github.com/jamie-fernandez/bushhog
+site_url: https://jamie-fernandez.github.io/brush-hog/
+repo_name: jamie-fernandez/brush-hog
+repo_url: https://github.com/jamie-fernandez/brush-hog
 
 theme:
   name: material

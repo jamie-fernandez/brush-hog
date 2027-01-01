@@ -5,7 +5,7 @@ Outputs key=value lines suitable for $GITHUB_OUTPUT:
 - rc_version=<next_version>rc<pr_number>.dev<run_number> (when should_publish=true)
 
 When --apply is passed and a version bump is detected, updates pyproject.toml
-and src/bushhog/__init__.py in-place for the ephemeral CI build.
+and src/brush_hog/__init__.py in-place for the ephemeral CI build.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from commitizen.version_schemes import Pep440
 
 INCREMENT_ORDER = ("MAJOR", "MINOR", "PATCH")
 PYPROJECT_PATH = Path("pyproject.toml")
-INIT_PATH = Path("src/bushhog/__init__.py")
+INIT_PATH = Path("src/brush_hog/__init__.py")
 
 
 def get_pr_commit_messages(base_sha: str, head_sha: str) -> list[str]:

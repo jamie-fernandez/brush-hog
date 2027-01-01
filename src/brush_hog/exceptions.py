@@ -1,19 +1,19 @@
-"""Custom exceptions for Bushhog."""
+"""Custom exceptions for BrushHog."""
 
 from __future__ import annotations
 
 
-class BushhogError(Exception):
-    """Base exception for all Bushhog errors."""
+class BrushHogError(Exception):
+    """Base exception for all BrushHog errors."""
 
 
-class NotFoundError(BushhogError):
+class NotFoundError(BrushHogError):
     """Raised when a query expected at least one result but found none."""
 
 
-class MultipleResultsError(BushhogError):
+class MultipleResultsError(BrushHogError):
     """Raised when `.one()` finds more than one matching result."""
 
 
-class InvalidLookupError(BushhogError):
+class InvalidLookupError(BrushHogError):
     """Raised when a lookup expression or operator argument is invalid."""

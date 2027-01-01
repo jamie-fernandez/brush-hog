@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "bushhog"
+name = "brush-hog"
 version = "0.1.0"
 description = "Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads."
 readme = "README.md"
@@ -24,10 +24,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/jamie-fernandez/bushhog"
-Documentation = "https://jamie-fernandez.github.io/bushhog/"
-Repository = "https://github.com/jamie-fernandez/bushhog"
-Issues = "https://github.com/jamie-fernandez/bushhog/issues"
+Homepage = "https://github.com/jamie-fernandez/brush-hog"
+Documentation = "https://jamie-fernandez.github.io/brush-hog/"
+Repository = "https://github.com/jamie-fernandez/brush-hog"
+Issues = "https://github.com/jamie-fernandez/brush-hog/issues"
 
 [dependency-groups]
 dev = [
@@ -44,7 +44,7 @@ docs = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/bushhog"]
+packages = ["src/brush_hog"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -62,7 +62,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 python_version = "3.10"
 strict = true
 mypy_path = "src"
-packages = ["bushhog"]
+packages = ["brush_hog"]
 
 [tool.commitizen]
 name = "cz_conventional_commits"
