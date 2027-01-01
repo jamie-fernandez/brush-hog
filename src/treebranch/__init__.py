@@ -9,7 +9,7 @@ from treebranch.exceptions import (
 from treebranch.lookups import TQ
 from treebranch.query import TreeBranch
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "TQ",
