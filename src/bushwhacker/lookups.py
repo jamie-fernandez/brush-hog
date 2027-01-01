@@ -1,4 +1,4 @@
-"""Django-style lookup evaluation and composable Q boolean expressions."""
+"""Django-style lookup evaluation and composable BQ boolean expressions."""
 
 from __future__ import annotations
 
@@ -334,7 +334,7 @@ def compile_lookup(key: str, target: Any) -> Predicate:
 
 
 def build_predicate(predicates: tuple[Predicate, ...], lookups: dict[str, Any]) -> Predicate:
-    """Combine positional callables/Q objects and keyword lookups with logical AND."""
+    """Combine positional callables/BQ objects and keyword lookups with logical AND."""
     compiled: list[Predicate] = list(predicates)
     for key, value in lookups.items():
         compiled.append(compile_lookup(key, value))
@@ -348,13 +348,13 @@ def build_predicate(predicates: tuple[Predicate, ...], lookups: dict[str, Any]) 
     return lambda item: all(check(item) for check in checks)
 
 
-class Q:
+class BQ:
     """Composable boolean query expression supporting `&` (AND), `|` (OR), and `~` (NOT).
 
     Example:
         ```python
         Bushwhacker(data).find("orders").each().where(
-            (Q(status="active") | Q(priority__gte=3)) & ~Q(region="internal")
+            (BQ(status="active") | BQ(priority__gte=3)) & ~BQ(region="internal")
         )
         ```
     """
@@ -371,16 +371,16 @@ class Q:
     def __call__(self, item: Any) -> bool:
         return self._predicate(item)
 
-    def __and__(self, other: Q | Predicate) -> Q:
+    def __and__(self, other: BQ | Predicate) -> BQ:
         left = self._predicate
-        right = other._predicate if isinstance(other, Q) else other
-        return Q(lambda item: left(item) and right(item))
+        right = other._predicate if isinstance(other, BQ) else other
+        return BQ(lambda item: left(item) and right(item))
 
-    def __or__(self, other: Q | Predicate) -> Q:
+    def __or__(self, other: BQ | Predicate) -> BQ:
         left = self._predicate
-        right = other._predicate if isinstance(other, Q) else other
-        return Q(lambda item: left(item) or right(item))
+        right = other._predicate if isinstance(other, BQ) else other
+        return BQ(lambda item: left(item) or right(item))
 
-    def __invert__(self) -> Q:
+    def __invert__(self) -> BQ:
         inner = self._predicate
-        return Q(lambda item: not inner(item))
+        return BQ(lambda item: not inner(item))

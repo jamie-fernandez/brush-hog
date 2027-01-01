@@ -20,7 +20,7 @@ pip install bushwhacker
 ## Quick Start
 
 ```python
-from bushwhacker import Bushwhacker, Q
+from bushwhacker import BQ, Bushwhacker
 
 flagged_invoices = (
     Bushwhacker(payload)
@@ -29,7 +29,7 @@ flagged_invoices = (
     .where(tier="enterprise")
     .at("invoices")
     .each()
-    .where(Q(status="overdue") | Q(status="disputed"), amount__gte=1000)
+    .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
     .sort_by("amount", reverse=True)
     .select("id", "status", "amount", "currency")
     .all()
@@ -51,7 +51,7 @@ flagged_invoices = (
 - `.walk(max_depth=None)` — lazily yield `(path_tuple, value)` pairs for every node
 - `.each()`, `.keys()`, `.values()`, `.entries()`, `.flatten(depth=1)`
 
-### Filtering & `Q` Expressions
+### Filtering & `BQ` Expressions
 - `.where(*predicates, **lookups)` / `.exclude(*predicates, **lookups)`
 - Django-style nested lookups with `__`:
   - Comparisons: `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `between`
@@ -60,7 +60,7 @@ flagged_invoices = (
   - Existence & Types: `exists`, `isnull`, `isinstance`
   - Collections: `has`, `has_any`, `has_all`, `len`, `len_gt`, `len_gte`, `len_lt`, `len_lte`, `empty`
   - Direct item operators: `.where(__gte=10)`
-- Boolean composition with `Q`: `(Q(a=1) | Q(b__gt=2)) & ~Q(c="x")`
+- Boolean composition with `BQ`: `(BQ(a=1) | BQ(b__gt=2)) & ~BQ(c="x")`
 
 ### Projection, Reshaping & Terminal Methods
 - `.pluck(field)`, `.select(*fields, **renames)`, `.omit(*fields)`, `.map(fn)`, `.flat_map(fn)`, `.tap(fn)`

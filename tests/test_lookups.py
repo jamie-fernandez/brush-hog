@@ -1,4 +1,4 @@
-"""Tests for Django-style lookups and composable Q expressions."""
+"""Tests for Django-style lookups and composable BQ expressions."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from bushwhacker import Bushwhacker, InvalidLookupError, Q
+from bushwhacker import BQ, Bushwhacker, InvalidLookupError
 
 
 @pytest.fixture
@@ -131,15 +131,15 @@ def test_direct_item_operators() -> None:
     ]
 
 
-def test_q_boolean_composition(records: list[dict[str, object]]) -> None:
+def test_bq_boolean_composition(records: list[dict[str, object]]) -> None:
     q = Bushwhacker.from_iter(records)
-    expr = (Q(status="pending") | Q(meta__tier__gte=3)) & ~Q(name__icontains="charlie")
+    expr = (BQ(status="pending") | BQ(meta__tier__gte=3)) & ~BQ(name__icontains="charlie")
     assert q.where(expr).pluck("id").all() == [1, 2]
 
-    # Combine Q, plain callable, and kwargs in one .where()
+    # Combine BQ, plain callable, and kwargs in one .where()
     result = (
         q.where(
-            Q(status="active") | Q(status="pending"),
+            BQ(status="active") | BQ(status="pending"),
             lambda r: len(r.get("tags", [])) >= 1,
             age__gte=24,
         )

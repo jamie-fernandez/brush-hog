@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from bushwhacker import Bushwhacker, MultipleResultsError, NotFoundError, Q
+from bushwhacker import BQ, Bushwhacker, MultipleResultsError, NotFoundError
 
 
 def test_lazy_short_circuiting() -> None:
@@ -209,7 +209,7 @@ def test_enterprise_nested_payload_workflow() -> None:
         .where(tier="enterprise")
         .at("invoices")
         .each()
-        .where(Q(status="overdue") | Q(status="disputed"), amount__gte=1000)
+        .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
         .sort_by("amount", reverse=True)
         .select("id", "status", "amount", "currency")
         .all()

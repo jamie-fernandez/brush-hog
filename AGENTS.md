@@ -18,12 +18,12 @@ Instructions for AI coding agents working in `bushwhacker`.
 src/bushwhacker/
 ├── __init__.py      # Public API exports and __version__
 ├── exceptions.py    # BushwhackerError hierarchy
-├── lookups.py       # Django-style __ lookup parsing and Q expressions
+├── lookups.py       # Django-style __ lookup parsing and BQ expressions
 ├── query.py         # Bushwhacker fluent query class and terminal methods
 ├── traversal.py     # Deep traversal, walk, find, and cycle-safe helpers
 └── py.typed         # PEP 561 marker
 tests/
-├── test_lookups.py  # Unit tests for lookups and Q expressions
+├── test_lookups.py  # Unit tests for lookups and BQ expressions
 ├── test_query.py    # Unit tests for Bushwhacker chaining and terminals
 └── test_traversal.py # Unit tests for traversal and cycle safety
 ```

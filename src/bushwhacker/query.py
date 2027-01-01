@@ -203,7 +203,7 @@ class Bushwhacker:
     # ------------------------------------------------------------------
 
     def where(self, *predicates: Predicate, **lookups: Any) -> Bushwhacker:
-        """Keep items matching all positional predicates/`Q` objects and keyword lookups."""
+        """Keep items matching all positional predicates/`BQ` objects and keyword lookups."""
         pred = build_predicate(predicates, lookups)
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
@@ -214,7 +214,7 @@ class Bushwhacker:
         return self._chain(_gen)
 
     def exclude(self, *predicates: Predicate, **lookups: Any) -> Bushwhacker:
-        """Drop items matching the given predicates/`Q` objects and keyword lookups."""
+        """Drop items matching the given predicates/`BQ` objects and keyword lookups."""
         pred = build_predicate(predicates, lookups)
 
         def _gen(stream: Iterator[Any]) -> Iterator[Any]:
