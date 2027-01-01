@@ -102,9 +102,9 @@ def iter_walk(
     """Lazily yield `(path_tuple, value)` pairs for every node in `node`."""
     seen: set[int] = set()
 
-    def _walk(current: Any, path: tuple[str | int, ...], depth: int) -> Iterator[
-        tuple[tuple[str | int, ...], Any]
-    ]:
+    def _walk(
+        current: Any, path: tuple[str | int, ...], depth: int
+    ) -> Iterator[tuple[tuple[str | int, ...], Any]]:
         if max_depth is not None and depth > max_depth:
             return
 

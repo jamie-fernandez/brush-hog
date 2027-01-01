@@ -36,6 +36,7 @@ jobs:
         run: |
           uv sync
           uv run ruff check .
+          uv run ruff format --check .
           uv run mypy src
           uv run pytest -v
 
@@ -129,6 +130,7 @@ jobs:
         if: steps.rc.outputs.should_publish == 'true'
         run: |
           uv run ruff check .
+          uv run ruff format --check .
           uv run mypy src
           uv run pytest -v
           uv build

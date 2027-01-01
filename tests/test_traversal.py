@@ -40,12 +40,7 @@ def test_find_where_recursive() -> None:
             },
         }
     }
-    codes = (
-        Bushwhacker(payload)
-        .find_where(type="warehouse", capacity__gte=900)
-        .pluck("code")
-        .all()
-    )
+    codes = Bushwhacker(payload).find_where(type="warehouse", capacity__gte=900).pluck("code").all()
     assert codes == ["NA-2", "EU-1"]
 
 
@@ -59,11 +54,7 @@ def test_walk_yields_paths_and_values() -> None:
 
     # Filtering walk output to locate exact paths of matching leaves
     leaf_paths = (
-        Bushwhacker(data)
-        .walk()
-        .where(lambda pair: pair[1] == 20)
-        .map(lambda pair: pair[0])
-        .all()
+        Bushwhacker(data).walk().where(lambda pair: pair[1] == 20).map(lambda pair: pair[0]).all()
     )
     assert leaf_paths == [("a", 1, "b")]
 
@@ -73,11 +64,7 @@ def test_each_keys_values_entries_flatten() -> None:
     assert Bushwhacker(data).keys().all() == ["a", "b", "c"]
     assert Bushwhacker(data).values().each().all() == [1, 2, 3, 4]
     non_null_keys = (
-        Bushwhacker(data)
-        .entries()
-        .where(lambda kv: kv[1] is not None)
-        .map(lambda kv: kv[0])
-        .all()
+        Bushwhacker(data).entries().where(lambda kv: kv[1] is not None).map(lambda kv: kv[0]).all()
     )
     assert non_null_keys == ["a", "b"]
 

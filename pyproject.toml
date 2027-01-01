@@ -34,6 +34,7 @@ dev = [
     "ruff>=0.8.0",
     "mypy>=1.13.0",
     "commitizen>=4.21.0",
+    "prek>=0.6.2",
 ]
 
 [tool.hatch.build.targets.wheel]

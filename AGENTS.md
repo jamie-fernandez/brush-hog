@@ -35,8 +35,10 @@ Use `uv` for all environment and command execution:
 ```bash
 uv sync                          # Install dev dependencies
 uv run ruff check .              # Lint (rules: E, F, I, UP, B, SIM, RUF; line-length 100)
+uv run ruff format --check .     # Check formatting
 uv run mypy src                  # Strict type check (Python 3.10+)
 uv run pytest -v                 # Run test suite
+uv run prek run --all-files      # Run all prek Git hooks (Ruff + Commitizen)
 uv run cz check --message "..."  # Validate a Conventional Commit message
 ```
 

@@ -34,6 +34,9 @@ jobs:
       - name: Run linter
         run: uv run --python ${{ matrix.python-version }} ruff check .
 
+      - name: Check formatting
+        run: uv run --python ${{ matrix.python-version }} ruff format --check .
+
       - name: Run type checker
         run: uv run --python ${{ matrix.python-version }} mypy src
 

@@ -21,9 +21,9 @@ Thank you for contributing to `bushwhacker`. This project has a single maintaine
    ```bash
    uv sync
    ```
-3. (Optional) Enable the local Commitizen `commit-msg` hook:
+3. Install Git hooks via [prek](https://github.com/j178/prek) (runs Ruff lint/format on commit and Commitizen on `commit-msg`):
    ```bash
-   pre-commit install --hook-type commit-msg
+   uv run prek install --hook-type pre-commit --hook-type commit-msg
    ```
 
 ## Running Checks
@@ -32,8 +32,10 @@ Run all checks locally before pushing:
 
 ```bash
 uv run ruff check .
+uv run ruff format --check .
 uv run mypy src
 uv run pytest -v
+uv run prek run --all-files
 ```
 
 CI runs these checks across Python 3.10, 3.11, 3.12, and 3.13.
