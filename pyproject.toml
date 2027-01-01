@@ -25,6 +25,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/jamie-fernandez/bushwhacker"
+Documentation = "https://jamie-fernandez.github.io/bushwhacker/"
 Repository = "https://github.com/jamie-fernandez/bushwhacker"
 Issues = "https://github.com/jamie-fernandez/bushwhacker/issues"
 
@@ -35,6 +36,11 @@ dev = [
     "mypy>=1.13.0",
     "commitizen>=4.21.0",
     "prek>=0.6.2",
+]
+docs = [
+    "mike>=2.2.0",
+    "mkdocs-material>=9.7.7",
+    "mkdocstrings[python]>=1.0.6",
 ]
 
 [tool.hatch.build.targets.wheel]

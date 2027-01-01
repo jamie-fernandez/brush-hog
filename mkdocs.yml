@@ -1,0 +1,63 @@
+site_name: Bushwhacker
+site_description: Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads.
+site_url: https://jamie-fernandez.github.io/bushwhacker/
+repo_name: jamie-fernandez/bushwhacker
+repo_url: https://github.com/jamie-fernandez/bushwhacker
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra:
+  version:
+    provider: mike
+    default: stable
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            members_order: source
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Guide:
+      - Queries & Pipelines: guide/queries.md
+      - Lookups & BQ Expressions: guide/lookups.md
+  - API Reference: reference/api.md
