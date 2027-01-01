@@ -1966,6 +1966,68 @@
 
 
 <h1 id="api-reference">📚 API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>All examples below use <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/examples/invoices.json"><code>examples/invoices.json</code></a> loaded via <code>BrushHog.from_file("examples/invoices.json")</code>.</p>
+<details class="example">
+<summary>Sample data: <code>examples/invoices.json</code></summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"tenant"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme-corp"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">"regions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"us-east"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="nt">"accounts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acc-1"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">          </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"enterprise"</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">          </span><span class="nt">"invoices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">            </span><span class="p">{</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">              </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inv-1"</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">              </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overdue"</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">              </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">4500.0</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">              </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">            </span><span class="p">},</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">            </span><span class="p">{</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">              </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inv-2"</span><span class="p">,</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">              </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">,</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">              </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">1200.0</span><span class="p">,</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">              </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">          </span><span class="p">]</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acc-2"</span><span class="p">,</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">          </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"starter"</span><span class="p">,</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">          </span><span class="nt">"invoices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">            </span><span class="p">{</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">              </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inv-3"</span><span class="p">,</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">              </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"overdue"</span><span class="p">,</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">              </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">99.0</span><span class="p">,</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">              </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"USD"</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">          </span><span class="p">]</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">      </span><span class="p">]</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eu-central"</span><span class="p">,</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">      </span><span class="nt">"accounts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acc-3"</span><span class="p">,</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">          </span><span class="nt">"tier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"enterprise"</span><span class="p">,</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">          </span><span class="nt">"invoices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">            </span><span class="p">{</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">              </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inv-4"</span><span class="p">,</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">              </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"disputed"</span><span class="p">,</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">              </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">8200.0</span><span class="p">,</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w">              </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EUR"</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="w">          </span><span class="p">]</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w">      </span><span class="p">]</span>
+<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="p">}</span>
+</code></pre></div>
+</details>
 <h2 id="brushhog"><code>BrushHog</code><a class="headerlink" href="#brushhog" title="Permanent link">&para;</a></h2>
 
 
@@ -2029,6 +2091,17 @@ and short-circuit whenever possible.</p>
         <p>Create a <code>BrushHog</code> query from a JSON string or bytes.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.from_json--__codelineno-0-1" name="brush_hog.BrushHog.from_json--__codelineno-0-1" href="#brush_hog.BrushHog.from_json--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="brush_hog.BrushHog.from_json--__codelineno-0-2" name="brush_hog.BrushHog.from_json--__codelineno-0-2" href="#brush_hog.BrushHog.from_json--__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="brush_hog.BrushHog.from_json--__codelineno-0-3" name="brush_hog.BrushHog.from_json--__codelineno-0-3" href="#brush_hog.BrushHog.from_json--__codelineno-0-3"></a>
+<a id="brush_hog.BrushHog.from_json--__codelineno-0-4" name="brush_hog.BrushHog.from_json--__codelineno-0-4" href="#brush_hog.BrushHog.from_json--__codelineno-0-4"></a><span class="n">raw</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.from_json--__codelineno-0-5" name="brush_hog.BrushHog.from_json--__codelineno-0-5" href="#brush_hog.BrushHog.from_json--__codelineno-0-5"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"tenant"</span><span class="p">)</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.from_json--__codelineno-0-6" name="brush_hog.BrushHog.from_json--__codelineno-0-6" href="#brush_hog.BrushHog.from_json--__codelineno-0-6"></a><span class="c1"># 'acme-corp'</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2050,6 +2123,15 @@ and short-circuit whenever possible.</p>
 
         <p>Create a <code>BrushHog</code> query by loading a JSON file from disk.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.from_file--__codelineno-0-1" name="brush_hog.BrushHog.from_file--__codelineno-0-1" href="#brush_hog.BrushHog.from_file--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="brush_hog.BrushHog.from_file--__codelineno-0-2" name="brush_hog.BrushHog.from_file--__codelineno-0-2" href="#brush_hog.BrushHog.from_file--__codelineno-0-2"></a>
+<a id="brush_hog.BrushHog.from_file--__codelineno-0-3" name="brush_hog.BrushHog.from_file--__codelineno-0-3" href="#brush_hog.BrushHog.from_file--__codelineno-0-3"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"tenant"</span><span class="p">)</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.from_file--__codelineno-0-4" name="brush_hog.BrushHog.from_file--__codelineno-0-4" href="#brush_hog.BrushHog.from_file--__codelineno-0-4"></a><span class="c1"># 'acme-corp'</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2075,6 +2157,18 @@ and short-circuit whenever possible.</p>
 resulting query remains safely reusable across multiple terminal calls.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.from_iter--__codelineno-0-1" name="brush_hog.BrushHog.from_iter--__codelineno-0-1" href="#brush_hog.BrushHog.from_iter--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-2" name="brush_hog.BrushHog.from_iter--__codelineno-0-2" href="#brush_hog.BrushHog.from_iter--__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-3" name="brush_hog.BrushHog.from_iter--__codelineno-0-3" href="#brush_hog.BrushHog.from_iter--__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-4" name="brush_hog.BrushHog.from_iter--__codelineno-0-4" href="#brush_hog.BrushHog.from_iter--__codelineno-0-4"></a>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-5" name="brush_hog.BrushHog.from_iter--__codelineno-0-5" href="#brush_hog.BrushHog.from_iter--__codelineno-0-5"></a><span class="n">regions</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"regions"</span><span class="p">]</span>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-6" name="brush_hog.BrushHog.from_iter--__codelineno-0-6" href="#brush_hog.BrushHog.from_iter--__codelineno-0-6"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_iter</span><span class="p">(</span><span class="n">regions</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.from_iter--__codelineno-0-7" name="brush_hog.BrushHog.from_iter--__codelineno-0-7" href="#brush_hog.BrushHog.from_iter--__codelineno-0-7"></a><span class="c1"># ['us-east', 'eu-central']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2094,6 +2188,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 <p>Items where the path does not exist are dropped unless <code>default</code> is provided.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.at--__codelineno-0-1" name="brush_hog.BrushHog.at--__codelineno-0-1" href="#brush_hog.BrushHog.at--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"regions"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.at--__codelineno-0-2" name="brush_hog.BrushHog.at--__codelineno-0-2" href="#brush_hog.BrushHog.at--__codelineno-0-2"></a><span class="c1"># 'us-east'</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2111,6 +2212,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Recursively find all values for <code>key</code> at any depth within each streamed item.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.find--__codelineno-0-1" name="brush_hog.BrushHog.find--__codelineno-0-1" href="#brush_hog.BrushHog.find--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"currency"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.find--__codelineno-0-2" name="brush_hog.BrushHog.find--__codelineno-0-2" href="#brush_hog.BrushHog.find--__codelineno-0-2"></a><span class="c1"># ['USD', 'USD', 'USD', 'EUR']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2130,6 +2238,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Recursively walk each streamed item and yield every node matching the criteria.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.find_where--__codelineno-0-1" name="brush_hog.BrushHog.find_where--__codelineno-0-1" href="#brush_hog.BrushHog.find_where--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find_where</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"disputed"</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.find_where--__codelineno-0-2" name="brush_hog.BrushHog.find_where--__codelineno-0-2" href="#brush_hog.BrushHog.find_where--__codelineno-0-2"></a><span class="c1"># ['inv-4']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2147,6 +2262,19 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Recursively yield <code>(path_tuple, value)</code> pairs for every node in each item.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.walk--__codelineno-0-1" name="brush_hog.BrushHog.walk--__codelineno-0-1" href="#brush_hog.BrushHog.walk--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-2" name="brush_hog.BrushHog.walk--__codelineno-0-2" href="#brush_hog.BrushHog.walk--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-3" name="brush_hog.BrushHog.walk--__codelineno-0-3" href="#brush_hog.BrushHog.walk--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">walk</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-4" name="brush_hog.BrushHog.walk--__codelineno-0-4" href="#brush_hog.BrushHog.walk--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"EUR"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-5" name="brush_hog.BrushHog.walk--__codelineno-0-5" href="#brush_hog.BrushHog.walk--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-6" name="brush_hog.BrushHog.walk--__codelineno-0-6" href="#brush_hog.BrushHog.walk--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-7" name="brush_hog.BrushHog.walk--__codelineno-0-7" href="#brush_hog.BrushHog.walk--__codelineno-0-7"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.walk--__codelineno-0-8" name="brush_hog.BrushHog.walk--__codelineno-0-8" href="#brush_hog.BrushHog.walk--__codelineno-0-8"></a><span class="c1"># [('regions', 1, 'accounts', 0, 'invoices', 0, 'currency')]</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2167,6 +2295,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 <p><code>None</code> items are skipped; non-sequence scalars/dicts are yielded as-is.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.each--__codelineno-0-1" name="brush_hog.BrushHog.each--__codelineno-0-1" href="#brush_hog.BrushHog.each--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"regions"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.each--__codelineno-0-2" name="brush_hog.BrushHog.each--__codelineno-0-2" href="#brush_hog.BrushHog.each--__codelineno-0-2"></a><span class="c1"># ['us-east', 'eu-central']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2184,6 +2319,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Yield all keys from each <code>Mapping</code> item in the stream.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.keys--__codelineno-0-1" name="brush_hog.BrushHog.keys--__codelineno-0-1" href="#brush_hog.BrushHog.keys--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.keys--__codelineno-0-2" name="brush_hog.BrushHog.keys--__codelineno-0-2" href="#brush_hog.BrushHog.keys--__codelineno-0-2"></a><span class="c1"># ['tenant', 'regions']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2203,6 +2345,15 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Yield all values from each <code>Mapping</code> item in the stream.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.values--__codelineno-0-1" name="brush_hog.BrushHog.values--__codelineno-0-1" href="#brush_hog.BrushHog.values--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.values--__codelineno-0-2" name="brush_hog.BrushHog.values--__codelineno-0-2" href="#brush_hog.BrushHog.values--__codelineno-0-2"></a><span class="c1"># {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0, 'currency': 'USD'}</span>
+<a id="brush_hog.BrushHog.values--__codelineno-0-3" name="brush_hog.BrushHog.values--__codelineno-0-3" href="#brush_hog.BrushHog.values--__codelineno-0-3"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.values--__codelineno-0-4" name="brush_hog.BrushHog.values--__codelineno-0-4" href="#brush_hog.BrushHog.values--__codelineno-0-4"></a><span class="c1"># ['inv-1', 'overdue', 4500.0, 'USD']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2220,6 +2371,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Yield <code>(key, value)</code> pairs from each <code>Mapping</code> item in the stream.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.entries--__codelineno-0-1" name="brush_hog.BrushHog.entries--__codelineno-0-1" href="#brush_hog.BrushHog.entries--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">entries</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.entries--__codelineno-0-2" name="brush_hog.BrushHog.entries--__codelineno-0-2" href="#brush_hog.BrushHog.entries--__codelineno-0-2"></a><span class="c1"># [('id', 'inv-1'), ('status', 'overdue'), ('amount', 4500.0), ('currency', 'USD')]</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2239,6 +2397,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Lazily flatten nested lists/tuples up to <code>depth</code> levels (<code>None</code> for deep flatten).</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.flatten--__codelineno-0-1" name="brush_hog.BrushHog.flatten--__codelineno-0-1" href="#brush_hog.BrushHog.flatten--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.flatten--__codelineno-0-2" name="brush_hog.BrushHog.flatten--__codelineno-0-2" href="#brush_hog.BrushHog.flatten--__codelineno-0-2"></a><span class="c1"># ['inv-1', 'inv-2', 'inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2256,6 +2421,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Keep items matching all positional predicates/<code>BQ</code> objects and keyword lookups.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.where--__codelineno-0-1" name="brush_hog.BrushHog.where--__codelineno-0-1" href="#brush_hog.BrushHog.where--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"overdue"</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.where--__codelineno-0-2" name="brush_hog.BrushHog.where--__codelineno-0-2" href="#brush_hog.BrushHog.where--__codelineno-0-2"></a><span class="c1"># ['inv-1', 'inv-3']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2275,6 +2447,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Drop items matching the given predicates/<code>BQ</code> objects and keyword lookups.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.exclude--__codelineno-0-1" name="brush_hog.BrushHog.exclude--__codelineno-0-1" href="#brush_hog.BrushHog.exclude--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"paid"</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.exclude--__codelineno-0-2" name="brush_hog.BrushHog.exclude--__codelineno-0-2" href="#brush_hog.BrushHog.exclude--__codelineno-0-2"></a><span class="c1"># ['inv-1', 'inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2292,6 +2471,20 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Drop <code>None</code> items from the stream.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.compact--__codelineno-0-1" name="brush_hog.BrushHog.compact--__codelineno-0-1" href="#brush_hog.BrushHog.compact--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-2" name="brush_hog.BrushHog.compact--__codelineno-0-2" href="#brush_hog.BrushHog.compact--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-3" name="brush_hog.BrushHog.compact--__codelineno-0-3" href="#brush_hog.BrushHog.compact--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-4" name="brush_hog.BrushHog.compact--__codelineno-0-4" href="#brush_hog.BrushHog.compact--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-5" name="brush_hog.BrushHog.compact--__codelineno-0-5" href="#brush_hog.BrushHog.compact--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">inv</span><span class="p">:</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">if</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"overdue"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-6" name="brush_hog.BrushHog.compact--__codelineno-0-6" href="#brush_hog.BrushHog.compact--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">compact</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-7" name="brush_hog.BrushHog.compact--__codelineno-0-7" href="#brush_hog.BrushHog.compact--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-8" name="brush_hog.BrushHog.compact--__codelineno-0-8" href="#brush_hog.BrushHog.compact--__codelineno-0-8"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.compact--__codelineno-0-9" name="brush_hog.BrushHog.compact--__codelineno-0-9" href="#brush_hog.BrushHog.compact--__codelineno-0-9"></a><span class="c1"># ['inv-1', 'inv-3']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2311,6 +2504,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Lazily deduplicate items while preserving first-seen order.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.unique--__codelineno-0-1" name="brush_hog.BrushHog.unique--__codelineno-0-1" href="#brush_hog.BrushHog.unique--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"currency"</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.unique--__codelineno-0-2" name="brush_hog.BrushHog.unique--__codelineno-0-2" href="#brush_hog.BrushHog.unique--__codelineno-0-2"></a><span class="c1"># ['USD', 'EUR']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2328,6 +2528,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Yield at most the first <code>n</code> items.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.take--__codelineno-0-1" name="brush_hog.BrushHog.take--__codelineno-0-1" href="#brush_hog.BrushHog.take--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.take--__codelineno-0-2" name="brush_hog.BrushHog.take--__codelineno-0-2" href="#brush_hog.BrushHog.take--__codelineno-0-2"></a><span class="c1"># ['inv-1', 'inv-2']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2347,6 +2554,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Skip the first <code>n</code> items.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.skip--__codelineno-0-1" name="brush_hog.BrushHog.skip--__codelineno-0-1" href="#brush_hog.BrushHog.skip--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.skip--__codelineno-0-2" name="brush_hog.BrushHog.skip--__codelineno-0-2" href="#brush_hog.BrushHog.skip--__codelineno-0-2"></a><span class="c1"># ['inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2364,6 +2578,20 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Lazily slice the stream using <code>itertools.islice</code> semantics.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.slice--__codelineno-0-1" name="brush_hog.BrushHog.slice--__codelineno-0-1" href="#brush_hog.BrushHog.slice--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-2" name="brush_hog.BrushHog.slice--__codelineno-0-2" href="#brush_hog.BrushHog.slice--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-3" name="brush_hog.BrushHog.slice--__codelineno-0-3" href="#brush_hog.BrushHog.slice--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-4" name="brush_hog.BrushHog.slice--__codelineno-0-4" href="#brush_hog.BrushHog.slice--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-5" name="brush_hog.BrushHog.slice--__codelineno-0-5" href="#brush_hog.BrushHog.slice--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-6" name="brush_hog.BrushHog.slice--__codelineno-0-6" href="#brush_hog.BrushHog.slice--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-7" name="brush_hog.BrushHog.slice--__codelineno-0-7" href="#brush_hog.BrushHog.slice--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-8" name="brush_hog.BrushHog.slice--__codelineno-0-8" href="#brush_hog.BrushHog.slice--__codelineno-0-8"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.slice--__codelineno-0-9" name="brush_hog.BrushHog.slice--__codelineno-0-9" href="#brush_hog.BrushHog.slice--__codelineno-0-9"></a><span class="c1"># ['inv-2', 'inv-3']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2383,6 +2611,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Extract a single field (supports <code>__</code> nested paths) from each streamed item.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.pluck--__codelineno-0-1" name="brush_hog.BrushHog.pluck--__codelineno-0-1" href="#brush_hog.BrushHog.pluck--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"accounts"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.pluck--__codelineno-0-2" name="brush_hog.BrushHog.pluck--__codelineno-0-2" href="#brush_hog.BrushHog.pluck--__codelineno-0-2"></a><span class="c1"># ['acc-1', 'acc-2', 'acc-3']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2399,9 +2634,22 @@ resulting query remains safely reusable across multiple terminal calls.</p>
     <div class="doc doc-contents ">
 
         <p>Project each item into a dict containing only the requested/renamed fields.</p>
-<p>Supports <code>__</code> nested paths in both positional fields and keyword aliases:
-<code>.select("id", email="user__email", city="shipping__address__city")</code></p>
+<p>Supports <code>__</code> nested paths in both positional fields and keyword aliases.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.select--__codelineno-0-1" name="brush_hog.BrushHog.select--__codelineno-0-1" href="#brush_hog.BrushHog.select--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-2" name="brush_hog.BrushHog.select--__codelineno-0-2" href="#brush_hog.BrushHog.select--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-3" name="brush_hog.BrushHog.select--__codelineno-0-3" href="#brush_hog.BrushHog.select--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-4" name="brush_hog.BrushHog.select--__codelineno-0-4" href="#brush_hog.BrushHog.select--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-5" name="brush_hog.BrushHog.select--__codelineno-0-5" href="#brush_hog.BrushHog.select--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-6" name="brush_hog.BrushHog.select--__codelineno-0-6" href="#brush_hog.BrushHog.select--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-7" name="brush_hog.BrushHog.select--__codelineno-0-7" href="#brush_hog.BrushHog.select--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-8" name="brush_hog.BrushHog.select--__codelineno-0-8" href="#brush_hog.BrushHog.select--__codelineno-0-8"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.select--__codelineno-0-9" name="brush_hog.BrushHog.select--__codelineno-0-9" href="#brush_hog.BrushHog.select--__codelineno-0-9"></a><span class="c1"># [{'id': 'inv-1', 'total': 4500.0}, {'id': 'inv-2', 'total': 1200.0}]</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2421,6 +2669,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Return a shallow copy of each <code>Mapping</code> item without the specified top-level keys.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.omit--__codelineno-0-1" name="brush_hog.BrushHog.omit--__codelineno-0-1" href="#brush_hog.BrushHog.omit--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">omit</span><span class="p">(</span><span class="s2">"currency"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.omit--__codelineno-0-2" name="brush_hog.BrushHog.omit--__codelineno-0-2" href="#brush_hog.BrushHog.omit--__codelineno-0-2"></a><span class="c1"># {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0}</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2438,6 +2693,19 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Lazily transform each item with <code>fn</code>.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.map--__codelineno-0-1" name="brush_hog.BrushHog.map--__codelineno-0-1" href="#brush_hog.BrushHog.map--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-2" name="brush_hog.BrushHog.map--__codelineno-0-2" href="#brush_hog.BrushHog.map--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-3" name="brush_hog.BrushHog.map--__codelineno-0-3" href="#brush_hog.BrushHog.map--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-4" name="brush_hog.BrushHog.map--__codelineno-0-4" href="#brush_hog.BrushHog.map--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-5" name="brush_hog.BrushHog.map--__codelineno-0-5" href="#brush_hog.BrushHog.map--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">inv</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">inv</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">inv</span><span class="p">[</span><span class="s1">'currency'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-6" name="brush_hog.BrushHog.map--__codelineno-0-6" href="#brush_hog.BrushHog.map--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-7" name="brush_hog.BrushHog.map--__codelineno-0-7" href="#brush_hog.BrushHog.map--__codelineno-0-7"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.map--__codelineno-0-8" name="brush_hog.BrushHog.map--__codelineno-0-8" href="#brush_hog.BrushHog.map--__codelineno-0-8"></a><span class="c1"># ['inv-1:USD', 'inv-2:USD', 'inv-3:USD', 'inv-4:EUR']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2457,6 +2725,20 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Lazily apply <code>fn</code> returning an iterable and flatten one level.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.flat_map--__codelineno-0-1" name="brush_hog.BrushHog.flat_map--__codelineno-0-1" href="#brush_hog.BrushHog.flat_map--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-2" name="brush_hog.BrushHog.flat_map--__codelineno-0-2" href="#brush_hog.BrushHog.flat_map--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-3" name="brush_hog.BrushHog.flat_map--__codelineno-0-3" href="#brush_hog.BrushHog.flat_map--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"accounts"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-4" name="brush_hog.BrushHog.flat_map--__codelineno-0-4" href="#brush_hog.BrushHog.flat_map--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-5" name="brush_hog.BrushHog.flat_map--__codelineno-0-5" href="#brush_hog.BrushHog.flat_map--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">flat_map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">acc</span><span class="p">:</span> <span class="n">acc</span><span class="p">[</span><span class="s2">"invoices"</span><span class="p">])</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-6" name="brush_hog.BrushHog.flat_map--__codelineno-0-6" href="#brush_hog.BrushHog.flat_map--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-7" name="brush_hog.BrushHog.flat_map--__codelineno-0-7" href="#brush_hog.BrushHog.flat_map--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-8" name="brush_hog.BrushHog.flat_map--__codelineno-0-8" href="#brush_hog.BrushHog.flat_map--__codelineno-0-8"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.flat_map--__codelineno-0-9" name="brush_hog.BrushHog.flat_map--__codelineno-0-9" href="#brush_hog.BrushHog.flat_map--__codelineno-0-9"></a><span class="c1"># ['inv-1', 'inv-2', 'inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2474,6 +2756,14 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Invoke <code>fn(item)</code> for side effects (e.g. logging) and yield <code>item</code> unchanged.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.tap--__codelineno-0-1" name="brush_hog.BrushHog.tap--__codelineno-0-1" href="#brush_hog.BrushHog.tap--__codelineno-0-1"></a><span class="n">seen</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="brush_hog.BrushHog.tap--__codelineno-0-2" name="brush_hog.BrushHog.tap--__codelineno-0-2" href="#brush_hog.BrushHog.tap--__codelineno-0-2"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">tap</span><span class="p">(</span><span class="n">seen</span><span class="o">.</span><span class="n">append</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.tap--__codelineno-0-3" name="brush_hog.BrushHog.tap--__codelineno-0-3" href="#brush_hog.BrushHog.tap--__codelineno-0-3"></a><span class="c1"># seen == ['inv-1', 'inv-2', 'inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2493,6 +2783,20 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Sort items by a field path or callable; missing/<code>None</code> values are placed last.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.sort_by--__codelineno-0-1" name="brush_hog.BrushHog.sort_by--__codelineno-0-1" href="#brush_hog.BrushHog.sort_by--__codelineno-0-1"></a><span class="p">(</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-2" name="brush_hog.BrushHog.sort_by--__codelineno-0-2" href="#brush_hog.BrushHog.sort_by--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-3" name="brush_hog.BrushHog.sort_by--__codelineno-0-3" href="#brush_hog.BrushHog.sort_by--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-4" name="brush_hog.BrushHog.sort_by--__codelineno-0-4" href="#brush_hog.BrushHog.sort_by--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-5" name="brush_hog.BrushHog.sort_by--__codelineno-0-5" href="#brush_hog.BrushHog.sort_by--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">sort_by</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-6" name="brush_hog.BrushHog.sort_by--__codelineno-0-6" href="#brush_hog.BrushHog.sort_by--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-7" name="brush_hog.BrushHog.sort_by--__codelineno-0-7" href="#brush_hog.BrushHog.sort_by--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-8" name="brush_hog.BrushHog.sort_by--__codelineno-0-8" href="#brush_hog.BrushHog.sort_by--__codelineno-0-8"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.sort_by--__codelineno-0-9" name="brush_hog.BrushHog.sort_by--__codelineno-0-9" href="#brush_hog.BrushHog.sort_by--__codelineno-0-9"></a><span class="c1"># ['inv-4', 'inv-1', 'inv-2', 'inv-3']</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2510,6 +2814,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Materialize all matching items into a list.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.all--__codelineno-0-1" name="brush_hog.BrushHog.all--__codelineno-0-1" href="#brush_hog.BrushHog.all--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.all--__codelineno-0-2" name="brush_hog.BrushHog.all--__codelineno-0-2" href="#brush_hog.BrushHog.all--__codelineno-0-2"></a><span class="c1"># ['inv-1', 'inv-2', 'inv-3', 'inv-4']</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2529,6 +2840,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Return the first matching item, or <code>default</code> if empty (short-circuits).</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.first--__codelineno-0-1" name="brush_hog.BrushHog.first--__codelineno-0-1" href="#brush_hog.BrushHog.first--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.first--__codelineno-0-2" name="brush_hog.BrushHog.first--__codelineno-0-2" href="#brush_hog.BrushHog.first--__codelineno-0-2"></a><span class="c1"># 'inv-1'</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2546,6 +2864,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Return the last matching item, or <code>default</code> if empty.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.last--__codelineno-0-1" name="brush_hog.BrushHog.last--__codelineno-0-1" href="#brush_hog.BrushHog.last--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">last</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.last--__codelineno-0-2" name="brush_hog.BrushHog.last--__codelineno-0-2" href="#brush_hog.BrushHog.last--__codelineno-0-2"></a><span class="c1"># 'inv-4'</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2565,6 +2890,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Return the single matching item; raise if zero or multiple items match.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.one--__codelineno-0-1" name="brush_hog.BrushHog.one--__codelineno-0-1" href="#brush_hog.BrushHog.one--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"disputed"</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.one--__codelineno-0-2" name="brush_hog.BrushHog.one--__codelineno-0-2" href="#brush_hog.BrushHog.one--__codelineno-0-2"></a><span class="c1"># 'inv-4'</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2582,6 +2914,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Count the number of matching items.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.count--__codelineno-0-1" name="brush_hog.BrushHog.count--__codelineno-0-1" href="#brush_hog.BrushHog.count--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.count--__codelineno-0-2" name="brush_hog.BrushHog.count--__codelineno-0-2" href="#brush_hog.BrushHog.count--__codelineno-0-2"></a><span class="c1"># 4</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2601,6 +2940,13 @@ resulting query remains safely reusable across multiple terminal calls.</p>
         <p>Return <code>True</code> if at least one item matches (short-circuits on first match).</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.exists--__codelineno-0-1" name="brush_hog.BrushHog.exists--__codelineno-0-1" href="#brush_hog.BrushHog.exists--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">currency</span><span class="o">=</span><span class="s2">"EUR"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.exists--__codelineno-0-2" name="brush_hog.BrushHog.exists--__codelineno-0-2" href="#brush_hog.BrushHog.exists--__codelineno-0-2"></a><span class="c1"># True</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2618,6 +2964,19 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 
         <p>Group matching items into a dict keyed by a field path or callable.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.group_by--__codelineno-0-1" name="brush_hog.BrushHog.group_by--__codelineno-0-1" href="#brush_hog.BrushHog.group_by--__codelineno-0-1"></a><span class="n">grouped</span> <span class="o">=</span> <span class="p">(</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-2" name="brush_hog.BrushHog.group_by--__codelineno-0-2" href="#brush_hog.BrushHog.group_by--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-3" name="brush_hog.BrushHog.group_by--__codelineno-0-3" href="#brush_hog.BrushHog.group_by--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-4" name="brush_hog.BrushHog.group_by--__codelineno-0-4" href="#brush_hog.BrushHog.group_by--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-5" name="brush_hog.BrushHog.group_by--__codelineno-0-5" href="#brush_hog.BrushHog.group_by--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-6" name="brush_hog.BrushHog.group_by--__codelineno-0-6" href="#brush_hog.BrushHog.group_by--__codelineno-0-6"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-7" name="brush_hog.BrushHog.group_by--__codelineno-0-7" href="#brush_hog.BrushHog.group_by--__codelineno-0-7"></a><span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<a id="brush_hog.BrushHog.group_by--__codelineno-0-8" name="brush_hog.BrushHog.group_by--__codelineno-0-8" href="#brush_hog.BrushHog.group_by--__codelineno-0-8"></a><span class="c1"># {'overdue': 2, 'paid': 1, 'disputed': 1}</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2639,6 +2998,19 @@ resulting query remains safely reusable across multiple terminal calls.</p>
 overwrite earlier ones.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.index_by--__codelineno-0-1" name="brush_hog.BrushHog.index_by--__codelineno-0-1" href="#brush_hog.BrushHog.index_by--__codelineno-0-1"></a><span class="n">by_id</span> <span class="o">=</span> <span class="p">(</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-2" name="brush_hog.BrushHog.index_by--__codelineno-0-2" href="#brush_hog.BrushHog.index_by--__codelineno-0-2"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-3" name="brush_hog.BrushHog.index_by--__codelineno-0-3" href="#brush_hog.BrushHog.index_by--__codelineno-0-3"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-4" name="brush_hog.BrushHog.index_by--__codelineno-0-4" href="#brush_hog.BrushHog.index_by--__codelineno-0-4"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-5" name="brush_hog.BrushHog.index_by--__codelineno-0-5" href="#brush_hog.BrushHog.index_by--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">index_by</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-6" name="brush_hog.BrushHog.index_by--__codelineno-0-6" href="#brush_hog.BrushHog.index_by--__codelineno-0-6"></a><span class="p">)</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-7" name="brush_hog.BrushHog.index_by--__codelineno-0-7" href="#brush_hog.BrushHog.index_by--__codelineno-0-7"></a><span class="n">by_id</span><span class="p">[</span><span class="s2">"inv-4"</span><span class="p">][</span><span class="s2">"amount"</span><span class="p">]</span>
+<a id="brush_hog.BrushHog.index_by--__codelineno-0-8" name="brush_hog.BrushHog.index_by--__codelineno-0-8" href="#brush_hog.BrushHog.index_by--__codelineno-0-8"></a><span class="c1"># 8200.0</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2656,6 +3028,13 @@ overwrite earlier ones.</p>
 
         <p>Sum numeric items (or a numeric field across items), skipping <code>None</code>/missing.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.sum--__codelineno-0-1" name="brush_hog.BrushHog.sum--__codelineno-0-1" href="#brush_hog.BrushHog.sum--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.sum--__codelineno-0-2" name="brush_hog.BrushHog.sum--__codelineno-0-2" href="#brush_hog.BrushHog.sum--__codelineno-0-2"></a><span class="c1"># 13999.0</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2675,6 +3054,13 @@ overwrite earlier ones.</p>
         <p>Compute the arithmetic mean of items (or a field), or <code>None</code> if empty.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.avg--__codelineno-0-1" name="brush_hog.BrushHog.avg--__codelineno-0-1" href="#brush_hog.BrushHog.avg--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">avg</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.avg--__codelineno-0-2" name="brush_hog.BrushHog.avg--__codelineno-0-2" href="#brush_hog.BrushHog.avg--__codelineno-0-2"></a><span class="c1"># 3499.75</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2692,6 +3078,13 @@ overwrite earlier ones.</p>
 
         <p>Return the minimum value across items (or a field), or <code>default</code> if empty.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.min--__codelineno-0-1" name="brush_hog.BrushHog.min--__codelineno-0-1" href="#brush_hog.BrushHog.min--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.min--__codelineno-0-2" name="brush_hog.BrushHog.min--__codelineno-0-2" href="#brush_hog.BrushHog.min--__codelineno-0-2"></a><span class="c1"># 99.0</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2711,6 +3104,13 @@ overwrite earlier ones.</p>
         <p>Return the maximum value across items (or a field), or <code>default</code> if empty.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.max--__codelineno-0-1" name="brush_hog.BrushHog.max--__codelineno-0-1" href="#brush_hog.BrushHog.max--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.max--__codelineno-0-2" name="brush_hog.BrushHog.max--__codelineno-0-2" href="#brush_hog.BrushHog.max--__codelineno-0-2"></a><span class="c1"># 8200.0</span>
+</code></pre></div>
+</details>
+
     </div>
 
 </div>
@@ -2728,6 +3128,13 @@ overwrite earlier ones.</p>
 
         <p>Compute <code>count</code>, <code>sum</code>, <code>avg</code>, <code>min</code>, and <code>max</code> in a single pass.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BrushHog.stats--__codelineno-0-1" name="brush_hog.BrushHog.stats--__codelineno-0-1" href="#brush_hog.BrushHog.stats--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span>
+<a id="brush_hog.BrushHog.stats--__codelineno-0-2" name="brush_hog.BrushHog.stats--__codelineno-0-2" href="#brush_hog.BrushHog.stats--__codelineno-0-2"></a><span class="c1"># {'count': 4, 'sum': 13999.0, 'avg': 3499.75, 'min': 99.0, 'max': 8200.0}</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2762,9 +3169,17 @@ overwrite earlier ones.</p>
 
 <details class="example" open>
   <summary>Example</summary>
-  <div class="highlight"><pre><span></span><code><a id="brush_hog.BQ--__codelineno-0-1" name="brush_hog.BQ--__codelineno-0-1" href="#brush_hog.BQ--__codelineno-0-1"></a><span class="n">BrushHog</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-<a id="brush_hog.BQ--__codelineno-0-2" name="brush_hog.BQ--__codelineno-0-2" href="#brush_hog.BQ--__codelineno-0-2"></a>    <span class="p">(</span><span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"active"</span><span class="p">)</span> <span class="o">|</span> <span class="n">BQ</span><span class="p">(</span><span class="n">priority__gte</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">BQ</span><span class="p">(</span><span class="n">region</span><span class="o">=</span><span class="s2">"internal"</span><span class="p">)</span>
-<a id="brush_hog.BQ--__codelineno-0-3" name="brush_hog.BQ--__codelineno-0-3" href="#brush_hog.BQ--__codelineno-0-3"></a><span class="p">)</span>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BQ--__codelineno-0-1" name="brush_hog.BQ--__codelineno-0-1" href="#brush_hog.BQ--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BQ</span><span class="p">,</span> <span class="n">BrushHog</span>
+<a id="brush_hog.BQ--__codelineno-0-2" name="brush_hog.BQ--__codelineno-0-2" href="#brush_hog.BQ--__codelineno-0-2"></a>
+<a id="brush_hog.BQ--__codelineno-0-3" name="brush_hog.BQ--__codelineno-0-3" href="#brush_hog.BQ--__codelineno-0-3"></a><span class="p">(</span>
+<a id="brush_hog.BQ--__codelineno-0-4" name="brush_hog.BQ--__codelineno-0-4" href="#brush_hog.BQ--__codelineno-0-4"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.BQ--__codelineno-0-5" name="brush_hog.BQ--__codelineno-0-5" href="#brush_hog.BQ--__codelineno-0-5"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.BQ--__codelineno-0-6" name="brush_hog.BQ--__codelineno-0-6" href="#brush_hog.BQ--__codelineno-0-6"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.BQ--__codelineno-0-7" name="brush_hog.BQ--__codelineno-0-7" href="#brush_hog.BQ--__codelineno-0-7"></a>    <span class="o">.</span><span class="n">where</span><span class="p">((</span><span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"overdue"</span><span class="p">)</span> <span class="o">|</span> <span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"disputed"</span><span class="p">))</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">BQ</span><span class="p">(</span><span class="n">currency</span><span class="o">=</span><span class="s2">"EUR"</span><span class="p">))</span>
+<a id="brush_hog.BQ--__codelineno-0-8" name="brush_hog.BQ--__codelineno-0-8" href="#brush_hog.BQ--__codelineno-0-8"></a>    <span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span>
+<a id="brush_hog.BQ--__codelineno-0-9" name="brush_hog.BQ--__codelineno-0-9" href="#brush_hog.BQ--__codelineno-0-9"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.BQ--__codelineno-0-10" name="brush_hog.BQ--__codelineno-0-10" href="#brush_hog.BQ--__codelineno-0-10"></a><span class="p">)</span>
+<a id="brush_hog.BQ--__codelineno-0-11" name="brush_hog.BQ--__codelineno-0-11" href="#brush_hog.BQ--__codelineno-0-11"></a><span class="c1"># ['inv-1', 'inv-3']</span>
 </code></pre></div>
 </details>
 
@@ -2801,6 +3216,16 @@ overwrite earlier ones.</p>
 
         <p>Evaluate whether <code>item</code> satisfies this query expression.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.BQ.matches--__codelineno-0-1" name="brush_hog.BQ.matches--__codelineno-0-1" href="#brush_hog.BQ.matches--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BQ</span><span class="p">,</span> <span class="n">BrushHog</span>
+<a id="brush_hog.BQ.matches--__codelineno-0-2" name="brush_hog.BQ.matches--__codelineno-0-2" href="#brush_hog.BQ.matches--__codelineno-0-2"></a>
+<a id="brush_hog.BQ.matches--__codelineno-0-3" name="brush_hog.BQ.matches--__codelineno-0-3" href="#brush_hog.BQ.matches--__codelineno-0-3"></a><span class="n">inv</span> <span class="o">=</span> <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="brush_hog.BQ.matches--__codelineno-0-4" name="brush_hog.BQ.matches--__codelineno-0-4" href="#brush_hog.BQ.matches--__codelineno-0-4"></a><span class="p">(</span><span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"overdue"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">BQ</span><span class="p">(</span><span class="n">amount__gte</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span><span class="o">.</span><span class="n">matches</span><span class="p">(</span><span class="n">inv</span><span class="p">)</span>
+<a id="brush_hog.BQ.matches--__codelineno-0-5" name="brush_hog.BQ.matches--__codelineno-0-5" href="#brush_hog.BQ.matches--__codelineno-0-5"></a><span class="c1"># True</span>
+</code></pre></div>
+</details>
 
     </div>
 
@@ -2868,6 +3293,17 @@ overwrite earlier ones.</p>
         <p>Base exception for all BrushHog errors.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.exceptions.BrushHogError--__codelineno-0-1" name="brush_hog.exceptions.BrushHogError--__codelineno-0-1" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span><span class="p">,</span> <span class="n">BrushHogError</span>
+<a id="brush_hog.exceptions.BrushHogError--__codelineno-0-2" name="brush_hog.exceptions.BrushHogError--__codelineno-0-2" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-2"></a>
+<a id="brush_hog.exceptions.BrushHogError--__codelineno-0-3" name="brush_hog.exceptions.BrushHogError--__codelineno-0-3" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="brush_hog.exceptions.BrushHogError--__codelineno-0-4" name="brush_hog.exceptions.BrushHogError--__codelineno-0-4" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-4"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.exceptions.BrushHogError--__codelineno-0-5" name="brush_hog.exceptions.BrushHogError--__codelineno-0-5" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-5"></a><span class="k">except</span> <span class="n">BrushHogError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="brush_hog.exceptions.BrushHogError--__codelineno-0-6" name="brush_hog.exceptions.BrushHogError--__codelineno-0-6" href="#brush_hog.exceptions.BrushHogError--__codelineno-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
 
 
 
@@ -2898,6 +3334,23 @@ overwrite earlier ones.</p>
 
         <p>Raised when a query expected at least one result but found none.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.exceptions.NotFoundError--__codelineno-0-1" name="brush_hog.exceptions.NotFoundError--__codelineno-0-1" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span><span class="p">,</span> <span class="n">NotFoundError</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-2" name="brush_hog.exceptions.NotFoundError--__codelineno-0-2" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-2"></a>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-3" name="brush_hog.exceptions.NotFoundError--__codelineno-0-3" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-4" name="brush_hog.exceptions.NotFoundError--__codelineno-0-4" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-4"></a>    <span class="p">(</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-5" name="brush_hog.exceptions.NotFoundError--__codelineno-0-5" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-5"></a>        <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-6" name="brush_hog.exceptions.NotFoundError--__codelineno-0-6" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-6"></a>        <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-7" name="brush_hog.exceptions.NotFoundError--__codelineno-0-7" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-7"></a>        <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-8" name="brush_hog.exceptions.NotFoundError--__codelineno-0-8" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-8"></a>        <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"cancelled"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-9" name="brush_hog.exceptions.NotFoundError--__codelineno-0-9" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-9"></a>        <span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-10" name="brush_hog.exceptions.NotFoundError--__codelineno-0-10" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-10"></a>    <span class="p">)</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-11" name="brush_hog.exceptions.NotFoundError--__codelineno-0-11" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-11"></a><span class="k">except</span> <span class="n">NotFoundError</span><span class="p">:</span>
+<a id="brush_hog.exceptions.NotFoundError--__codelineno-0-12" name="brush_hog.exceptions.NotFoundError--__codelineno-0-12" href="#brush_hog.exceptions.NotFoundError--__codelineno-0-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"No cancelled invoices found"</span><span class="p">)</span>
+</code></pre></div>
+</details>
 
 
 
@@ -2930,6 +3383,23 @@ overwrite earlier ones.</p>
         <p>Raised when <code>.one()</code> finds more than one matching result.</p>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-1" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-1" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span><span class="p">,</span> <span class="n">MultipleResultsError</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-2" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-2" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-2"></a>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-3" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-3" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-4" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-4" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-4"></a>    <span class="p">(</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-5" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-5" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-5"></a>        <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-6" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-6" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-6"></a>        <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-7" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-7" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-7"></a>        <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-8" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-8" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-8"></a>        <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"overdue"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-9" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-9" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-9"></a>        <span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-10" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-10" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-10"></a>    <span class="p">)</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-11" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-11" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-11"></a><span class="k">except</span> <span class="n">MultipleResultsError</span><span class="p">:</span>
+<a id="brush_hog.exceptions.MultipleResultsError--__codelineno-0-12" name="brush_hog.exceptions.MultipleResultsError--__codelineno-0-12" href="#brush_hog.exceptions.MultipleResultsError--__codelineno-0-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Expected 1 overdue invoice, found 2 (inv-1, inv-3)"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
 
 
 
@@ -2960,6 +3430,23 @@ overwrite earlier ones.</p>
 
         <p>Raised when a lookup expression or operator argument is invalid.</p>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-1" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-1" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span><span class="p">,</span> <span class="n">InvalidLookupError</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-2" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-2" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-2"></a>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-3" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-3" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-3"></a><span class="k">try</span><span class="p">:</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-4" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-4" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-4"></a>    <span class="p">(</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-5" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-5" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-5"></a>        <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-6" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-6" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-6"></a>        <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-7" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-7" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-7"></a>        <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-8" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-8" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-8"></a>        <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">amount__between</span><span class="o">=</span><span class="p">(</span><span class="mi">100</span><span class="p">,))</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-9" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-9" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-9"></a>        <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-10" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-10" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-10"></a>    <span class="p">)</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-11" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-11" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-11"></a><span class="k">except</span> <span class="n">InvalidLookupError</span><span class="p">:</span>
+<a id="brush_hog.exceptions.InvalidLookupError--__codelineno-0-12" name="brush_hog.exceptions.InvalidLookupError--__codelineno-0-12" href="#brush_hog.exceptions.InvalidLookupError--__codelineno-0-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"'between' requires a 2-tuple (low, high)"</span><span class="p">)</span>
+</code></pre></div>
+</details>
 
 
 
