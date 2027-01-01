@@ -7,6 +7,7 @@
 *Cut through nested JSON without brittle JSONPath strings or heavyweight DataFrames.*
 
 <p>
+  <a href="https://pypi.org/project/treebranch/"><img src="https://img.shields.io/pypi/v/treebranch?color=009688&logo=pypi&logoColor=white" alt="PyPI Version"></a>
   <a href="https://github.com/jamie-fernandez/treebranch/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treebranch/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="https://jamie-fernandez.github.io/treebranch/"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treebranch/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status"></a>
   <a href="https://jamie-fernandez.github.io/treebranch/"><img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage"></a>
@@ -85,7 +86,7 @@ flagged = (
 # ]
 ```
 
-> See the full sample payload in [examples/invoices.json](examples/invoices.json) or run [examples/quickstart.py](examples/quickstart.py).
+> See the full sample payload in [examples/invoices.json](https://github.com/jamie-fernandez/treebranch/blob/main/examples/invoices.json) or run [examples/quickstart.py](https://github.com/jamie-fernandez/treebranch/blob/main/examples/quickstart.py).
 
 ---
 
@@ -164,8 +165,8 @@ uv run mypy src
 uv run pytest -v
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for pull request guidelines and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+See [CONTRIBUTING.md](https://github.com/jamie-fernandez/treebranch/blob/main/CONTRIBUTING.md) for pull request guidelines and [SECURITY.md](https://github.com/jamie-fernandez/treebranch/blob/main/SECURITY.md) for reporting vulnerabilities.
 
 ## 📄 License
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](https://github.com/jamie-fernandez/treebranch/blob/main/LICENSE).
