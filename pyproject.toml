@@ -33,6 +33,7 @@ dev = [
     "pytest>=8.0.0",
     "ruff>=0.8.0",
     "mypy>=1.13.0",
+    "commitizen>=4.21.0",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -55,3 +56,11 @@ python_version = "3.10"
 strict = true
 mypy_path = "src"
 packages = ["bushwhacker"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+tag_format = "v$version"
+version_scheme = "pep440"
+version_provider = "pep621"
+update_changelog_on_bump = true
+major_version_zero = true
