@@ -14,16 +14,12 @@ keywords = [
     "dict",
     "dictionary",
     "query",
-    "fluent",
     "jsonpath",
-    "jmespath",
     "nested",
     "flatten",
     "filter",
     "traversal",
     "pipeline",
-    "zero-dependency",
-    "data",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
