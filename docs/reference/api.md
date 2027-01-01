@@ -1,13 +1,13 @@
 # API Reference
 
-## `Bushwhacker`
+## `Bushhog`
 
-::: bushwhacker.Bushwhacker
+::: bushhog.Bushhog
 
 ## `BQ`
 
-::: bushwhacker.BQ
+::: bushhog.BQ
 
 ## Exceptions
 
-::: bushwhacker.exceptions
+::: bushhog.exceptions

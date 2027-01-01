@@ -1,21 +1,21 @@
-# Contributing to Bushwhacker
+# Contributing to Bushhog
 
-Thank you for contributing to `bushwhacker`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
+Thank you for contributing to `bushhog`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
 
 ## Before You Start
 
 - **Bug reports and feature requests:** Open a GitHub issue with a minimal reproduction or use case before starting large changes.
 - **Security vulnerabilities:** Do not open a public issue. Follow [SECURITY.md](SECURITY.md) to report vulnerabilities privately.
-- **Zero-dependency rule:** `bushwhacker` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
+- **Zero-dependency rule:** `bushhog` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
 
 ## Local Setup
 
-`bushwhacker` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
+`bushhog` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
 
 1. Fork and clone the repository:
    ```bash
-   git clone git@github.com:<your-username>/bushwhacker.git
-   cd bushwhacker
+   git clone git@github.com:<your-username>/bushhog.git
+   cd bushhog
    ```
 2. Install development dependencies:
    ```bash

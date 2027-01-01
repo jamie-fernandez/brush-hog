@@ -1,16 +1,16 @@
 # 🌲 Queries & Pipelines
 
-Every `Bushwhacker` query is **immutable** and **lazy**. Calling a chainable method returns a new query without mutating or exhausting the original one, so you can safely branch and reuse base queries.
+Every `Bushhog` query is **immutable** and **lazy**. Calling a chainable method returns a new query without mutating or exhausting the original one, so you can safely branch and reuse base queries.
 
 !!! note "Lazy short-circuiting"
     Terminal methods like `.first()`, `.exists()`, and `.take(n)` pull only as many items from the underlying generator as needed—ideal for large JSON payloads.
 
 ## 📥 Entry Points
 
-- `Bushwhacker(data)` — wrap any Python `dict`, `list`, or nested structure.
-- `Bushwhacker.from_json(raw)` — parse a JSON string or `bytes`.
-- `Bushwhacker.from_file(path)` — load a JSON file from disk.
-- `Bushwhacker.from_iter(items)` — start a stream from any iterable of records.
+- `Bushhog(data)` — wrap any Python `dict`, `list`, or nested structure.
+- `Bushhog.from_json(raw)` — parse a JSON string or `bytes`.
+- `Bushhog.from_file(path)` — load a JSON file from disk.
+- `Bushhog.from_iter(items)` — start a stream from any iterable of records.
 
 ## 🧭 Navigation & Deep Traversal
 

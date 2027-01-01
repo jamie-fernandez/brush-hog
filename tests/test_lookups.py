@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from bushwhacker import BQ, Bushwhacker, InvalidLookupError
+from bushhog import BQ, Bushhog, InvalidLookupError
 
 
 @pytest.fixture
@@ -55,7 +55,7 @@ def records() -> list[dict[str, object]]:
 
 
 def test_comparison_operators(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(status="active").pluck("id").all() == [1, 3]
     assert q.where(status__eq="pending").pluck("id").all() == [2]
     assert q.where(status__ne="active").pluck("id").all() == [2, 4]
@@ -67,13 +67,13 @@ def test_comparison_operators(records: list[dict[str, object]]) -> None:
 
 
 def test_membership_operators(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(status__in=["active", "pending"]).pluck("id").all() == [1, 2, 3]
     assert q.where(status__not_in=["active", "pending"]).pluck("id").all() == [4]
 
 
 def test_string_operators(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(name__iexact="BOB JONES").pluck("id").all() == [2]
     assert q.where(name__contains="Smith").pluck("id").all() == [1]
     assert q.where(name__icontains="brown").pluck("id").all() == [3]
@@ -87,7 +87,7 @@ def test_string_operators(records: list[dict[str, object]]) -> None:
 
 
 def test_null_exists_and_type_operators(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(score__isnull=True).pluck("id").all() == [2]
     assert q.where(score__isnull=False).pluck("id").all() == [1, 3, 4]
     assert q.where(meta__note__exists=True).pluck("id").all() == [1, 3]
@@ -98,7 +98,7 @@ def test_null_exists_and_type_operators(records: list[dict[str, object]]) -> Non
 
 
 def test_collection_and_length_operators(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(tags__has="enterprise").pluck("id").all() == [1, 3]
     assert q.where(tags__contains="vip").pluck("id").all() == [1]
     assert q.where(tags__has_any=["vip", "starter"]).pluck("id").all() == [1, 2]
@@ -113,7 +113,7 @@ def test_collection_and_length_operators(records: list[dict[str, object]]) -> No
 
 
 def test_nested_paths_and_list_indices(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     assert q.where(meta__region__startswith="us-").pluck("id").all() == [1, 3]
     assert q.where(meta__tier__gte=2).pluck("id").all() == [1, 3]
     assert q.where(orders__0__sku="A-100").pluck("id").all() == [1, 3]
@@ -123,16 +123,16 @@ def test_nested_paths_and_list_indices(records: list[dict[str, object]]) -> None
 
 def test_direct_item_operators() -> None:
     nums = [1, 5, 10, 15, 20]
-    assert Bushwhacker.from_iter(nums).where(__gte=10).all() == [10, 15, 20]
-    assert Bushwhacker.from_iter(nums).where(__between=(5, 15)).all() == [5, 10, 15]
-    assert Bushwhacker.from_iter(["foo", "bar", "baz"]).where(__startswith="ba").all() == [
+    assert Bushhog.from_iter(nums).where(__gte=10).all() == [10, 15, 20]
+    assert Bushhog.from_iter(nums).where(__between=(5, 15)).all() == [5, 10, 15]
+    assert Bushhog.from_iter(["foo", "bar", "baz"]).where(__startswith="ba").all() == [
         "bar",
         "baz",
     ]
 
 
 def test_bq_boolean_composition(records: list[dict[str, object]]) -> None:
-    q = Bushwhacker.from_iter(records)
+    q = Bushhog.from_iter(records)
     expr = (BQ(status="pending") | BQ(meta__tier__gte=3)) & ~BQ(name__icontains="charlie")
     assert q.where(expr).pluck("id").all() == [1, 2]
 
@@ -154,7 +154,7 @@ def test_bq_boolean_composition(records: list[dict[str, object]]) -> None:
 
 def test_invalid_lookups() -> None:
     with pytest.raises(InvalidLookupError):
-        Bushwhacker.from_iter([{"x": 1}]).where(x__between=(1, 2, 3))
+        Bushhog.from_iter([{"x": 1}]).where(x__between=(1, 2, 3))
 
     with pytest.raises(InvalidLookupError):
-        Bushwhacker.from_iter([1, 2, 3]).where(__not_a_real_op=5)
+        Bushhog.from_iter([1, 2, 3]).where(__not_a_real_op=5)

@@ -1,50 +1,50 @@
 <div align="center">
 
-# 🌿 Bushwhacker
+# 🌿 Bushhog
 
 **Zero-dependency, fluent Python queries for messy, deeply nested dictionaries and JSON payloads.**
 
 *Cut through nested JSON without brittle JSONPath strings or heavyweight DataFrames.*
 
 <p>
-  <a href="https://github.com/jamie-fernandez/bushwhacker/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushwhacker/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status">
+  <a href="https://github.com/jamie-fernandez/bushhog/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushhog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status">
   </a>
-  <a href="https://jamie-fernandez.github.io/bushwhacker/">
-    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushwhacker/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status">
+  <a href="https://jamie-fernandez.github.io/bushhog/">
+    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushhog/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status">
   </a>
-  <a href="https://jamie-fernandez.github.io/bushwhacker/">
+  <a href="https://jamie-fernandez.github.io/bushhog/">
     <img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage">
   </a>
-  <a href="https://pypi.org/project/bushwhacker/">
+  <a href="https://pypi.org/project/bushhog/">
     <img src="https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white" alt="Supported Python Versions">
   </a>
-  <a href="https://github.com/jamie-fernandez/bushwhacker/blob/main/pyproject.toml">
+  <a href="https://github.com/jamie-fernandez/bushhog/blob/main/pyproject.toml">
     <img src="https://img.shields.io/badge/dependencies-0-009688" alt="Zero Dependencies">
   </a>
   <a href="https://mypy-lang.org/">
     <img src="https://img.shields.io/badge/typing-strict%20mypy-2A6DB2" alt="Strict Mypy Typing">
   </a>
-  <a href="https://github.com/jamie-fernandez/bushwhacker/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/jamie-fernandez/bushwhacker?color=blue" alt="MIT License">
+  <a href="https://github.com/jamie-fernandez/bushhog/blob/main/LICENSE">
+    <img src="https://img.shields.io/github/license/jamie-fernandez/bushhog?color=blue" alt="MIT License">
   </a>
 </p>
 
 <p>
-  <a href="https://jamie-fernandez.github.io/bushwhacker/"><strong>📖 Documentation</strong></a>
+  <a href="https://jamie-fernandez.github.io/bushhog/"><strong>📖 Documentation</strong></a>
   ·
-  <a href="https://jamie-fernandez.github.io/bushwhacker/dev/reference/api/"><strong>📚 API Reference</strong></a>
+  <a href="https://jamie-fernandez.github.io/bushhog/dev/reference/api/"><strong>📚 API Reference</strong></a>
   ·
-  <a href="https://github.com/jamie-fernandez/bushwhacker/issues"><strong>🐛 Report a Bug</strong></a>
+  <a href="https://github.com/jamie-fernandez/bushhog/issues"><strong>🐛 Report a Bug</strong></a>
   ·
-  <a href="https://github.com/jamie-fernandez/bushwhacker/blob/main/CONTRIBUTING.md"><strong>🤝 Contributing</strong></a>
+  <a href="https://github.com/jamie-fernandez/bushhog/blob/main/CONTRIBUTING.md"><strong>🤝 Contributing</strong></a>
 </p>
 
 </div>
 
 ---
 
-## ✨ Why Bushwhacker?
+## ✨ Why Bushhog?
 
 Real-world API responses and webhooks are deeply nested, inconsistent, and full of `None`s and missing keys. Writing defensive loops by hand gets ugly fast.
 
@@ -74,13 +74,13 @@ for region in payload.get("regions") or []:
 flagged.sort(key=lambda x: x["amount"], reverse=True)
 ```
 
-### ✅ After: One fluent `Bushwhacker` pipeline
+### ✅ After: One fluent `Bushhog` pipeline
 
 ```python
-from bushwhacker import BQ, Bushwhacker
+from bushhog import BQ, Bushhog
 
 flagged = (
-    Bushwhacker(payload)
+    Bushhog(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
@@ -105,9 +105,9 @@ flagged = (
 
 ---
 
-## ⚖️ How Bushwhacker Compares
+## ⚖️ How Bushhog Compares
 
-| Capability | 🌿 Bushwhacker | Raw Python Loops | JSONPath / JMESPath | Pandas |
+| Capability | 🌿 Bushhog | Raw Python Loops | JSONPath / JMESPath | Pandas |
 | :--- | :---: | :---: | :---: | :---: |
 | **Zero dependencies** | ✅ | ✅ | ❌ | ❌ |
 | **No brittle query strings** | ✅ | ✅ | ❌ | ✅ |
@@ -121,13 +121,13 @@ flagged = (
 ## 📦 Installation
 
 ```bash
-uv add bushwhacker
+uv add bushhog
 ```
 
 Or with `pip`:
 
 ```bash
-pip install bushwhacker
+pip install bushhog
 ```
 
 ---
@@ -136,13 +136,13 @@ pip install bushwhacker
 
 | Area | Highlights |
 | :--- | :--- |
-| **📥 Entry Points** | `Bushwhacker(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
+| **📥 Entry Points** | `Bushhog(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
 | **🌲 Deep Traversal** | `.at(*keys)`, `.find(key)`, `.find_where(...)`, `.walk()`, `.each()`, `.flatten()` |
 | **🔎 Filtering & `BQ`** | `.where()`, `.exclude()`, 25+ `__` operators (`gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt`, …), and `BQ` boolean logic |
 | **✂️ Reshaping** | `.pluck()`, `.select()`, `.omit()`, `.map()`, `.flat_map()`, `.unique()`, `.compact()`, `.sort_by()`, `.take()`, `.skip()`, `.slice()` |
 | **📊 Terminals** | `.all()`, `.first()`, `.last()`, `.one()`, `.count()`, `.exists()`, `.group_by()`, `.index_by()`, `.sum()`, `.avg()`, `.min()`, `.max()`, `.stats()` |
 
-👉 **Explore the full guides and API reference in the [Documentation](https://jamie-fernandez.github.io/bushwhacker/).**
+👉 **Explore the full guides and API reference in the [Documentation](https://jamie-fernandez.github.io/bushhog/).**
 
 ---
 

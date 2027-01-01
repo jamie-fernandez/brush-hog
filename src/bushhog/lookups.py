@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping, Sequence, Sized
 from typing import Any
 
-from bushwhacker.exceptions import InvalidLookupError
+from bushhog.exceptions import InvalidLookupError
 
 Predicate = Callable[[Any], bool]
 
@@ -353,7 +353,7 @@ class BQ:
 
     Example:
         ```python
-        Bushwhacker(data).find("orders").each().where(
+        Bushhog(data).find("orders").each().where(
             (BQ(status="active") | BQ(priority__gte=3)) & ~BQ(region="internal")
         )
         ```

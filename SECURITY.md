@@ -2,19 +2,19 @@
 
 ## Supported Versions
 
-Only the latest released version of `bushwhacker` receives security fixes.
+Only the latest released version of `bushhog` receives security fixes.
 
 ## Reporting a Vulnerability
 
 Do not open a public GitHub issue for security vulnerabilities.
 
-Instead, report vulnerabilities privately using [GitHub Private Vulnerability Reporting](https://github.com/jamie-fernandez/bushwhacker/security/advisories/new).
+Instead, report vulnerabilities privately using [GitHub Private Vulnerability Reporting](https://github.com/jamie-fernandez/bushhog/security/advisories/new).
 
 Include as much of the following as you can:
 
 - A clear description of the vulnerability and its impact.
 - Minimal steps or a code snippet to reproduce the issue.
-- The affected `bushwhacker` and Python versions.
+- The affected `bushhog` and Python versions.
 
 ## What to Expect
 

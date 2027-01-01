@@ -1,17 +1,17 @@
-# 🌿 Bushwhacker
+# 🌿 Bushhog
 
 *Zero-dependency, fluent Python 3.10+ queries for messy, deeply nested dictionaries and JSON payloads.*
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushwhacker/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/bushwhacker/actions/workflows/ci.yml)
-[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/bushwhacker)
-[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/bushwhacker/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/bushwhacker/blob/main/pyproject.toml)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/bushhog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/bushhog/actions/workflows/ci.yml)
+[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/bushhog)
+[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/bushhog/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/bushhog/blob/main/pyproject.toml)
 [![Strict Mypy Typing](https://img.shields.io/badge/typing-strict%20mypy-2A6DB2)](https://mypy-lang.org/)
-[![MIT License](https://img.shields.io/github/license/jamie-fernandez/bushwhacker?color=blue)](https://github.com/jamie-fernandez/bushwhacker/blob/main/LICENSE)
+[![MIT License](https://img.shields.io/github/license/jamie-fernandez/bushhog?color=blue)](https://github.com/jamie-fernandez/bushhog/blob/main/LICENSE)
 
 ---
 
-## ✨ Why Bushwhacker?
+## ✨ Why Bushhog?
 
 - 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
 - ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
@@ -22,22 +22,22 @@
 ## 📦 Installation
 
 ```bash
-uv add bushwhacker
+uv add bushhog
 ```
 
 Or with `pip`:
 
 ```bash
-pip install bushwhacker
+pip install bushhog
 ```
 
 ## 🚀 Quick Start
 
 ```python
-from bushwhacker import BQ, Bushwhacker
+from bushhog import BQ, Bushhog
 
 flagged_invoices = (
-    Bushwhacker(payload)
+    Bushhog(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
@@ -51,7 +51,7 @@ flagged_invoices = (
 ```
 
 !!! tip "Why `BQ`?"
-    Boolean expressions use `BQ` (Bushwhacker Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
+    Boolean expressions use `BQ` (Bushhog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
 ## 🧭 Next Steps
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from bushwhacker import BQ, Bushwhacker, MultipleResultsError, NotFoundError
+from bushhog import BQ, Bushhog, MultipleResultsError, NotFoundError
 
 
 def test_lazy_short_circuiting() -> None:
@@ -19,8 +19,8 @@ def test_lazy_short_circuiting() -> None:
             counts["pulled"] += 1
             yield {"id": i, "even": i % 2 == 0}
 
-    # Using Bushwhacker(None).flat_map(...) keeps the generator completely lazy.
-    q = Bushwhacker(None).flat_map(lambda _: counting_gen()).where(even=True, id__gte=10)
+    # Using Bushhog(None).flat_map(...) keeps the generator completely lazy.
+    q = Bushhog(None).flat_map(lambda _: counting_gen()).where(even=True, id__gte=10)
 
     first = q.first()
     assert first == {"id": 10, "even": True}
@@ -43,7 +43,7 @@ def test_immutability_and_branching() -> None:
             {"id": 3, "status": "paid", "total": 200},
         ]
     }
-    base = Bushwhacker(payload).at("orders").each()
+    base = Bushhog(payload).at("orders").each()
     paid = base.where(status="paid")
     refunded = base.where(status="refunded")
 
@@ -61,7 +61,7 @@ def test_projection_reshaping_and_sorting() -> None:
         {"id": 2, "secret": "z", "profile": {"name": "Ben", "age": 25}},
     ]
     projected = (
-        Bushwhacker.from_iter(users)
+        Bushhog.from_iter(users)
         .sort_by("profile__age")
         .select("id", name="profile__name", age="profile__age")
         .all()
@@ -72,7 +72,7 @@ def test_projection_reshaping_and_sorting() -> None:
         {"id": 1, "name": "Ada", "age": None},
     ]
 
-    omitted = Bushwhacker.from_iter(users).omit("secret").first()
+    omitted = Bushhog.from_iter(users).omit("secret").first()
     assert omitted == {"id": 3, "profile": {"name": "Cara", "age": 30}}
 
 
@@ -83,13 +83,13 @@ def test_unique_handles_unhashable_dicts_and_keys() -> None:
         {"sku": "A", "meta": {"color": "red"}},
         {"sku": "A", "meta": {"color": "green"}},
     ]
-    assert len(Bushwhacker.from_iter(items).unique().all()) == 3
-    assert Bushwhacker.from_iter(items).unique(key="sku").pluck("sku").all() == ["A", "B"]
+    assert len(Bushhog.from_iter(items).unique().all()) == 3
+    assert Bushhog.from_iter(items).unique(key="sku").pluck("sku").all() == ["A", "B"]
 
 
 def test_slicing_compact_tap_and_terminals() -> None:
     seen: list[int] = []
-    q = Bushwhacker.from_iter([None, 10, 20, None, 30, 40, 50]).compact()
+    q = Bushhog.from_iter([None, 10, 20, None, 30, 40, 50]).compact()
     assert q.skip(1).take(3).tap(seen.append).all() == [20, 30, 40]
     assert seen == [20, 30, 40]
     assert q.slice(1, 4, 2).all() == [20, 40]
@@ -100,10 +100,10 @@ def test_slicing_compact_tap_and_terminals() -> None:
 
 def test_one_errors() -> None:
     with pytest.raises(NotFoundError):
-        Bushwhacker.from_iter([]).one()
+        Bushhog.from_iter([]).one()
     with pytest.raises(MultipleResultsError):
-        Bushwhacker.from_iter([1, 2]).one()
-    assert Bushwhacker.from_iter([42]).one() == 42
+        Bushhog.from_iter([1, 2]).one()
+    assert Bushhog.from_iter([42]).one() == 42
 
 
 def test_grouping_indexing_and_aggregations() -> None:
@@ -113,7 +113,7 @@ def test_grouping_indexing_and_aggregations() -> None:
         {"id": "c", "dept": "sales", "salary": 150},
         {"id": "d", "dept": "sales", "salary": None},
     ]
-    q = Bushwhacker.from_iter(items)
+    q = Bushhog.from_iter(items)
 
     grouped = q.group_by("dept")
     assert set(grouped.keys()) == {"eng", "sales"}
@@ -134,7 +134,7 @@ def test_grouping_indexing_and_aggregations() -> None:
         "max": 200,
     }
 
-    empty = Bushwhacker.from_iter([])
+    empty = Bushhog.from_iter([])
     assert empty.sum() == 0
     assert empty.avg() is None
     assert empty.min(default=-1) == -1
@@ -144,11 +144,11 @@ def test_grouping_indexing_and_aggregations() -> None:
 def test_from_json_and_from_file(tmp_path: Path) -> None:
     payload = {"service": "billing", "events": [{"code": 200}, {"code": 500}]}
     raw = json.dumps(payload)
-    assert Bushwhacker.from_json(raw).find("code").where(__gte=500).one() == 500
+    assert Bushhog.from_json(raw).find("code").where(__gte=500).one() == 500
 
     file_path = tmp_path / "payload.json"
     file_path.write_text(raw, encoding="utf-8")
-    assert Bushwhacker.from_file(file_path).at("service").one() == "billing"
+    assert Bushhog.from_file(file_path).at("service").one() == "billing"
 
 
 def test_enterprise_nested_payload_workflow() -> None:
@@ -203,7 +203,7 @@ def test_enterprise_nested_payload_workflow() -> None:
 
     # Find all high-value overdue or disputed invoices across enterprise accounts
     flagged = (
-        Bushwhacker(enterprise_payload)
+        Bushhog(enterprise_payload)
         .find("accounts")
         .each()
         .where(tier="enterprise")
