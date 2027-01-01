@@ -1,6 +1,6 @@
 # 📜 Changelog
 
-All notable changes to **TreeChain** are documented in this file.
+All notable changes to **TreeBranch** are documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/), with entries generated automatically via `uv run cz bump`.
 

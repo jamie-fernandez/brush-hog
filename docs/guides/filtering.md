@@ -17,7 +17,7 @@ Separate nested dictionary keys and list indices with double underscores (`__`),
 ## Nested paths and list indices
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 records = [
     {"id": 1, "meta": {"region": "us-east", "tier": 3}, "orders": [{"sku": "A-100", "total": 250}]},
@@ -25,7 +25,7 @@ records = [
 ]
 
 matches = (
-    TreeChain.from_iter(records)
+    TreeBranch.from_iter(records)
     .where(meta__region__startswith="us-", orders__0__sku="A-100")
     .pluck("id")
     .all()
@@ -38,9 +38,9 @@ matches = (
 Use a leading double underscore (`__`) to filter primitive streams directly:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
-TreeChain.from_iter([1, 5, 10, 15, 20]).where(__between=(5, 15)).all()
+TreeBranch.from_iter([1, 5, 10, 15, 20]).where(__between=(5, 15)).all()
 # [5, 10, 15]
 ```
 
@@ -49,10 +49,10 @@ TreeChain.from_iter([1, 5, 10, 15, 20]).where(__between=(5, 15)).all()
 Combine conditions with `&` (AND), `|` (OR), and `~` (NOT) using `TQ`, and freely mix `TQ` with plain callables and keyword lookups:
 
 ```python
-from treechain import TQ, TreeChain
+from treebranch import TQ, TreeBranch
 
 expr = (TQ(status="pending") | TQ(meta__tier__gte=3)) & ~TQ(name__icontains="test")
-matches = TreeChain.from_iter(records).where(expr, lambda r: len(r.get("orders", [])) >= 1).all()
+matches = TreeBranch.from_iter(records).where(expr, lambda r: len(r.get("orders", [])) >= 1).all()
 ```
 
 !!! tip "Dirty-data resilience"

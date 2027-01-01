@@ -1,30 +1,30 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in `treechain`.
+Instructions for AI coding agents working in `treebranch`.
 
 ## Project Overview
 
-`treechain` is a zero-dependency, fluent Python 3.10+ query library for navigating, filtering, reshaping, and aggregating nested dictionaries and JSON payloads.
+`treebranch` is a zero-dependency, fluent Python 3.10+ query library for navigating, filtering, reshaping, and aggregating nested dictionaries and JSON payloads.
 
 ### Non-Negotiable Design Invariants
 - **Zero runtime dependencies:** `[project.dependencies]` in `pyproject.toml` must stay empty. Use Python 3.10+ standard library modules only.
-- **Immutable, lazy pipelines:** Every chainable method on `TreeChain` returns a new `TreeChain` instance backed by lazy generators. Terminal methods (`.first()`, `.exists()`, `.take()`, etc.) must short-circuit without materializing unnecessary items.
+- **Immutable, lazy pipelines:** Every chainable method on `TreeBranch` returns a new `TreeBranch` instance backed by lazy generators. Terminal methods (`.first()`, `.exists()`, `.take()`, etc.) must short-circuit without materializing unnecessary items.
 - **Dirty-data resilience:** Missing keys, `None` values, and mixed types must never crash lookups, comparisons, or sorting. Cyclic structures must not cause infinite recursion.
 - **Strict static typing:** The package ships `py.typed` and must pass `mypy --strict` targeting Python 3.10+.
 
 ## Repository Layout
 
 ```text
-src/treechain/
+src/treebranch/
 ├── __init__.py      # Public API exports and __version__
-├── exceptions.py    # TreeChainError hierarchy
+├── exceptions.py    # TreeBranchError hierarchy
 ├── lookups.py       # Django-style __ lookup parsing and TQ expressions
-├── query.py         # TreeChain fluent query class and terminal methods
+├── query.py         # TreeBranch fluent query class and terminal methods
 ├── traversal.py     # Deep traversal, walk, find, and cycle-safe helpers
 └── py.typed         # PEP 561 marker
 tests/
 ├── test_lookups.py  # Unit tests for lookups and TQ expressions
-├── test_query.py    # Unit tests for TreeChain chaining and terminals
+├── test_query.py    # Unit tests for TreeBranch chaining and terminals
 └── test_traversal.py # Unit tests for traversal and cycle safety
 ```
 
@@ -47,8 +47,8 @@ Always run `ruff check .`, `mypy src`, and `pytest -v` before committing or open
 ## Coding Conventions
 
 - Start modules with `from __future__ import annotations`.
-- Match the existing public API surface in `src/treechain/__init__.py` (`__all__`). Update `__all__` and `README.md` if adding public symbols.
-- Keep `pyproject.toml` `version` and `src/treechain/__init__.py` `__version__` synchronized on releases.
+- Match the existing public API surface in `src/treebranch/__init__.py` (`__all__`). Update `__all__` and `README.md` if adding public symbols.
+- Keep `pyproject.toml` `version` and `src/treebranch/__init__.py` `__version__` synchronized on releases.
 - Add focused unit tests in the matching `tests/test_*.py` file for every new feature, edge case, or bug fix (including `None`, missing keys, mixed types, and cyclic inputs where relevant).
 
 ## Git, Commits, and CI Rules

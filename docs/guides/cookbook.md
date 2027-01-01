@@ -7,14 +7,14 @@ Common nested-JSON problems people reach for recursive functions, JSONPath, or P
 **Instead of** writing a recursive `extract_keys(obj, target_key)` generator:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = {
     "user": {"name": "Alice", "id": 1},
     "friends": [{"user": {"name": "Bob", "id": 2}}],
 }
 
-names = TreeChain(data).find("name").all()
+names = TreeBranch(data).find("name").all()
 # ["Alice", "Bob"]
 ```
 
@@ -23,7 +23,7 @@ names = TreeChain(data).find("name").all()
 **Instead of** parsing brittle strings like `$.store.books[?(@.price > 15)].title`:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = {
     "store": {
@@ -35,7 +35,7 @@ data = {
 }
 
 expensive_titles = (
-    TreeChain(data).at("store", "books").each().where(price__gt=15).pluck("title").all()
+    TreeBranch(data).at("store", "books").each().where(price__gt=15).pluck("title").all()
 )
 # ["Advanced Python"]
 ```
@@ -45,14 +45,14 @@ expensive_titles = (
 **Instead of** installing Pandas just to flatten nested API responses into flat dicts:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = [
     {"id": 1, "info": {"name": "Alice", "location": {"city": "New York"}}},
     {"id": 2, "info": {"name": "Bob", "location": {"city": "Chicago"}}},
 ]
 
-flat = TreeChain.from_iter(data).select("id", name="info__name", city="info__location__city").all()
+flat = TreeBranch.from_iter(data).select("id", name="info__name", city="info__location__city").all()
 # [
 #     {"id": 1, "name": "Alice", "city": "New York"},
 #     {"id": 2, "name": "Bob", "city": "Chicago"},
@@ -64,7 +64,7 @@ flat = TreeChain.from_iter(data).select("id", name="info__name", city="info__loc
 **Instead of** crashing with `TypeError: '<' not supported between instances of 'NoneType' and 'int'`:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 rows = [
     {"id": 1, "metrics": {"latency_ms": 120}},
@@ -73,14 +73,14 @@ rows = [
     {"id": 4, "metrics": {"latency_ms": 45}},
 ]
 
-ordered_ids = TreeChain.from_iter(rows).sort_by("metrics__latency_ms").pluck("id").all()
+ordered_ids = TreeBranch.from_iter(rows).sort_by("metrics__latency_ms").pluck("id").all()
 # [4, 1, 2, 3]  # None and missing keys sort cleanly to the end
 ```
 
 ## 5. Deduplicate a list of dicts without `TypeError: unhashable type: 'dict'`
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 events = [
     {"event": "click", "meta": {"page": "/home"}},
@@ -88,7 +88,7 @@ events = [
     {"event": "signup", "meta": {"page": "/pricing"}},
 ]
 
-unique_events = TreeChain.from_iter(events).unique().all()
+unique_events = TreeBranch.from_iter(events).unique().all()
 # [{"event": "click", "meta": {"page": "/home"}}, {"event": "signup", "meta": {"page": "/pricing"}}]
 ```
 
@@ -97,7 +97,7 @@ unique_events = TreeChain.from_iter(events).unique().all()
 When scanning thousands of records for the first match, `.first()` and `.exists()` stop pulling from the generator immediately:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 
 def stream_records():
@@ -106,7 +106,7 @@ def stream_records():
 
 
 first_match = (
-    TreeChain(None).flat_map(lambda _: stream_records()).where(even=True, id__gte=10).first()
+    TreeBranch(None).flat_map(lambda _: stream_records()).where(even=True, id__gte=10).first()
 )
 # {"id": 10, "even": True}  # only pulled 11 items, not 1,000,000
 ```

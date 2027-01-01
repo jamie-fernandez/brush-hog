@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "treechain"
+name = "treebranch"
 version = "0.2.0"
 description = "Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads."
 readme = "README.md"
@@ -24,10 +24,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/jamie-fernandez/treechain"
-Documentation = "https://jamie-fernandez.github.io/treechain/"
-Repository = "https://github.com/jamie-fernandez/treechain"
-Issues = "https://github.com/jamie-fernandez/treechain/issues"
+Homepage = "https://github.com/jamie-fernandez/treebranch"
+Documentation = "https://jamie-fernandez.github.io/treebranch/"
+Repository = "https://github.com/jamie-fernandez/treebranch"
+Issues = "https://github.com/jamie-fernandez/treebranch/issues"
 
 [dependency-groups]
 dev = [
@@ -43,7 +43,7 @@ docs = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/treechain"]
+packages = ["src/treebranch"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -61,7 +61,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 python_version = "3.10"
 strict = true
 mypy_path = "src"
-packages = ["treechain"]
+packages = ["treebranch"]
 
 [tool.commitizen]
 name = "cz_conventional_commits"
@@ -69,7 +69,7 @@ tag_format = "v$version"
 version_scheme = "pep440"
 version_provider = "pep621"
 version_files = [
-    "src/treechain/__init__.py:__version__",
+    "src/treebranch/__init__.py:__version__",
 ]
 update_changelog_on_bump = true
 changelog_incremental = true

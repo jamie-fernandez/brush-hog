@@ -3,20 +3,20 @@ hide:
   - navigation
 ---
 
-# 🌿 TreeChain
+# 🌿 TreeBranch
 
 *Zero-dependency, fluent Python 3.10+ queries for messy, deeply nested dictionaries and JSON payloads.*
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treechain/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/treechain/actions/workflows/ci.yml)
-[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/treechain)
-[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/treechain/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/treechain/blob/main/pyproject.toml)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treebranch/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/treebranch/actions/workflows/ci.yml)
+[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/treebranch)
+[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/treebranch/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/treebranch/blob/main/pyproject.toml)
 [![Strict Mypy Typing](https://img.shields.io/badge/typing-strict%20mypy-2A6DB2)](https://mypy-lang.org/)
-[![MIT License](https://img.shields.io/github/license/jamie-fernandez/treechain?color=blue)](https://github.com/jamie-fernandez/treechain/blob/main/LICENSE)
+[![MIT License](https://img.shields.io/github/license/jamie-fernandez/treebranch?color=blue)](https://github.com/jamie-fernandez/treebranch/blob/main/LICENSE)
 
 ---
 
-## ✨ Why TreeChain?
+## ✨ Why TreeBranch?
 
 - 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
 - ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
@@ -29,18 +29,18 @@ hide:
 === "uv"
 
     ```bash
-    uv add treechain
+    uv add treebranch
     ```
 
 === "pip"
 
     ```bash
-    pip install treechain
+    pip install treebranch
     ```
 
 ## 🚀 Quick Start
 
-Suppose you have a nested billing payload with regions, accounts, and invoices (see [`examples/invoices.json`](https://github.com/jamie-fernandez/treechain/blob/main/examples/invoices.json) and [`examples/quickstart.py`](https://github.com/jamie-fernandez/treechain/blob/main/examples/quickstart.py)):
+Suppose you have a nested billing payload with regions, accounts, and invoices (see [`examples/invoices.json`](https://github.com/jamie-fernandez/treebranch/blob/main/examples/invoices.json) and [`examples/quickstart.py`](https://github.com/jamie-fernandez/treebranch/blob/main/examples/quickstart.py)):
 
 ```python
 payload = {
@@ -85,10 +85,10 @@ payload = {
 Query all overdue or disputed invoices of at least `1000` across enterprise accounts, sorted highest first:
 
 ```python
-from treechain import TQ, TreeChain
+from treebranch import TQ, TreeBranch
 
 flagged_invoices = (
-    TreeChain(payload)
+    TreeBranch(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
@@ -110,14 +110,14 @@ Result:
 ]
 ```
 
-You can also load directly from disk with `TreeChain.from_file("examples/invoices.json")`.
+You can also load directly from disk with `TreeBranch.from_file("examples/invoices.json")`.
 
 !!! tip "Why `TQ`?"
-    Boolean expressions use `TQ` (TreeChain Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
+    Boolean expressions use `TQ` (TreeBranch Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
 ## 🧭 Explore the Docs
 
-- ✨ **[Features](features.md)** — Full capabilities and how TreeChain compares to raw loops, JSONPath, and Pandas.
+- ✨ **[Features](features.md)** — Full capabilities and how TreeBranch compares to raw loops, JSONPath, and Pandas.
 - 📘 **[Guides](guides/index.md)** — Working examples for inputs, traversal, filtering, reshaping, aggregations, and real-world cookbook recipes.
 - 📚 **[Reference](reference/api.md)** — Auto-generated API reference with full type signatures.
 - 📜 **[Changelog](changelog.md)** — Release history and notable changes.

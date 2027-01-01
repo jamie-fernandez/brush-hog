@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping, Sequence, Sized
 from typing import Any
 
-from treechain.exceptions import InvalidLookupError
+from treebranch.exceptions import InvalidLookupError
 
 Predicate = Callable[[Any], bool]
 
@@ -353,10 +353,10 @@ class TQ:
 
     Example:
         ```python
-        from treechain import TQ, TreeChain
+        from treebranch import TQ, TreeBranch
 
         (
-            TreeChain(invoices)
+            TreeBranch(invoices)
             .find("invoices")
             .each()
             .where((TQ(status="overdue") | TQ(status="disputed")) & ~TQ(currency="EUR"))
@@ -377,9 +377,9 @@ class TQ:
 
         Example:
             ```python
-            from treechain import TQ, TreeChain
+            from treebranch import TQ, TreeBranch
 
-            inv = TreeChain(invoices).find("invoices").each().first()
+            inv = TreeBranch(invoices).find("invoices").each().first()
             (TQ(status="overdue") & TQ(amount__gte=1000)).matches(inv)
             # True
             ```

@@ -5,9 +5,9 @@ Terminal methods execute the lazy pipeline and return concrete Python values.
 ## Retrieving items (`.all()`, `.first()`, `.last()`, `.one()`)
 
 ```python
-from treechain import TreeChain, MultipleResultsError, NotFoundError
+from treebranch import TreeBranch, MultipleResultsError, NotFoundError
 
-q = TreeChain.from_iter([10, 20, 30])
+q = TreeBranch.from_iter([10, 20, 30])
 
 q.all()  # [10, 20, 30]
 q.first()  # 10 (short-circuits after 1st match)
@@ -18,13 +18,13 @@ q.where(__gt=99).first(default=-1)  # -1
 Use `.one()` when you expect **exactly one** match—it raises `NotFoundError` if empty and `MultipleResultsError` if more than one item matches:
 
 ```python
-TreeChain.from_iter([42]).one()  # 42
+TreeBranch.from_iter([42]).one()  # 42
 ```
 
 ## Counting & existence (`.count()`, `.exists()`, `bool()`)
 
 ```python
-q = TreeChain.from_iter([10, 20, 30])
+q = TreeBranch.from_iter([10, 20, 30])
 
 q.count()  # 3
 q.exists()  # True (short-circuits on 1st match)
@@ -34,7 +34,7 @@ bool(q.where(__gt=99))  # False
 ## Grouping & indexing (`.group_by()`, `.index_by()`)
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 staff = [
     {"id": "a", "dept": "eng", "salary": 100},
@@ -43,7 +43,7 @@ staff = [
     {"id": "d", "dept": "sales", "salary": None},
 ]
 
-q = TreeChain.from_iter(staff)
+q = TreeBranch.from_iter(staff)
 
 by_dept = q.group_by("dept")
 # {"eng": [...2 items...], "sales": [...2 items...]}

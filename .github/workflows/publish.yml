@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/treechain
+      url: https://pypi.org/p/treebranch
     permissions:
       id-token: write
 
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/treechain
+      url: https://test.pypi.org/p/treebranch
     permissions:
       id-token: write
 
@@ -159,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/treechain/${{ needs.build-pr-rc.outputs.rc_version }}/
+      url: https://test.pypi.org/project/treebranch/${{ needs.build-pr-rc.outputs.rc_version }}/
     permissions:
       id-token: write
       pull-requests: write
@@ -183,21 +183,21 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
-          MARKER="<!-- treechain-rc-comment -->"
+          MARKER="<!-- treebranch-rc-comment -->"
           BODY=$(cat <<EOF
           ${MARKER}
           ### Release Candidate Published to TestPyPI
 
-          Version: \`${RC_VERSION}\` ([View on TestPyPI](https://test.pypi.org/project/treechain/${RC_VERSION}/))
+          Version: \`${RC_VERSION}\` ([View on TestPyPI](https://test.pypi.org/project/treebranch/${RC_VERSION}/))
 
           Install with \`uv\`:
           \`\`\`bash
-          uv pip install --pre --index-url https://test.pypi.org/simple/ treechain==${RC_VERSION}
+          uv pip install --pre --index-url https://test.pypi.org/simple/ treebranch==${RC_VERSION}
           \`\`\`
 
           Or with \`pip\`:
           \`\`\`bash
-          pip install --pre --index-url https://test.pypi.org/simple/ treechain==${RC_VERSION}
+          pip install --pre --index-url https://test.pypi.org/simple/ treebranch==${RC_VERSION}
           \`\`\`
           EOF
           )

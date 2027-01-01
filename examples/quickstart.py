@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from treechain import TQ, TreeChain
+from treebranch import TQ, TreeBranch
 
 PAYLOAD: dict[str, Any] = {
     "tenant": "acme-corp",
@@ -68,7 +68,7 @@ PAYLOAD: dict[str, Any] = {
 
 def main() -> None:
     flagged_invoices = (
-        TreeChain(PAYLOAD)
+        TreeBranch(PAYLOAD)
         .find("accounts")
         .each()
         .where(tier="enterprise")
@@ -83,7 +83,7 @@ def main() -> None:
 
     json_path = Path(__file__).with_name("invoices.json")
     from_json = (
-        TreeChain.from_file(json_path)
+        TreeBranch.from_file(json_path)
         .find("accounts")
         .each()
         .where(tier="enterprise")

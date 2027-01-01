@@ -1,33 +1,33 @@
-"""Custom exceptions for TreeChain."""
+"""Custom exceptions for TreeBranch."""
 
 from __future__ import annotations
 
 
-class TreeChainError(Exception):
-    """Base exception for all TreeChain errors.
+class TreeBranchError(Exception):
+    """Base exception for all TreeBranch errors.
 
     Example:
         ```python
-        from treechain import TreeChain, TreeChainError
+        from treebranch import TreeBranch, TreeBranchError
 
         try:
-            TreeChain(invoices).find("invoices").each().one()
-        except TreeChainError as exc:
+            TreeBranch(invoices).find("invoices").each().one()
+        except TreeBranchError as exc:
             print(exc)
         ```
     """
 
 
-class NotFoundError(TreeChainError):
+class NotFoundError(TreeBranchError):
     """Raised when a query expected at least one result but found none.
 
     Example:
         ```python
-        from treechain import TreeChain, NotFoundError
+        from treebranch import TreeBranch, NotFoundError
 
         try:
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .where(status="cancelled")
@@ -39,16 +39,16 @@ class NotFoundError(TreeChainError):
     """
 
 
-class MultipleResultsError(TreeChainError):
+class MultipleResultsError(TreeBranchError):
     """Raised when `.one()` finds more than one matching result.
 
     Example:
         ```python
-        from treechain import TreeChain, MultipleResultsError
+        from treebranch import TreeBranch, MultipleResultsError
 
         try:
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .where(status="overdue")
@@ -60,16 +60,16 @@ class MultipleResultsError(TreeChainError):
     """
 
 
-class InvalidLookupError(TreeChainError):
+class InvalidLookupError(TreeBranchError):
     """Raised when a lookup expression or operator argument is invalid.
 
     Example:
         ```python
-        from treechain import TreeChain, InvalidLookupError
+        from treebranch import TreeBranch, InvalidLookupError
 
         try:
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .where(amount__between=(100,))

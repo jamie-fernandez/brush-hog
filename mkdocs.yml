@@ -1,8 +1,8 @@
-site_name: TreeChain
+site_name: TreeBranch
 site_description: Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads.
-site_url: https://jamie-fernandez.github.io/treechain/
-repo_name: jamie-fernandez/treechain
-repo_url: https://github.com/jamie-fernandez/treechain
+site_url: https://jamie-fernandez.github.io/treebranch/
+repo_name: jamie-fernandez/treebranch
+repo_url: https://github.com/jamie-fernandez/treebranch
 
 theme:
   name: material

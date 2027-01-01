@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from treechain import TQ, MultipleResultsError, NotFoundError, TreeChain
+from treebranch import TQ, MultipleResultsError, NotFoundError, TreeBranch
 
 
 def test_lazy_short_circuiting() -> None:
@@ -19,8 +19,8 @@ def test_lazy_short_circuiting() -> None:
             counts["pulled"] += 1
             yield {"id": i, "even": i % 2 == 0}
 
-    # Using TreeChain(None).flat_map(...) keeps the generator completely lazy.
-    q = TreeChain(None).flat_map(lambda _: counting_gen()).where(even=True, id__gte=10)
+    # Using TreeBranch(None).flat_map(...) keeps the generator completely lazy.
+    q = TreeBranch(None).flat_map(lambda _: counting_gen()).where(even=True, id__gte=10)
 
     first = q.first()
     assert first == {"id": 10, "even": True}
@@ -43,7 +43,7 @@ def test_immutability_and_branching() -> None:
             {"id": 3, "status": "paid", "total": 200},
         ]
     }
-    base = TreeChain(payload).at("orders").each()
+    base = TreeBranch(payload).at("orders").each()
     paid = base.where(status="paid")
     refunded = base.where(status="refunded")
 
@@ -61,7 +61,7 @@ def test_projection_reshaping_and_sorting() -> None:
         {"id": 2, "secret": "z", "profile": {"name": "Ben", "age": 25}},
     ]
     projected = (
-        TreeChain.from_iter(users)
+        TreeBranch.from_iter(users)
         .sort_by("profile__age")
         .select("id", name="profile__name", age="profile__age")
         .all()
@@ -72,7 +72,7 @@ def test_projection_reshaping_and_sorting() -> None:
         {"id": 1, "name": "Ada", "age": None},
     ]
 
-    omitted = TreeChain.from_iter(users).omit("secret").first()
+    omitted = TreeBranch.from_iter(users).omit("secret").first()
     assert omitted == {"id": 3, "profile": {"name": "Cara", "age": 30}}
 
 
@@ -83,13 +83,13 @@ def test_unique_handles_unhashable_dicts_and_keys() -> None:
         {"sku": "A", "meta": {"color": "red"}},
         {"sku": "A", "meta": {"color": "green"}},
     ]
-    assert len(TreeChain.from_iter(items).unique().all()) == 3
-    assert TreeChain.from_iter(items).unique(key="sku").pluck("sku").all() == ["A", "B"]
+    assert len(TreeBranch.from_iter(items).unique().all()) == 3
+    assert TreeBranch.from_iter(items).unique(key="sku").pluck("sku").all() == ["A", "B"]
 
 
 def test_slicing_compact_tap_and_terminals() -> None:
     seen: list[int] = []
-    q = TreeChain.from_iter([None, 10, 20, None, 30, 40, 50]).compact()
+    q = TreeBranch.from_iter([None, 10, 20, None, 30, 40, 50]).compact()
     assert q.skip(1).take(3).tap(seen.append).all() == [20, 30, 40]
     assert seen == [20, 30, 40]
     assert q.slice(1, 4, 2).all() == [20, 40]
@@ -100,10 +100,10 @@ def test_slicing_compact_tap_and_terminals() -> None:
 
 def test_one_errors() -> None:
     with pytest.raises(NotFoundError):
-        TreeChain.from_iter([]).one()
+        TreeBranch.from_iter([]).one()
     with pytest.raises(MultipleResultsError):
-        TreeChain.from_iter([1, 2]).one()
-    assert TreeChain.from_iter([42]).one() == 42
+        TreeBranch.from_iter([1, 2]).one()
+    assert TreeBranch.from_iter([42]).one() == 42
 
 
 def test_grouping_indexing_and_aggregations() -> None:
@@ -113,7 +113,7 @@ def test_grouping_indexing_and_aggregations() -> None:
         {"id": "c", "dept": "sales", "salary": 150},
         {"id": "d", "dept": "sales", "salary": None},
     ]
-    q = TreeChain.from_iter(items)
+    q = TreeBranch.from_iter(items)
 
     grouped = q.group_by("dept")
     assert set(grouped.keys()) == {"eng", "sales"}
@@ -134,7 +134,7 @@ def test_grouping_indexing_and_aggregations() -> None:
         "max": 200,
     }
 
-    empty = TreeChain.from_iter([])
+    empty = TreeBranch.from_iter([])
     assert empty.sum() == 0
     assert empty.avg() is None
     assert empty.min(default=-1) == -1
@@ -144,11 +144,11 @@ def test_grouping_indexing_and_aggregations() -> None:
 def test_from_json_and_from_file(tmp_path: Path) -> None:
     payload = {"service": "billing", "events": [{"code": 200}, {"code": 500}]}
     raw = json.dumps(payload)
-    assert TreeChain.from_json(raw).find("code").where(__gte=500).one() == 500
+    assert TreeBranch.from_json(raw).find("code").where(__gte=500).one() == 500
 
     file_path = tmp_path / "payload.json"
     file_path.write_text(raw, encoding="utf-8")
-    assert TreeChain.from_file(file_path).at("service").one() == "billing"
+    assert TreeBranch.from_file(file_path).at("service").one() == "billing"
 
 
 def test_enterprise_nested_payload_workflow() -> None:
@@ -203,7 +203,7 @@ def test_enterprise_nested_payload_workflow() -> None:
 
     # Find all high-value overdue or disputed invoices across enterprise accounts
     flagged = (
-        TreeChain(enterprise_payload)
+        TreeBranch(enterprise_payload)
         .find("accounts")
         .each()
         .where(tier="enterprise")

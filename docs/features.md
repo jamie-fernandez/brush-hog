@@ -5,23 +5,23 @@ hide:
 
 # ✨ Features
 
-**TreeChain** replaces brittle nested `for`/`if`/`try` loops and string-based JSONPath queries with readable, lazy, type-safe Python pipelines.
+**TreeBranch** replaces brittle nested `for`/`if`/`try` loops and string-based JSONPath queries with readable, lazy, type-safe Python pipelines.
 
 ## 🪶 Zero Runtime Dependencies
 
-TreeChain uses only the Python 3.10+ standard library. There are no C extensions, no transitive dependencies to audit, and minimal startup overhead.
+TreeBranch uses only the Python 3.10+ standard library. There are no C extensions, no transitive dependencies to audit, and minimal startup overhead.
 
 ## ⚡ Lazy & Immutable Pipelines
 
-Every chainable method returns a new `TreeChain` instance backed by generators:
+Every chainable method returns a new `TreeBranch` instance backed by generators:
 
 - **Safe branching:** Reuse a base query across multiple filters without exhausting or mutating it.
 - **Short-circuiting:** `.first()`, `.exists()`, and `.take(n)` pull only as many items as required.
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
-base = TreeChain(payload).at("orders").each()
+base = TreeBranch(payload).at("orders").each()
 paid_total = base.where(status="paid").sum("total")
 refunded_count = base.where(status="refunded").count()
 ```
@@ -39,10 +39,10 @@ Real-world API payloads contain missing keys, `None` values, mixed types (such a
 Filter nested fields with 25+ double-underscore (`__`) operators and combine arbitrary boolean logic using `&` (AND), `|` (OR), and `~` (NOT):
 
 ```python
-from treechain import TQ, TreeChain
+from treebranch import TQ, TreeBranch
 
 matches = (
-    TreeChain.from_iter(records)
+    TreeBranch.from_iter(records)
     .where(
         (TQ(status="overdue") | TQ(status="disputed")) & ~TQ(archived=True),
         amount__gte=1000,
@@ -53,11 +53,11 @@ matches = (
 
 ## 🧬 Strict Static Typing (`py.typed`)
 
-TreeChain ships a PEP 561 `py.typed` marker and passes `mypy --strict` across Python 3.10, 3.11, 3.12, and 3.13—giving you IDE autocomplete instead of opaque query strings.
+TreeBranch ships a PEP 561 `py.typed` marker and passes `mypy --strict` across Python 3.10, 3.11, 3.12, and 3.13—giving you IDE autocomplete instead of opaque query strings.
 
-## ⚖️ How TreeChain Compares
+## ⚖️ How TreeBranch Compares
 
-| Capability | 🌿 TreeChain | Raw Python Loops | JSONPath / JMESPath | Pandas |
+| Capability | 🌿 TreeBranch | Raw Python Loops | JSONPath / JMESPath | Pandas |
 | :--- | :---: | :---: | :---: | :---: |
 | **Zero dependencies** | ✅ | ✅ | ❌ | ❌ |
 | **No brittle query strings** | ✅ | ✅ | ❌ | ✅ |

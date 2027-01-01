@@ -7,14 +7,14 @@ Navigate fixed paths, search arbitrarily nested trees, and iterate safely over r
 Traverse dictionary keys and list indices in one step without risking `KeyError` or `IndexError`:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = {"users": [{"profile": {"city": "Austin"}}, {"profile": {}}]}
 
-first_city = TreeChain(data).at("users", 0, "profile", "city").first()
+first_city = TreeBranch(data).at("users", 0, "profile", "city").first()
 # "Austin"
 
-missing = TreeChain(data).get("users", 1, "profile", "city", default="N/A").first()
+missing = TreeBranch(data).get("users", 1, "profile", "city", default="N/A").first()
 # "N/A"
 ```
 
@@ -23,21 +23,21 @@ missing = TreeChain(data).get("users", 1, "profile", "city", default="N/A").firs
 Find every value for a given key at **any depth**—no recursive helper functions needed:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = {
     "user": {"name": "Alice", "id": 1},
     "friends": [{"user": {"name": "Bob", "id": 2}}],
 }
 
-names = TreeChain(data).find("name").all()
+names = TreeBranch(data).find("name").all()
 # ["Alice", "Bob"]
 ```
 
 Limit recursion depth with `max_depth`:
 
 ```python
-top_level_only = TreeChain(data).find("name", max_depth=2).all()
+top_level_only = TreeBranch(data).find("name", max_depth=2).all()
 # ["Alice"]
 ```
 
@@ -46,7 +46,7 @@ top_level_only = TreeChain(data).find("name", max_depth=2).all()
 Find any nested dict or node matching lookup criteria at any depth:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 payload = {
     "regions": [
@@ -61,7 +61,7 @@ payload = {
 }
 
 large_warehouses = (
-    TreeChain(payload).find_where(type="warehouse", capacity__gte=900).pluck("code").all()
+    TreeBranch(payload).find_where(type="warehouse", capacity__gte=900).pluck("code").all()
 )
 # ["NA-2", "EU-1"]
 ```
@@ -71,12 +71,12 @@ large_warehouses = (
 Inspect every node and its exact path tuple lazily:
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 data = {"a": {"b": [10, 20]}, "c": 20}
 
 paths_to_20 = (
-    TreeChain(data).walk().where(lambda pair: pair[1] == 20).map(lambda pair: pair[0]).all()
+    TreeBranch(data).walk().where(lambda pair: pair[1] == 20).map(lambda pair: pair[0]).all()
 )
 # [("a", "b", 1), ("c",)]
 ```
@@ -84,14 +84,14 @@ paths_to_20 = (
 ## Expanding collections (`.each()`, `.flatten()`, `.entries()`)
 
 ```python
-from treechain import TreeChain
+from treebranch import TreeBranch
 
 nested = [[1, 2], [3, [4, 5]]]
-TreeChain(nested).each().flatten(depth=1).all()
+TreeBranch(nested).each().flatten(depth=1).all()
 # [1, 2, 3, [4, 5]]
 
 obj = {"a": 1, "b": None, "c": 3}
-TreeChain(obj).entries().where(lambda kv: kv[1] is not None).map(lambda kv: kv[0]).all()
+TreeBranch(obj).entries().where(lambda kv: kv[1] is not None).map(lambda kv: kv[0]).all()
 # ["a", "c"]
 ```
 

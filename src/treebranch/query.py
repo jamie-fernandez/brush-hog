@@ -9,15 +9,15 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from treechain.exceptions import MultipleResultsError, NotFoundError
-from treechain.lookups import (
+from treebranch.exceptions import MultipleResultsError, NotFoundError
+from treebranch.lookups import (
     MISSING,
     Predicate,
     build_predicate,
     parse_field_path,
     resolve_path,
 )
-from treechain.traversal import (
+from treebranch.traversal import (
     dedupe_key,
     iter_find_key,
     iter_find_nodes,
@@ -37,10 +37,10 @@ def _make_extractor(key: KeyExtractor) -> Callable[[Any], Any]:
     return lambda item: resolve_path(item, path)
 
 
-class TreeChain:
+class TreeBranch:
     """Fluent, immutable, lazy query pipeline for nested dicts and JSON structures.
 
-    Every chaining method returns a new `TreeChain` instance without mutating the
+    Every chaining method returns a new `TreeBranch` instance without mutating the
     parent query or eagerly evaluating the data. Terminal methods (`.all()`,
     `.first()`, `.one()`, `.count()`, `.exists()`, etc.) execute the pipeline
     and short-circuit whenever possible.
@@ -59,30 +59,30 @@ class TreeChain:
     # ------------------------------------------------------------------
 
     @classmethod
-    def from_json(cls, raw: str | bytes | bytearray) -> TreeChain:
-        """Create a `TreeChain` query from a JSON string or bytes.
+    def from_json(cls, raw: str | bytes | bytearray) -> TreeBranch:
+        """Create a `TreeBranch` query from a JSON string or bytes.
 
         Example:
             ```python
             from pathlib import Path
-            from treechain import TreeChain
+            from treebranch import TreeBranch
 
             raw = Path("examples/invoices.json").read_text(encoding="utf-8")
-            TreeChain.from_json(raw).at("tenant").one()
+            TreeBranch.from_json(raw).at("tenant").one()
             # 'acme-corp'
             ```
         """
         return cls(json.loads(raw))
 
     @classmethod
-    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> TreeChain:
-        """Create a `TreeChain` query by loading a JSON file from disk.
+    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> TreeBranch:
+        """Create a `TreeBranch` query by loading a JSON file from disk.
 
         Example:
             ```python
-            from treechain import TreeChain
+            from treebranch import TreeBranch
 
-            TreeChain.from_file("examples/invoices.json").at("tenant").one()
+            TreeBranch.from_file("examples/invoices.json").at("tenant").one()
             # 'acme-corp'
             ```
         """
@@ -90,15 +90,15 @@ class TreeChain:
             return cls(json.load(fh))
 
     @classmethod
-    def from_iter(cls, items: Iterable[Any]) -> TreeChain:
-        """Create a `TreeChain` query whose initial stream yields each element of `items`.
+    def from_iter(cls, items: Iterable[Any]) -> TreeBranch:
+        """Create a `TreeBranch` query whose initial stream yields each element of `items`.
 
         If `items` is a single-use iterator, it is materialized into a tuple so the
         resulting query remains safely reusable across multiple terminal calls.
 
         Example:
             ```python
-            TreeChain.from_iter(invoices["regions"]).pluck("name").all()
+            TreeBranch.from_iter(invoices["regions"]).pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -107,22 +107,22 @@ class TreeChain:
         cached = tuple(items)
         return cls(None, _stream=lambda: iter(cached))
 
-    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> TreeChain:
+    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> TreeBranch:
         parent_stream = self._stream
-        return TreeChain(None, _stream=lambda: transform(parent_stream()))
+        return TreeBranch(None, _stream=lambda: transform(parent_stream()))
 
     # ------------------------------------------------------------------
     # Navigation & traversal
     # ------------------------------------------------------------------
 
-    def at(self, *keys: str | int, default: Any = MISSING) -> TreeChain:
+    def at(self, *keys: str | int, default: Any = MISSING) -> TreeBranch:
         """Navigate down `keys` (dict keys or list indices) on each streamed item.
 
         Items where the path does not exist are dropped unless `default` is provided.
 
         Example:
             ```python
-            TreeChain(invoices).at("regions", 0, "name").one()
+            TreeBranch(invoices).at("regions", 0, "name").one()
             # 'us-east'
             ```
         """
@@ -142,12 +142,12 @@ class TreeChain:
     # Ergonomic alias for `.at()`
     get = at
 
-    def find(self, key: str, *, max_depth: int | None = None) -> TreeChain:
+    def find(self, key: str, *, max_depth: int | None = None) -> TreeBranch:
         """Recursively find all values for `key` at any depth within each streamed item.
 
         Example:
             ```python
-            TreeChain(invoices).find("currency").all()
+            TreeBranch(invoices).find("currency").all()
             # ['USD', 'USD', 'USD', 'EUR']
             ```
         """
@@ -163,12 +163,12 @@ class TreeChain:
         *predicates: Predicate,
         max_depth: int | None = None,
         **lookups: Any,
-    ) -> TreeChain:
+    ) -> TreeBranch:
         """Recursively walk each streamed item and yield every node matching the criteria.
 
         Example:
             ```python
-            TreeChain(invoices).find_where(status="disputed").pluck("id").all()
+            TreeBranch(invoices).find_where(status="disputed").pluck("id").all()
             # ['inv-4']
             ```
         """
@@ -180,13 +180,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def walk(self, *, max_depth: int | None = None) -> TreeChain:
+    def walk(self, *, max_depth: int | None = None) -> TreeBranch:
         """Recursively yield `(path_tuple, value)` pairs for every node in each item.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .walk()
                 .where(lambda pair: pair[1] == "EUR")
                 .map(lambda pair: pair[0])
@@ -202,14 +202,14 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def each(self) -> TreeChain:
+    def each(self) -> TreeBranch:
         """Expand `list`/`tuple` items into their individual elements.
 
         `None` items are skipped; non-sequence scalars/dicts are yielded as-is.
 
         Example:
             ```python
-            TreeChain(invoices).at("regions").each().pluck("name").all()
+            TreeBranch(invoices).at("regions").each().pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -225,12 +225,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def keys(self) -> TreeChain:
+    def keys(self) -> TreeBranch:
         """Yield all keys from each `Mapping` item in the stream.
 
         Example:
             ```python
-            TreeChain(invoices).keys().all()
+            TreeBranch(invoices).keys().all()
             # ['tenant', 'regions']
             ```
         """
@@ -242,14 +242,14 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def values(self) -> TreeChain:
+    def values(self) -> TreeBranch:
         """Yield all values from each `Mapping` item in the stream.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().first()
+            TreeBranch(invoices).find("invoices").each().first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0, 'currency': 'USD'}
-            TreeChain(invoices).find("invoices").each().take(1).values().all()
+            TreeBranch(invoices).find("invoices").each().take(1).values().all()
             # ['inv-1', 'overdue', 4500.0, 'USD']
             ```
         """
@@ -261,12 +261,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def entries(self) -> TreeChain:
+    def entries(self) -> TreeBranch:
         """Yield `(key, value)` pairs from each `Mapping` item in the stream.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().take(1).entries().all()
+            TreeBranch(invoices).find("invoices").each().take(1).entries().all()
             # [('id', 'inv-1'), ('status', 'overdue'), ('amount', 4500.0), ('currency', 'USD')]
             ```
         """
@@ -278,12 +278,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def flatten(self, depth: int | None = 1) -> TreeChain:
+    def flatten(self, depth: int | None = 1) -> TreeBranch:
         """Lazily flatten nested lists/tuples up to `depth` levels (`None` for deep flatten).
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").flatten().pluck("id").all()
+            TreeBranch(invoices).find("invoices").flatten().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -297,12 +297,12 @@ class TreeChain:
     # Filtering, deduplication & slicing
     # ------------------------------------------------------------------
 
-    def where(self, *predicates: Predicate, **lookups: Any) -> TreeChain:
+    def where(self, *predicates: Predicate, **lookups: Any) -> TreeBranch:
         """Keep items matching all positional predicates/`TQ` objects and keyword lookups.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().where(status="overdue").pluck("id").all()
+            TreeBranch(invoices).find("invoices").each().where(status="overdue").pluck("id").all()
             # ['inv-1', 'inv-3']
             ```
         """
@@ -315,12 +315,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def exclude(self, *predicates: Predicate, **lookups: Any) -> TreeChain:
+    def exclude(self, *predicates: Predicate, **lookups: Any) -> TreeBranch:
         """Drop items matching the given predicates/`TQ` objects and keyword lookups.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().exclude(status="paid").pluck("id").all()
+            TreeBranch(invoices).find("invoices").each().exclude(status="paid").pluck("id").all()
             # ['inv-1', 'inv-3', 'inv-4']
             ```
         """
@@ -333,13 +333,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def compact(self) -> TreeChain:
+    def compact(self) -> TreeBranch:
         """Drop `None` items from the stream.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: inv["id"] if inv["status"] == "overdue" else None)
@@ -357,12 +357,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def unique(self, key: KeyExtractor | None = None) -> TreeChain:
+    def unique(self, key: KeyExtractor | None = None) -> TreeBranch:
         """Lazily deduplicate items while preserving first-seen order.
 
         Example:
             ```python
-            TreeChain(invoices).find("currency").unique().all()
+            TreeBranch(invoices).find("currency").unique().all()
             # ['USD', 'EUR']
             ```
         """
@@ -379,12 +379,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def take(self, n: int) -> TreeChain:
+    def take(self, n: int) -> TreeBranch:
         """Yield at most the first `n` items.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().take(2).pluck("id").all()
+            TreeBranch(invoices).find("invoices").each().take(2).pluck("id").all()
             # ['inv-1', 'inv-2']
             ```
         """
@@ -398,12 +398,12 @@ class TreeChain:
 
     limit = take
 
-    def skip(self, n: int) -> TreeChain:
+    def skip(self, n: int) -> TreeBranch:
         """Skip the first `n` items.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().skip(2).pluck("id").all()
+            TreeBranch(invoices).find("invoices").each().skip(2).pluck("id").all()
             # ['inv-3', 'inv-4']
             ```
         """
@@ -422,13 +422,13 @@ class TreeChain:
         start: int | None,
         stop: int | None = None,
         step: int | None = None,
-    ) -> TreeChain:
+    ) -> TreeBranch:
         """Lazily slice the stream using `itertools.islice` semantics.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .slice(1, 3)
@@ -450,12 +450,12 @@ class TreeChain:
     # Projection, transformation & ordering
     # ------------------------------------------------------------------
 
-    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> TreeChain:
+    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> TreeBranch:
         """Extract a single field (supports `__` nested paths) from each streamed item.
 
         Example:
             ```python
-            TreeChain(invoices).find("accounts").each().pluck("id").all()
+            TreeBranch(invoices).find("accounts").each().pluck("id").all()
             # ['acc-1', 'acc-2', 'acc-3']
             ```
         """
@@ -471,7 +471,7 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def select(self, *fields: str, default: Any = None, **renames: str) -> TreeChain:
+    def select(self, *fields: str, default: Any = None, **renames: str) -> TreeBranch:
         """Project each item into a dict containing only the requested/renamed fields.
 
         Supports `__` nested paths in both positional fields and keyword aliases.
@@ -479,7 +479,7 @@ class TreeChain:
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .take(2)
@@ -505,12 +505,12 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def omit(self, *fields: str) -> TreeChain:
+    def omit(self, *fields: str) -> TreeBranch:
         """Return a shallow copy of each `Mapping` item without the specified top-level keys.
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().omit("currency").first()
+            TreeBranch(invoices).find("invoices").each().omit("currency").first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0}
             ```
         """
@@ -523,13 +523,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def map(self, fn: Callable[[Any], Any]) -> TreeChain:
+    def map(self, fn: Callable[[Any], Any]) -> TreeBranch:
         """Lazily transform each item with `fn`.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: f"{inv['id']}:{inv['currency']}")
@@ -545,13 +545,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> TreeChain:
+    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> TreeBranch:
         """Lazily apply `fn` returning an iterable and flatten one level.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("accounts")
                 .each()
                 .flat_map(lambda acc: acc["invoices"])
@@ -568,13 +568,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def tap(self, fn: Callable[[Any], Any]) -> TreeChain:
+    def tap(self, fn: Callable[[Any], Any]) -> TreeBranch:
         """Invoke `fn(item)` for side effects (e.g. logging) and yield `item` unchanged.
 
         Example:
             ```python
             seen = []
-            TreeChain(invoices).find("invoices").each().pluck("id").tap(seen.append).all()
+            TreeBranch(invoices).find("invoices").each().pluck("id").tap(seen.append).all()
             # seen == ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -586,13 +586,13 @@ class TreeChain:
 
         return self._chain(_gen)
 
-    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> TreeChain:
+    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> TreeBranch:
         """Sort items by a field path or callable; missing/`None` values are placed last.
 
         Example:
             ```python
             (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .sort_by("amount", reverse=True)
@@ -635,7 +635,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().pluck("id").all()
+            TreeBranch(invoices).find("invoices").each().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -646,7 +646,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().pluck("id").first()
+            TreeBranch(invoices).find("invoices").each().pluck("id").first()
             # 'inv-1'
             ```
         """
@@ -657,7 +657,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().pluck("id").last()
+            TreeBranch(invoices).find("invoices").each().pluck("id").last()
             # 'inv-4'
             ```
         """
@@ -671,7 +671,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().where(status="disputed").pluck("id").one()
+            TreeBranch(invoices).find("invoices").each().where(status="disputed").pluck("id").one()
             # 'inv-4'
             ```
         """
@@ -691,7 +691,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().count()
+            TreeBranch(invoices).find("invoices").each().count()
             # 4
             ```
         """
@@ -702,7 +702,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().where(currency="EUR").exists()
+            TreeBranch(invoices).find("invoices").each().where(currency="EUR").exists()
             # True
             ```
         """
@@ -714,7 +714,7 @@ class TreeChain:
         Example:
             ```python
             grouped = (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .group_by("status")
@@ -739,7 +739,7 @@ class TreeChain:
         Example:
             ```python
             by_id = (
-                TreeChain(invoices)
+                TreeBranch(invoices)
                 .find("invoices")
                 .each()
                 .index_by("id")
@@ -773,7 +773,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().sum("amount")
+            TreeBranch(invoices).find("invoices").each().sum("amount")
             # 13999.0
             ```
         """
@@ -787,7 +787,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().avg("amount")
+            TreeBranch(invoices).find("invoices").each().avg("amount")
             # 3499.75
             ```
         """
@@ -803,7 +803,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().min("amount")
+            TreeBranch(invoices).find("invoices").each().min("amount")
             # 99.0
             ```
         """
@@ -822,7 +822,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().max("amount")
+            TreeBranch(invoices).find("invoices").each().max("amount")
             # 8200.0
             ```
         """
@@ -841,7 +841,7 @@ class TreeChain:
 
         Example:
             ```python
-            TreeChain(invoices).find("invoices").each().stats("amount")
+            TreeBranch(invoices).find("invoices").each().stats("amount")
             # {'count': 4, 'sum': 13999.0, 'avg': 3499.75, 'min': 99.0, 'max': 8200.0}
             ```
         """
