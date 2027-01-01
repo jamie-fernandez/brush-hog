@@ -1,4 +1,4 @@
-"""Django-style lookup evaluation and composable BQ boolean expressions."""
+"""Django-style lookup evaluation and composable TQ boolean expressions."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable, Iterable, Mapping, Sequence, Sized
 from typing import Any
 
-from brush_hog.exceptions import InvalidLookupError
+from treechain.exceptions import InvalidLookupError
 
 Predicate = Callable[[Any], bool]
 
@@ -334,7 +334,7 @@ def compile_lookup(key: str, target: Any) -> Predicate:
 
 
 def build_predicate(predicates: tuple[Predicate, ...], lookups: dict[str, Any]) -> Predicate:
-    """Combine positional callables/BQ objects and keyword lookups with logical AND."""
+    """Combine positional callables/TQ objects and keyword lookups with logical AND."""
     compiled: list[Predicate] = list(predicates)
     for key, value in lookups.items():
         compiled.append(compile_lookup(key, value))
@@ -348,18 +348,18 @@ def build_predicate(predicates: tuple[Predicate, ...], lookups: dict[str, Any]) 
     return lambda item: all(check(item) for check in checks)
 
 
-class BQ:
+class TQ:
     """Composable boolean query expression supporting `&` (AND), `|` (OR), and `~` (NOT).
 
     Example:
         ```python
-        from brush_hog import BQ, BrushHog
+        from treechain import TQ, TreeChain
 
         (
-            BrushHog(invoices)
+            TreeChain(invoices)
             .find("invoices")
             .each()
-            .where((BQ(status="overdue") | BQ(status="disputed")) & ~BQ(currency="EUR"))
+            .where((TQ(status="overdue") | TQ(status="disputed")) & ~TQ(currency="EUR"))
             .pluck("id")
             .all()
         )
@@ -377,10 +377,10 @@ class BQ:
 
         Example:
             ```python
-            from brush_hog import BQ, BrushHog
+            from treechain import TQ, TreeChain
 
-            inv = BrushHog(invoices).find("invoices").each().first()
-            (BQ(status="overdue") & BQ(amount__gte=1000)).matches(inv)
+            inv = TreeChain(invoices).find("invoices").each().first()
+            (TQ(status="overdue") & TQ(amount__gte=1000)).matches(inv)
             # True
             ```
         """
@@ -389,16 +389,16 @@ class BQ:
     def __call__(self, item: Any) -> bool:
         return self._predicate(item)
 
-    def __and__(self, other: BQ | Predicate) -> BQ:
+    def __and__(self, other: TQ | Predicate) -> TQ:
         left = self._predicate
-        right = other._predicate if isinstance(other, BQ) else other
-        return BQ(lambda item: left(item) and right(item))
+        right = other._predicate if isinstance(other, TQ) else other
+        return TQ(lambda item: left(item) and right(item))
 
-    def __or__(self, other: BQ | Predicate) -> BQ:
+    def __or__(self, other: TQ | Predicate) -> TQ:
         left = self._predicate
-        right = other._predicate if isinstance(other, BQ) else other
-        return BQ(lambda item: left(item) or right(item))
+        right = other._predicate if isinstance(other, TQ) else other
+        return TQ(lambda item: left(item) or right(item))
 
-    def __invert__(self) -> BQ:
+    def __invert__(self) -> TQ:
         inner = self._predicate
-        return BQ(lambda item: not inner(item))
+        return TQ(lambda item: not inner(item))

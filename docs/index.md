@@ -3,25 +3,25 @@ hide:
   - navigation
 ---
 
-# 🌿 BrushHog
+# 🌿 TreeChain
 
 *Zero-dependency, fluent Python 3.10+ queries for messy, deeply nested dictionaries and JSON payloads.*
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/brush-hog/actions/workflows/ci.yml)
-[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/brush-hog)
-[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/brush-hog/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/brush-hog/blob/main/pyproject.toml)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treechain/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/jamie-fernandez/treechain/actions/workflows/ci.yml)
+[![Test Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white)](https://github.com/jamie-fernandez/treechain)
+[![Supported Python Versions](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white)](https://pypi.org/project/treechain/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-009688)](https://github.com/jamie-fernandez/treechain/blob/main/pyproject.toml)
 [![Strict Mypy Typing](https://img.shields.io/badge/typing-strict%20mypy-2A6DB2)](https://mypy-lang.org/)
-[![MIT License](https://img.shields.io/github/license/jamie-fernandez/brush-hog?color=blue)](https://github.com/jamie-fernandez/brush-hog/blob/main/LICENSE)
+[![MIT License](https://img.shields.io/github/license/jamie-fernandez/treechain?color=blue)](https://github.com/jamie-fernandez/treechain/blob/main/LICENSE)
 
 ---
 
-## ✨ Why BrushHog?
+## ✨ Why TreeChain?
 
 - 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
 - ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
 - 🛡️ **Dirty-data safe** — Handles missing keys, `None`, mixed types, and cyclic data without crashing.
-- 🔍 **Expressive filtering** — Nested `__` lookups with composable `BQ` boolean expressions.
+- 🔍 **Expressive filtering** — Nested `__` lookups with composable `TQ` boolean expressions.
 - 🧬 **Strictly typed** — Full `py.typed` annotations verified with `mypy --strict`.
 
 ## 📦 Installation
@@ -29,18 +29,18 @@ hide:
 === "uv"
 
     ```bash
-    uv add brush-hog
+    uv add treechain
     ```
 
 === "pip"
 
     ```bash
-    pip install brush-hog
+    pip install treechain
     ```
 
 ## 🚀 Quick Start
 
-Suppose you have a nested billing payload with regions, accounts, and invoices (see [`examples/invoices.json`](https://github.com/jamie-fernandez/brush-hog/blob/main/examples/invoices.json) and [`examples/quickstart.py`](https://github.com/jamie-fernandez/brush-hog/blob/main/examples/quickstart.py)):
+Suppose you have a nested billing payload with regions, accounts, and invoices (see [`examples/invoices.json`](https://github.com/jamie-fernandez/treechain/blob/main/examples/invoices.json) and [`examples/quickstart.py`](https://github.com/jamie-fernandez/treechain/blob/main/examples/quickstart.py)):
 
 ```python
 payload = {
@@ -85,16 +85,16 @@ payload = {
 Query all overdue or disputed invoices of at least `1000` across enterprise accounts, sorted highest first:
 
 ```python
-from brush_hog import BQ, BrushHog
+from treechain import TQ, TreeChain
 
 flagged_invoices = (
-    BrushHog(payload)
+    TreeChain(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
     .at("invoices")
     .each()
-    .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
+    .where(TQ(status="overdue") | TQ(status="disputed"), amount__gte=1000)
     .sort_by("amount", reverse=True)
     .select("id", "status", "amount", "currency")
     .all()
@@ -110,14 +110,14 @@ Result:
 ]
 ```
 
-You can also load directly from disk with `BrushHog.from_file("examples/invoices.json")`.
+You can also load directly from disk with `TreeChain.from_file("examples/invoices.json")`.
 
-!!! tip "Why `BQ`?"
-    Boolean expressions use `BQ` (BrushHog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
+!!! tip "Why `TQ`?"
+    Boolean expressions use `TQ` (TreeChain Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
 ## 🧭 Explore the Docs
 
-- ✨ **[Features](features.md)** — Full capabilities and how BrushHog compares to raw loops, JSONPath, and Pandas.
+- ✨ **[Features](features.md)** — Full capabilities and how TreeChain compares to raw loops, JSONPath, and Pandas.
 - 📘 **[Guides](guides/index.md)** — Working examples for inputs, traversal, filtering, reshaping, aggregations, and real-world cookbook recipes.
 - 📚 **[Reference](reference/api.md)** — Auto-generated API reference with full type signatures.
 - 📜 **[Changelog](changelog.md)** — Release history and notable changes.

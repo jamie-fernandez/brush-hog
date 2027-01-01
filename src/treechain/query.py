@@ -9,15 +9,15 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from brush_hog.exceptions import MultipleResultsError, NotFoundError
-from brush_hog.lookups import (
+from treechain.exceptions import MultipleResultsError, NotFoundError
+from treechain.lookups import (
     MISSING,
     Predicate,
     build_predicate,
     parse_field_path,
     resolve_path,
 )
-from brush_hog.traversal import (
+from treechain.traversal import (
     dedupe_key,
     iter_find_key,
     iter_find_nodes,
@@ -37,10 +37,10 @@ def _make_extractor(key: KeyExtractor) -> Callable[[Any], Any]:
     return lambda item: resolve_path(item, path)
 
 
-class BrushHog:
+class TreeChain:
     """Fluent, immutable, lazy query pipeline for nested dicts and JSON structures.
 
-    Every chaining method returns a new `BrushHog` instance without mutating the
+    Every chaining method returns a new `TreeChain` instance without mutating the
     parent query or eagerly evaluating the data. Terminal methods (`.all()`,
     `.first()`, `.one()`, `.count()`, `.exists()`, etc.) execute the pipeline
     and short-circuit whenever possible.
@@ -59,30 +59,30 @@ class BrushHog:
     # ------------------------------------------------------------------
 
     @classmethod
-    def from_json(cls, raw: str | bytes | bytearray) -> BrushHog:
-        """Create a `BrushHog` query from a JSON string or bytes.
+    def from_json(cls, raw: str | bytes | bytearray) -> TreeChain:
+        """Create a `TreeChain` query from a JSON string or bytes.
 
         Example:
             ```python
             from pathlib import Path
-            from brush_hog import BrushHog
+            from treechain import TreeChain
 
             raw = Path("examples/invoices.json").read_text(encoding="utf-8")
-            BrushHog.from_json(raw).at("tenant").one()
+            TreeChain.from_json(raw).at("tenant").one()
             # 'acme-corp'
             ```
         """
         return cls(json.loads(raw))
 
     @classmethod
-    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> BrushHog:
-        """Create a `BrushHog` query by loading a JSON file from disk.
+    def from_file(cls, path: str | Path, *, encoding: str = "utf-8") -> TreeChain:
+        """Create a `TreeChain` query by loading a JSON file from disk.
 
         Example:
             ```python
-            from brush_hog import BrushHog
+            from treechain import TreeChain
 
-            BrushHog.from_file("examples/invoices.json").at("tenant").one()
+            TreeChain.from_file("examples/invoices.json").at("tenant").one()
             # 'acme-corp'
             ```
         """
@@ -90,15 +90,15 @@ class BrushHog:
             return cls(json.load(fh))
 
     @classmethod
-    def from_iter(cls, items: Iterable[Any]) -> BrushHog:
-        """Create a `BrushHog` query whose initial stream yields each element of `items`.
+    def from_iter(cls, items: Iterable[Any]) -> TreeChain:
+        """Create a `TreeChain` query whose initial stream yields each element of `items`.
 
         If `items` is a single-use iterator, it is materialized into a tuple so the
         resulting query remains safely reusable across multiple terminal calls.
 
         Example:
             ```python
-            BrushHog.from_iter(invoices["regions"]).pluck("name").all()
+            TreeChain.from_iter(invoices["regions"]).pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -107,22 +107,22 @@ class BrushHog:
         cached = tuple(items)
         return cls(None, _stream=lambda: iter(cached))
 
-    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> BrushHog:
+    def _chain(self, transform: Callable[[Iterator[Any]], Iterator[Any]]) -> TreeChain:
         parent_stream = self._stream
-        return BrushHog(None, _stream=lambda: transform(parent_stream()))
+        return TreeChain(None, _stream=lambda: transform(parent_stream()))
 
     # ------------------------------------------------------------------
     # Navigation & traversal
     # ------------------------------------------------------------------
 
-    def at(self, *keys: str | int, default: Any = MISSING) -> BrushHog:
+    def at(self, *keys: str | int, default: Any = MISSING) -> TreeChain:
         """Navigate down `keys` (dict keys or list indices) on each streamed item.
 
         Items where the path does not exist are dropped unless `default` is provided.
 
         Example:
             ```python
-            BrushHog(invoices).at("regions", 0, "name").one()
+            TreeChain(invoices).at("regions", 0, "name").one()
             # 'us-east'
             ```
         """
@@ -142,12 +142,12 @@ class BrushHog:
     # Ergonomic alias for `.at()`
     get = at
 
-    def find(self, key: str, *, max_depth: int | None = None) -> BrushHog:
+    def find(self, key: str, *, max_depth: int | None = None) -> TreeChain:
         """Recursively find all values for `key` at any depth within each streamed item.
 
         Example:
             ```python
-            BrushHog(invoices).find("currency").all()
+            TreeChain(invoices).find("currency").all()
             # ['USD', 'USD', 'USD', 'EUR']
             ```
         """
@@ -163,12 +163,12 @@ class BrushHog:
         *predicates: Predicate,
         max_depth: int | None = None,
         **lookups: Any,
-    ) -> BrushHog:
+    ) -> TreeChain:
         """Recursively walk each streamed item and yield every node matching the criteria.
 
         Example:
             ```python
-            BrushHog(invoices).find_where(status="disputed").pluck("id").all()
+            TreeChain(invoices).find_where(status="disputed").pluck("id").all()
             # ['inv-4']
             ```
         """
@@ -180,13 +180,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def walk(self, *, max_depth: int | None = None) -> BrushHog:
+    def walk(self, *, max_depth: int | None = None) -> TreeChain:
         """Recursively yield `(path_tuple, value)` pairs for every node in each item.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .walk()
                 .where(lambda pair: pair[1] == "EUR")
                 .map(lambda pair: pair[0])
@@ -202,14 +202,14 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def each(self) -> BrushHog:
+    def each(self) -> TreeChain:
         """Expand `list`/`tuple` items into their individual elements.
 
         `None` items are skipped; non-sequence scalars/dicts are yielded as-is.
 
         Example:
             ```python
-            BrushHog(invoices).at("regions").each().pluck("name").all()
+            TreeChain(invoices).at("regions").each().pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -225,12 +225,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def keys(self) -> BrushHog:
+    def keys(self) -> TreeChain:
         """Yield all keys from each `Mapping` item in the stream.
 
         Example:
             ```python
-            BrushHog(invoices).keys().all()
+            TreeChain(invoices).keys().all()
             # ['tenant', 'regions']
             ```
         """
@@ -242,14 +242,14 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def values(self) -> BrushHog:
+    def values(self) -> TreeChain:
         """Yield all values from each `Mapping` item in the stream.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().first()
+            TreeChain(invoices).find("invoices").each().first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0, 'currency': 'USD'}
-            BrushHog(invoices).find("invoices").each().take(1).values().all()
+            TreeChain(invoices).find("invoices").each().take(1).values().all()
             # ['inv-1', 'overdue', 4500.0, 'USD']
             ```
         """
@@ -261,12 +261,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def entries(self) -> BrushHog:
+    def entries(self) -> TreeChain:
         """Yield `(key, value)` pairs from each `Mapping` item in the stream.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().take(1).entries().all()
+            TreeChain(invoices).find("invoices").each().take(1).entries().all()
             # [('id', 'inv-1'), ('status', 'overdue'), ('amount', 4500.0), ('currency', 'USD')]
             ```
         """
@@ -278,12 +278,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def flatten(self, depth: int | None = 1) -> BrushHog:
+    def flatten(self, depth: int | None = 1) -> TreeChain:
         """Lazily flatten nested lists/tuples up to `depth` levels (`None` for deep flatten).
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").flatten().pluck("id").all()
+            TreeChain(invoices).find("invoices").flatten().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -297,12 +297,12 @@ class BrushHog:
     # Filtering, deduplication & slicing
     # ------------------------------------------------------------------
 
-    def where(self, *predicates: Predicate, **lookups: Any) -> BrushHog:
-        """Keep items matching all positional predicates/`BQ` objects and keyword lookups.
+    def where(self, *predicates: Predicate, **lookups: Any) -> TreeChain:
+        """Keep items matching all positional predicates/`TQ` objects and keyword lookups.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().where(status="overdue").pluck("id").all()
+            TreeChain(invoices).find("invoices").each().where(status="overdue").pluck("id").all()
             # ['inv-1', 'inv-3']
             ```
         """
@@ -315,12 +315,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def exclude(self, *predicates: Predicate, **lookups: Any) -> BrushHog:
-        """Drop items matching the given predicates/`BQ` objects and keyword lookups.
+    def exclude(self, *predicates: Predicate, **lookups: Any) -> TreeChain:
+        """Drop items matching the given predicates/`TQ` objects and keyword lookups.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().exclude(status="paid").pluck("id").all()
+            TreeChain(invoices).find("invoices").each().exclude(status="paid").pluck("id").all()
             # ['inv-1', 'inv-3', 'inv-4']
             ```
         """
@@ -333,13 +333,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def compact(self) -> BrushHog:
+    def compact(self) -> TreeChain:
         """Drop `None` items from the stream.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: inv["id"] if inv["status"] == "overdue" else None)
@@ -357,12 +357,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def unique(self, key: KeyExtractor | None = None) -> BrushHog:
+    def unique(self, key: KeyExtractor | None = None) -> TreeChain:
         """Lazily deduplicate items while preserving first-seen order.
 
         Example:
             ```python
-            BrushHog(invoices).find("currency").unique().all()
+            TreeChain(invoices).find("currency").unique().all()
             # ['USD', 'EUR']
             ```
         """
@@ -379,12 +379,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def take(self, n: int) -> BrushHog:
+    def take(self, n: int) -> TreeChain:
         """Yield at most the first `n` items.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().take(2).pluck("id").all()
+            TreeChain(invoices).find("invoices").each().take(2).pluck("id").all()
             # ['inv-1', 'inv-2']
             ```
         """
@@ -398,12 +398,12 @@ class BrushHog:
 
     limit = take
 
-    def skip(self, n: int) -> BrushHog:
+    def skip(self, n: int) -> TreeChain:
         """Skip the first `n` items.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().skip(2).pluck("id").all()
+            TreeChain(invoices).find("invoices").each().skip(2).pluck("id").all()
             # ['inv-3', 'inv-4']
             ```
         """
@@ -422,13 +422,13 @@ class BrushHog:
         start: int | None,
         stop: int | None = None,
         step: int | None = None,
-    ) -> BrushHog:
+    ) -> TreeChain:
         """Lazily slice the stream using `itertools.islice` semantics.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .slice(1, 3)
@@ -450,12 +450,12 @@ class BrushHog:
     # Projection, transformation & ordering
     # ------------------------------------------------------------------
 
-    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> BrushHog:
+    def pluck(self, field: str | Sequence[str | int], *, default: Any = MISSING) -> TreeChain:
         """Extract a single field (supports `__` nested paths) from each streamed item.
 
         Example:
             ```python
-            BrushHog(invoices).find("accounts").each().pluck("id").all()
+            TreeChain(invoices).find("accounts").each().pluck("id").all()
             # ['acc-1', 'acc-2', 'acc-3']
             ```
         """
@@ -471,7 +471,7 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def select(self, *fields: str, default: Any = None, **renames: str) -> BrushHog:
+    def select(self, *fields: str, default: Any = None, **renames: str) -> TreeChain:
         """Project each item into a dict containing only the requested/renamed fields.
 
         Supports `__` nested paths in both positional fields and keyword aliases.
@@ -479,7 +479,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .take(2)
@@ -505,12 +505,12 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def omit(self, *fields: str) -> BrushHog:
+    def omit(self, *fields: str) -> TreeChain:
         """Return a shallow copy of each `Mapping` item without the specified top-level keys.
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().omit("currency").first()
+            TreeChain(invoices).find("invoices").each().omit("currency").first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0}
             ```
         """
@@ -523,13 +523,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def map(self, fn: Callable[[Any], Any]) -> BrushHog:
+    def map(self, fn: Callable[[Any], Any]) -> TreeChain:
         """Lazily transform each item with `fn`.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: f"{inv['id']}:{inv['currency']}")
@@ -545,13 +545,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> BrushHog:
+    def flat_map(self, fn: Callable[[Any], Iterable[Any]]) -> TreeChain:
         """Lazily apply `fn` returning an iterable and flatten one level.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("accounts")
                 .each()
                 .flat_map(lambda acc: acc["invoices"])
@@ -568,13 +568,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def tap(self, fn: Callable[[Any], Any]) -> BrushHog:
+    def tap(self, fn: Callable[[Any], Any]) -> TreeChain:
         """Invoke `fn(item)` for side effects (e.g. logging) and yield `item` unchanged.
 
         Example:
             ```python
             seen = []
-            BrushHog(invoices).find("invoices").each().pluck("id").tap(seen.append).all()
+            TreeChain(invoices).find("invoices").each().pluck("id").tap(seen.append).all()
             # seen == ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -586,13 +586,13 @@ class BrushHog:
 
         return self._chain(_gen)
 
-    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> BrushHog:
+    def sort_by(self, key: KeyExtractor, *, reverse: bool = False) -> TreeChain:
         """Sort items by a field path or callable; missing/`None` values are placed last.
 
         Example:
             ```python
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .sort_by("amount", reverse=True)
@@ -635,7 +635,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().pluck("id").all()
+            TreeChain(invoices).find("invoices").each().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -646,7 +646,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().pluck("id").first()
+            TreeChain(invoices).find("invoices").each().pluck("id").first()
             # 'inv-1'
             ```
         """
@@ -657,7 +657,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().pluck("id").last()
+            TreeChain(invoices).find("invoices").each().pluck("id").last()
             # 'inv-4'
             ```
         """
@@ -671,7 +671,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().where(status="disputed").pluck("id").one()
+            TreeChain(invoices).find("invoices").each().where(status="disputed").pluck("id").one()
             # 'inv-4'
             ```
         """
@@ -691,7 +691,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().count()
+            TreeChain(invoices).find("invoices").each().count()
             # 4
             ```
         """
@@ -702,7 +702,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().where(currency="EUR").exists()
+            TreeChain(invoices).find("invoices").each().where(currency="EUR").exists()
             # True
             ```
         """
@@ -714,7 +714,7 @@ class BrushHog:
         Example:
             ```python
             grouped = (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .group_by("status")
@@ -739,7 +739,7 @@ class BrushHog:
         Example:
             ```python
             by_id = (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .index_by("id")
@@ -773,7 +773,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().sum("amount")
+            TreeChain(invoices).find("invoices").each().sum("amount")
             # 13999.0
             ```
         """
@@ -787,7 +787,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().avg("amount")
+            TreeChain(invoices).find("invoices").each().avg("amount")
             # 3499.75
             ```
         """
@@ -803,7 +803,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().min("amount")
+            TreeChain(invoices).find("invoices").each().min("amount")
             # 99.0
             ```
         """
@@ -822,7 +822,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().max("amount")
+            TreeChain(invoices).find("invoices").each().max("amount")
             # 8200.0
             ```
         """
@@ -841,7 +841,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog(invoices).find("invoices").each().stats("amount")
+            TreeChain(invoices).find("invoices").each().stats("amount")
             # {'count': 4, 'sum': 13999.0, 'avg': 3499.75, 'min': 99.0, 'max': 8200.0}
             ```
         """

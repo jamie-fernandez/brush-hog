@@ -5,12 +5,12 @@ hide:
 
 # 📚 API Reference
 
-All examples below assume the data from [`examples/invoices.json`](https://github.com/jamie-fernandez/brush-hog/blob/main/examples/invoices.json) is already loaded into a Python dictionary named `invoices` (with `from brush_hog import BQ, BrushHog` imported):
+All examples below assume the data from [`examples/invoices.json`](https://github.com/jamie-fernandez/treechain/blob/main/examples/invoices.json) is already loaded into a Python dictionary named `invoices` (with `from treechain import TQ, TreeChain` imported):
 
 ```python
 import json
 from pathlib import Path
-from brush_hog import BQ, BrushHog
+from treechain import TQ, TreeChain
 
 invoices = json.loads(Path("examples/invoices.json").read_text(encoding="utf-8"))
 ```
@@ -21,14 +21,14 @@ invoices = json.loads(Path("examples/invoices.json").read_text(encoding="utf-8")
     --8<-- "examples/invoices.json"
     ```
 
-## `BrushHog`
+## `TreeChain`
 
-::: brush_hog.BrushHog
+::: treechain.TreeChain
 
-## `BQ`
+## `TQ`
 
-::: brush_hog.BQ
+::: treechain.TQ
 
 ## Exceptions
 
-::: brush_hog.exceptions
+::: treechain.exceptions

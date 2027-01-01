@@ -17,7 +17,7 @@ Separate nested dictionary keys and list indices with double underscores (`__`),
 ## Nested paths and list indices
 
 ```python
-from brush_hog import BrushHog
+from treechain import TreeChain
 
 records = [
     {"id": 1, "meta": {"region": "us-east", "tier": 3}, "orders": [{"sku": "A-100", "total": 250}]},
@@ -25,7 +25,7 @@ records = [
 ]
 
 matches = (
-    BrushHog.from_iter(records)
+    TreeChain.from_iter(records)
     .where(meta__region__startswith="us-", orders__0__sku="A-100")
     .pluck("id")
     .all()
@@ -38,21 +38,21 @@ matches = (
 Use a leading double underscore (`__`) to filter primitive streams directly:
 
 ```python
-from brush_hog import BrushHog
+from treechain import TreeChain
 
-BrushHog.from_iter([1, 5, 10, 15, 20]).where(__between=(5, 15)).all()
+TreeChain.from_iter([1, 5, 10, 15, 20]).where(__between=(5, 15)).all()
 # [5, 10, 15]
 ```
 
-## 🔗 Boolean Composition with `BQ`
+## 🔗 Boolean Composition with `TQ`
 
-Combine conditions with `&` (AND), `|` (OR), and `~` (NOT) using `BQ`, and freely mix `BQ` with plain callables and keyword lookups:
+Combine conditions with `&` (AND), `|` (OR), and `~` (NOT) using `TQ`, and freely mix `TQ` with plain callables and keyword lookups:
 
 ```python
-from brush_hog import BQ, BrushHog
+from treechain import TQ, TreeChain
 
-expr = (BQ(status="pending") | BQ(meta__tier__gte=3)) & ~BQ(name__icontains="test")
-matches = BrushHog.from_iter(records).where(expr, lambda r: len(r.get("orders", [])) >= 1).all()
+expr = (TQ(status="pending") | TQ(meta__tier__gte=3)) & ~TQ(name__icontains="test")
+matches = TreeChain.from_iter(records).where(expr, lambda r: len(r.get("orders", [])) >= 1).all()
 ```
 
 !!! tip "Dirty-data resilience"

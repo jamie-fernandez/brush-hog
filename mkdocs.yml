@@ -1,8 +1,8 @@
-site_name: BrushHog
+site_name: TreeChain
 site_description: Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads.
-site_url: https://jamie-fernandez.github.io/brush-hog/
-repo_name: jamie-fernandez/brush-hog
-repo_url: https://github.com/jamie-fernandez/brush-hog
+site_url: https://jamie-fernandez.github.io/treechain/
+repo_name: jamie-fernandez/treechain
+repo_url: https://github.com/jamie-fernandez/treechain
 
 theme:
   name: material

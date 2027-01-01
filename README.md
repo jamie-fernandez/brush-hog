@@ -1,38 +1,38 @@
 <div align="center">
 
-# 🌿 BrushHog
+# 🌿 TreeChain
 
 **Zero-dependency, fluent Python queries for messy, deeply nested dictionaries and JSON payloads.**
 
 *Cut through nested JSON without brittle JSONPath strings or heavyweight DataFrames.*
 
 <p>
-  <a href="https://github.com/jamie-fernandez/brush-hog/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status"></a>
-  <a href="https://jamie-fernandez.github.io/brush-hog/"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status"></a>
-  <a href="https://jamie-fernandez.github.io/brush-hog/"><img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage"></a>
-  <a href="https://pypi.org/project/brush-hog/"><img src="https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white" alt="Supported Python Versions"></a>
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-009688" alt="Zero Dependencies"></a>
+  <a href="https://github.com/jamie-fernandez/treechain/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treechain/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://jamie-fernandez.github.io/treechain/"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/treechain/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status"></a>
+  <a href="https://jamie-fernandez.github.io/treechain/"><img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage"></a>
+  <a href="https://pypi.org/project/treechain/"><img src="https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white" alt="Supported Python Versions"></a>
+  <a href="https://github.com/jamie-fernandez/treechain/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-009688" alt="Zero Dependencies"></a>
   <a href="https://mypy-lang.org/"><img src="https://img.shields.io/badge/typing-strict%20mypy-2A6DB2" alt="Strict Mypy Typing"></a>
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jamie-fernandez/brush-hog?color=blue" alt="MIT License"></a>
+  <a href="https://github.com/jamie-fernandez/treechain/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jamie-fernandez/treechain?color=blue" alt="MIT License"></a>
 </p>
 
 <p>
-  <a href="https://jamie-fernandez.github.io/brush-hog/"><strong>📖 Documentation</strong></a>
+  <a href="https://jamie-fernandez.github.io/treechain/"><strong>📖 Documentation</strong></a>
   ·
-  <a href="https://jamie-fernandez.github.io/brush-hog/reference/api/"><strong>📚 API Reference</strong></a>
+  <a href="https://jamie-fernandez.github.io/treechain/reference/api/"><strong>📚 API Reference</strong></a>
   ·
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/CHANGELOG.md"><strong>📜 Changelog</strong></a>
+  <a href="https://github.com/jamie-fernandez/treechain/blob/main/CHANGELOG.md"><strong>📜 Changelog</strong></a>
   ·
-  <a href="https://github.com/jamie-fernandez/brush-hog/issues"><strong>🐛 Report a Bug</strong></a>
+  <a href="https://github.com/jamie-fernandez/treechain/issues"><strong>🐛 Report a Bug</strong></a>
   ·
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/CONTRIBUTING.md"><strong>🤝 Contributing</strong></a>
+  <a href="https://github.com/jamie-fernandez/treechain/blob/main/CONTRIBUTING.md"><strong>🤝 Contributing</strong></a>
 </p>
 
 </div>
 
 ---
 
-## ✨ Why BrushHog?
+## ✨ Why TreeChain?
 
 Real-world API responses and webhooks are deeply nested, inconsistent, and full of `None`s and missing keys. Writing defensive loops by hand gets ugly fast.
 
@@ -62,19 +62,19 @@ for region in payload.get("regions") or []:
 flagged.sort(key=lambda x: x["amount"], reverse=True)
 ```
 
-### ✅ After: One fluent `BrushHog` pipeline
+### ✅ After: One fluent `TreeChain` pipeline
 
 ```python
-from brush_hog import BQ, BrushHog
+from treechain import TQ, TreeChain
 
 flagged = (
-    BrushHog(payload)
+    TreeChain(payload)
     .find("accounts")
     .each()
     .where(tier="enterprise")
     .at("invoices")
     .each()
-    .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
+    .where(TQ(status="overdue") | TQ(status="disputed"), amount__gte=1000)
     .sort_by("amount", reverse=True)
     .select("id", "status", "amount", "currency")
     .all()
@@ -94,14 +94,14 @@ flagged = (
 - 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
 - ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
 - 🛡️ **Dirty-data safe** — Handles missing keys, `None`, mixed types, and cyclic data without crashing.
-- 🔍 **Expressive filtering** — Nested `__` lookups with composable `BQ` boolean expressions.
+- 🔍 **Expressive filtering** — Nested `__` lookups with composable `TQ` boolean expressions.
 - 🧬 **Strictly typed** — Full `py.typed` annotations verified with `mypy --strict`.
 
 ---
 
-## ⚖️ How BrushHog Compares
+## ⚖️ How TreeChain Compares
 
-| Capability | 🌿 BrushHog | Raw Python Loops | JSONPath / JMESPath | Pandas |
+| Capability | 🌿 TreeChain | Raw Python Loops | JSONPath / JMESPath | Pandas |
 | :--- | :---: | :---: | :---: | :---: |
 | **Zero dependencies** | ✅ | ✅ | ❌ | ❌ |
 | **No brittle query strings** | ✅ | ✅ | ❌ | ✅ |
@@ -115,13 +115,13 @@ flagged = (
 ## 📦 Installation
 
 ```bash
-uv add brush-hog
+uv add treechain
 ```
 
 Or with `pip`:
 
 ```bash
-pip install brush-hog
+pip install treechain
 ```
 
 ---
@@ -130,14 +130,14 @@ pip install brush-hog
 
 | Area | Highlights |
 | :--- | :--- |
-| **Inputs** | `BrushHog(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
+| **Inputs** | `TreeChain(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
 | **Traversal** | `.at(*keys)`, `.find(key)`, `.find_where(...)`, `.walk()`, `.each()`, `.flatten()` |
-| **Filtering** | `.where()`, `.exclude()`, and composable `BQ` boolean expressions (`&`, `\|`, `~`) |
+| **Filtering** | `.where()`, `.exclude()`, and composable `TQ` boolean expressions (`&`, `\|`, `~`) |
 | **Operators** | 25+ `__` lookups including `gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt` |
 | **Reshaping** | `.pluck()`, `.select()`, `.omit()`, `.map()`, `.flat_map()`, `.unique()`, `.compact()`, `.sort_by()`, `.take()`, `.skip()`, `.slice()` |
 | **Terminals** | `.all()`, `.first()`, `.last()`, `.one()`, `.count()`, `.exists()`, `.group_by()`, `.index_by()`, `.sum()`, `.avg()`, `.min()`, `.max()`, `.stats()` |
 
-👉 **Explore the full guides and API reference in the [Documentation](https://jamie-fernandez.github.io/brush-hog/).**
+👉 **Explore the full guides and API reference in the [Documentation](https://jamie-fernandez.github.io/treechain/).**
 
 ---
 

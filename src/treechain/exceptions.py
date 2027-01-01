@@ -1,33 +1,33 @@
-"""Custom exceptions for BrushHog."""
+"""Custom exceptions for TreeChain."""
 
 from __future__ import annotations
 
 
-class BrushHogError(Exception):
-    """Base exception for all BrushHog errors.
+class TreeChainError(Exception):
+    """Base exception for all TreeChain errors.
 
     Example:
         ```python
-        from brush_hog import BrushHog, BrushHogError
+        from treechain import TreeChain, TreeChainError
 
         try:
-            BrushHog(invoices).find("invoices").each().one()
-        except BrushHogError as exc:
+            TreeChain(invoices).find("invoices").each().one()
+        except TreeChainError as exc:
             print(exc)
         ```
     """
 
 
-class NotFoundError(BrushHogError):
+class NotFoundError(TreeChainError):
     """Raised when a query expected at least one result but found none.
 
     Example:
         ```python
-        from brush_hog import BrushHog, NotFoundError
+        from treechain import TreeChain, NotFoundError
 
         try:
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .where(status="cancelled")
@@ -39,16 +39,16 @@ class NotFoundError(BrushHogError):
     """
 
 
-class MultipleResultsError(BrushHogError):
+class MultipleResultsError(TreeChainError):
     """Raised when `.one()` finds more than one matching result.
 
     Example:
         ```python
-        from brush_hog import BrushHog, MultipleResultsError
+        from treechain import TreeChain, MultipleResultsError
 
         try:
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .where(status="overdue")
@@ -60,16 +60,16 @@ class MultipleResultsError(BrushHogError):
     """
 
 
-class InvalidLookupError(BrushHogError):
+class InvalidLookupError(TreeChainError):
     """Raised when a lookup expression or operator argument is invalid.
 
     Example:
         ```python
-        from brush_hog import BrushHog, InvalidLookupError
+        from treechain import TreeChain, InvalidLookupError
 
         try:
             (
-                BrushHog(invoices)
+                TreeChain(invoices)
                 .find("invoices")
                 .each()
                 .where(amount__between=(100,))

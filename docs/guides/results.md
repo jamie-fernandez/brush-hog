@@ -5,9 +5,9 @@ Terminal methods execute the lazy pipeline and return concrete Python values.
 ## Retrieving items (`.all()`, `.first()`, `.last()`, `.one()`)
 
 ```python
-from brush_hog import BrushHog, MultipleResultsError, NotFoundError
+from treechain import TreeChain, MultipleResultsError, NotFoundError
 
-q = BrushHog.from_iter([10, 20, 30])
+q = TreeChain.from_iter([10, 20, 30])
 
 q.all()  # [10, 20, 30]
 q.first()  # 10 (short-circuits after 1st match)
@@ -18,13 +18,13 @@ q.where(__gt=99).first(default=-1)  # -1
 Use `.one()` when you expect **exactly one** match—it raises `NotFoundError` if empty and `MultipleResultsError` if more than one item matches:
 
 ```python
-BrushHog.from_iter([42]).one()  # 42
+TreeChain.from_iter([42]).one()  # 42
 ```
 
 ## Counting & existence (`.count()`, `.exists()`, `bool()`)
 
 ```python
-q = BrushHog.from_iter([10, 20, 30])
+q = TreeChain.from_iter([10, 20, 30])
 
 q.count()  # 3
 q.exists()  # True (short-circuits on 1st match)
@@ -34,7 +34,7 @@ bool(q.where(__gt=99))  # False
 ## Grouping & indexing (`.group_by()`, `.index_by()`)
 
 ```python
-from brush_hog import BrushHog
+from treechain import TreeChain
 
 staff = [
     {"id": "a", "dept": "eng", "salary": 100},
@@ -43,7 +43,7 @@ staff = [
     {"id": "d", "dept": "sales", "salary": None},
 ]
 
-q = BrushHog.from_iter(staff)
+q = TreeChain.from_iter(staff)
 
 by_dept = q.group_by("dept")
 # {"eng": [...2 items...], "sales": [...2 items...]}

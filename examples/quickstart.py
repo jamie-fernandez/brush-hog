@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from brush_hog import BQ, BrushHog
+from treechain import TQ, TreeChain
 
 PAYLOAD: dict[str, Any] = {
     "tenant": "acme-corp",
@@ -68,13 +68,13 @@ PAYLOAD: dict[str, Any] = {
 
 def main() -> None:
     flagged_invoices = (
-        BrushHog(PAYLOAD)
+        TreeChain(PAYLOAD)
         .find("accounts")
         .each()
         .where(tier="enterprise")
         .at("invoices")
         .each()
-        .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
+        .where(TQ(status="overdue") | TQ(status="disputed"), amount__gte=1000)
         .sort_by("amount", reverse=True)
         .select("id", "status", "amount", "currency")
         .all()
@@ -83,13 +83,13 @@ def main() -> None:
 
     json_path = Path(__file__).with_name("invoices.json")
     from_json = (
-        BrushHog.from_file(json_path)
+        TreeChain.from_file(json_path)
         .find("accounts")
         .each()
         .where(tier="enterprise")
         .at("invoices")
         .each()
-        .where(BQ(status="overdue") | BQ(status="disputed"), amount__gte=1000)
+        .where(TQ(status="overdue") | TQ(status="disputed"), amount__gte=1000)
         .sort_by("amount", reverse=True)
         .select("id", "status", "amount", "currency")
         .all()

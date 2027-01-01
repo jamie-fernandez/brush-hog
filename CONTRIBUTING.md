@@ -1,21 +1,21 @@
-# Contributing to BrushHog
+# Contributing to TreeChain
 
-Thank you for contributing to `brush-hog`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
+Thank you for contributing to `treechain`. This project has a single maintainer, so clear issues and focused pull requests help keep reviews fast.
 
 ## Before You Start
 
 - **Bug reports and feature requests:** Open a GitHub issue with a minimal reproduction or use case before starting large changes.
 - **Security vulnerabilities:** Do not open a public issue. Follow [SECURITY.md](SECURITY.md) to report vulnerabilities privately.
-- **Zero-dependency rule:** `brush-hog` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
+- **Zero-dependency rule:** `treechain` has no runtime dependencies. Do not add third-party packages to `[project.dependencies]`.
 
 ## Local Setup
 
-`brush-hog` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
+`treechain` uses [uv](https://docs.astral.sh/uv/) and supports Python 3.10+.
 
 1. Fork and clone the repository:
    ```bash
-   git clone git@github.com:<your-username>/brush-hog.git
-   cd brush-hog
+   git clone git@github.com:<your-username>/treechain.git
+   cd treechain
    ```
 2. Install development dependencies:
    ```bash
