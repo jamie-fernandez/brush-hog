@@ -7,27 +7,13 @@
 *Cut through nested JSON without brittle JSONPath strings or heavyweight DataFrames.*
 
 <p>
-  <a href="https://github.com/jamie-fernandez/brush-hog/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status">
-  </a>
-  <a href="https://jamie-fernandez.github.io/brush-hog/">
-    <img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status">
-  </a>
-  <a href="https://jamie-fernandez.github.io/brush-hog/">
-    <img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage">
-  </a>
-  <a href="https://pypi.org/project/brush-hog/">
-    <img src="https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white" alt="Supported Python Versions">
-  </a>
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/pyproject.toml">
-    <img src="https://img.shields.io/badge/dependencies-0-009688" alt="Zero Dependencies">
-  </a>
-  <a href="https://mypy-lang.org/">
-    <img src="https://img.shields.io/badge/typing-strict%20mypy-2A6DB2" alt="Strict Mypy Typing">
-  </a>
-  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/jamie-fernandez/brush-hog?color=blue" alt="MIT License">
-  </a>
+  <a href="https://github.com/jamie-fernandez/brush-hog/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white" alt="CI Status"></a>
+  <a href="https://jamie-fernandez.github.io/brush-hog/"><img src="https://img.shields.io/github/actions/workflow/status/jamie-fernandez/brush-hog/docs.yml?branch=main&label=docs&logo=materialformkdocs&logoColor=white" alt="Docs Status"></a>
+  <a href="https://jamie-fernandez.github.io/brush-hog/"><img src="https://img.shields.io/badge/coverage-91%25-brightgreen?logo=pytest&logoColor=white" alt="Test Coverage"></a>
+  <a href="https://pypi.org/project/brush-hog/"><img src="https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-3776AB?logo=python&logoColor=white" alt="Supported Python Versions"></a>
+  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-009688" alt="Zero Dependencies"></a>
+  <a href="https://mypy-lang.org/"><img src="https://img.shields.io/badge/typing-strict%20mypy-2A6DB2" alt="Strict Mypy Typing"></a>
+  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/LICENSE"><img src="https://img.shields.io/github/license/jamie-fernandez/brush-hog?color=blue" alt="MIT License"></a>
 </p>
 
 <p>
