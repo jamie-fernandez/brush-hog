@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://jamie-fernandez.github.io/brush-hog/dev/guide/queries/">
+        <link rel="canonical" href="https://jamie-fernandez.github.io/brush-hog/guides/inputs/">
       
       
-        <link rel="prev" href="../..">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../lookups/">
+        <link rel="next" href="../traversal/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Queries & Pipelines - BrushHog</title>
+        <title>Inputs - BrushHog</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#queries-pipelines" class="md-skip">
+        <a href="#inputs" class="md-skip">
           Skip to content
         </a>
       
@@ -89,14 +89,12 @@
       
     </div>
     
-      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
-        
-      </div>
-    
     
       
 
-<header class="md-header" data-md-component="header">
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="BrushHog" class="md-header__button md-logo" aria-label="BrushHog" data-md-component="logo">
       
@@ -118,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Queries & Pipelines
+              Inputs
             
           </span>
         </div>
@@ -213,14 +211,8 @@
     
   </nav>
   
-</header>
     
-    <div class="md-container" data-md-component="container">
       
-      
-        
-          
-            
 <nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
@@ -248,17 +240,38 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../../features/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Features
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
   
-  Guide
+    
+  
+  Guides
 
         </a>
       </li>
@@ -278,7 +291,7 @@
   
     
   
-  API Reference
+  Reference
 
       </a>
     </li>
@@ -307,7 +320,13 @@
     </ul>
   </div>
 </nav>
-          
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
         
       
       <main class="md-main" data-md-component="main">
@@ -380,11 +399,56 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
   
     
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -401,17 +465,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Guide
+    Guides
   
 
     
@@ -419,19 +484,27 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Guide
+    Guides
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -456,7 +529,7 @@
   <span class="md-ellipsis">
     
   
-    Queries & Pipelines
+    Inputs
   
 
     
@@ -474,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Queries & Pipelines
+    Inputs
   
 
     
@@ -500,10 +573,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#entry-points" class="md-nav__link">
+  <a href="#wrapping-a-python-dict-or-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📥 Entry Points
+        Wrapping a Python dict or list
       
     </span>
   </a>
@@ -511,10 +584,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation-deep-traversal" class="md-nav__link">
+  <a href="#parsing-a-json-string-or-bytes-from_json" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧭 Navigation &amp; Deep Traversal
+        Parsing a JSON string or bytes (from_json)
       
     </span>
   </a>
@@ -522,10 +595,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#projection-reshaping" class="md-nav__link">
+  <a href="#loading-a-json-file-from-disk-from_file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✂️ Projection &amp; Reshaping
+        Loading a JSON file from disk (from_file)
       
     </span>
   </a>
@@ -533,10 +606,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#terminal-methods" class="md-nav__link">
+  <a href="#starting-directly-from-a-list-or-iterable-from_iter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📊 Terminal Methods
+        Starting directly from a list or iterable (from_iter)
       
     </span>
   </a>
@@ -559,14 +632,126 @@
   
   
     <li class="md-nav__item">
-      <a href="../lookups/" class="md-nav__link">
+      <a href="../traversal/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Lookups & BQ Expressions
+    Traversal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtering & Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reshaping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reshaping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results & Aggregations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cookbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cookbook
   
 
     
@@ -601,7 +786,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    Reference
   
 
     
@@ -668,10 +853,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#entry-points" class="md-nav__link">
+  <a href="#wrapping-a-python-dict-or-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📥 Entry Points
+        Wrapping a Python dict or list
       
     </span>
   </a>
@@ -679,10 +864,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation-deep-traversal" class="md-nav__link">
+  <a href="#parsing-a-json-string-or-bytes-from_json" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧭 Navigation &amp; Deep Traversal
+        Parsing a JSON string or bytes (from_json)
       
     </span>
   </a>
@@ -690,10 +875,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#projection-reshaping" class="md-nav__link">
+  <a href="#loading-a-json-file-from-disk-from_file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ✂️ Projection &amp; Reshaping
+        Loading a JSON file from disk (from_file)
       
     </span>
   </a>
@@ -701,10 +886,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#terminal-methods" class="md-nav__link">
+  <a href="#starting-directly-from-a-list-or-iterable-from_iter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📊 Terminal Methods
+        Starting directly from a list or iterable (from_iter)
       
     </span>
   </a>
@@ -731,43 +916,59 @@
   
 
 
-<h1 id="queries-pipelines">🌲 Queries &amp; Pipelines<a class="headerlink" href="#queries-pipelines" title="Permanent link">&para;</a></h1>
-<p>Every <code>BrushHog</code> query is <strong>immutable</strong> and <strong>lazy</strong>. Calling a chainable method returns a new query without mutating or exhausting the original one, so you can safely branch and reuse base queries.</p>
-<div class="admonition note">
-<p class="admonition-title">Lazy short-circuiting</p>
-<p>Terminal methods like <code>.first()</code>, <code>.exists()</code>, and <code>.take(n)</code> pull only as many items from the underlying generator as needed—ideal for large JSON payloads.</p>
+<h1 id="inputs">📥 Inputs<a class="headerlink" href="#inputs" title="Permanent link">&para;</a></h1>
+<p><code>BrushHog</code> provides four entry points depending on how your data arrives.</p>
+<h2 id="wrapping-a-python-dict-or-list">Wrapping a Python <code>dict</code> or <code>list</code><a class="headerlink" href="#wrapping-a-python-dict-or-list" title="Permanent link">&para;</a></h2>
+<p>Pass any nested Python object directly to <code>BrushHog(data)</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">payload</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"service"</span><span class="p">:</span> <span class="s2">"billing"</span><span class="p">,</span> <span class="s2">"events"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"code"</span><span class="p">:</span> <span class="mi">200</span><span class="p">},</span> <span class="p">{</span><span class="s2">"code"</span><span class="p">:</span> <span class="mi">500</span><span class="p">}]}</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">service_name</span> <span class="o">=</span> <span class="n">BrushHog</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"service"</span><span class="p">)</span><span class="o">.</span><span class="n">one</span><span class="p">()</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># "billing"</span>
+</code></pre></div>
+<h2 id="parsing-a-json-string-or-bytes-from_json">Parsing a JSON string or bytes (<code>from_json</code>)<a class="headerlink" href="#parsing-a-json-string-or-bytes-from_json" title="Permanent link">&para;</a></h2>
+<p>Use <code>BrushHog.from_json(raw)</code> for raw HTTP response bodies, webhook payloads, or queue messages:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">raw</span> <span class="o">=</span> <span class="s1">'{"service": "billing", "events": [{"code": 200}, {"code": 500}]}'</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">error_code</span> <span class="o">=</span> <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"events"</span><span class="p">)</span><span class="o">.</span><span class="n">each</span><span class="p">()</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">code__gte</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"code"</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># 500</span>
+</code></pre></div>
+<h2 id="loading-a-json-file-from-disk-from_file">Loading a JSON file from disk (<code>from_file</code>)<a class="headerlink" href="#loading-a-json-file-from-disk-from_file" title="Permanent link">&para;</a></h2>
+<p>Use <code>BrushHog.from_file(path)</code> with either a <code>str</code> or <code>pathlib.Path</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BQ</span><span class="p">,</span> <span class="n">BrushHog</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">flagged</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"examples/invoices.json"</span><span class="p">))</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"accounts"</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">tier</span><span class="o">=</span><span class="s2">"enterprise"</span><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="s2">"invoices"</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="o">.</span><span class="n">each</span><span class="p">()</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"overdue"</span><span class="p">)</span> <span class="o">|</span> <span class="n">BQ</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"disputed"</span><span class="p">),</span> <span class="n">amount__gte</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">)</span>
+</code></pre></div>
+<h2 id="starting-directly-from-a-list-or-iterable-from_iter">Starting directly from a list or iterable (<code>from_iter</code>)<a class="headerlink" href="#starting-directly-from-a-list-or-iterable-from_iter" title="Permanent link">&para;</a></h2>
+<p>When you already have a sequence of records (such as rows from an API pagination loop), <code>BrushHog.from_iter(items)</code> skips needing an initial <code>.each()</code> call:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">brush_hog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrushHog</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Alice"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Bob"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Cara"</span><span class="p">,</span> <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">]</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">active_names</span> <span class="o">=</span> <span class="n">BrushHog</span><span class="o">.</span><span class="n">from_iter</span><span class="p">(</span><span class="n">records</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">active</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">pluck</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># ["Alice", "Cara"]</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Difference between <code>BrushHog(items)</code> and <code>BrushHog.from_iter(items)</code></p>
+<p><code>BrushHog(items)</code> treats <code>items</code> as a <strong>single</strong> root value (call <code>.each()</code> to iterate over it). <code>BrushHog.from_iter(items)</code> immediately starts a stream of the elements inside <code>items</code>.</p>
 </div>
-<h2 id="entry-points">📥 Entry Points<a class="headerlink" href="#entry-points" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>BrushHog(data)</code> — wrap any Python <code>dict</code>, <code>list</code>, or nested structure.</li>
-<li><code>BrushHog.from_json(raw)</code> — parse a JSON string or <code>bytes</code>.</li>
-<li><code>BrushHog.from_file(path)</code> — load a JSON file from disk.</li>
-<li><code>BrushHog.from_iter(items)</code> — start a stream from any iterable of records.</li>
-</ul>
-<h2 id="navigation-deep-traversal">🧭 Navigation &amp; Deep Traversal<a class="headerlink" href="#navigation-deep-traversal" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>.at(*keys, default=...)</code> / <code>.get(*keys, default=...)</code> — traverse dict keys and list indices.</li>
-<li><code>.find(key, max_depth=None)</code> — recursively find all values matching <code>key</code> at any depth.</li>
-<li><code>.find_where(*predicates, max_depth=None, **lookups)</code> — recursively find any node matching criteria.</li>
-<li><code>.walk(max_depth=None)</code> — lazily yield <code>(path_tuple, value)</code> pairs for every node (cycle-safe).</li>
-<li><code>.each()</code>, <code>.keys()</code>, <code>.values()</code>, <code>.entries()</code>, <code>.flatten(depth=1)</code>.</li>
-</ul>
-<h2 id="projection-reshaping">✂️ Projection &amp; Reshaping<a class="headerlink" href="#projection-reshaping" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>.pluck(field)</code> — extract a single field or nested <code>a__b</code> path from each item.</li>
-<li><code>.select(*fields, **renames)</code> — build dicts containing only selected or renamed fields.</li>
-<li><code>.omit(*fields)</code> — drop keys from dict items.</li>
-<li><code>.map(fn)</code>, <code>.flat_map(fn)</code>, <code>.tap(fn)</code> — transform or inspect items lazily.</li>
-<li><code>.unique(key=None)</code>, <code>.compact()</code>, <code>.sort_by(key, reverse=False)</code>, <code>.take(n)</code>, <code>.skip(n)</code>, <code>.slice(...)</code>.</li>
-</ul>
-<h2 id="terminal-methods">📊 Terminal Methods<a class="headerlink" href="#terminal-methods" title="Permanent link">&para;</a></h2>
-<p>Terminal methods execute the lazy pipeline:</p>
-<ul>
-<li><strong>Retrieval:</strong> <code>.all()</code>, <code>.first(default=None)</code>, <code>.last(default=None)</code>, <code>.one()</code></li>
-<li><strong>Inspection:</strong> <code>.count()</code>, <code>.exists()</code>, <code>bool(query)</code></li>
-<li><strong>Grouping:</strong> <code>.group_by(key)</code>, <code>.index_by(key)</code></li>
-<li><strong>Aggregation:</strong> <code>.sum(field=None)</code>, <code>.avg(field=None)</code>, <code>.min(field=None, default=None)</code>, <code>.max(field=None, default=None)</code>, <code>.stats(field=None)</code></li>
-</ul>
 
 
 
@@ -785,6 +986,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -823,7 +1026,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "stable", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
