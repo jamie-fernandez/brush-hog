@@ -353,9 +353,17 @@ class BQ:
 
     Example:
         ```python
-        BrushHog(data).find("orders").each().where(
-            (BQ(status="active") | BQ(priority__gte=3)) & ~BQ(region="internal")
+        from brush_hog import BQ, BrushHog
+
+        (
+            BrushHog.from_file("examples/invoices.json")
+            .find("invoices")
+            .each()
+            .where((BQ(status="overdue") | BQ(status="disputed")) & ~BQ(currency="EUR"))
+            .pluck("id")
+            .all()
         )
+        # ['inv-1', 'inv-3']
         ```
     """
 
@@ -365,7 +373,17 @@ class BQ:
         self._predicate: Predicate = build_predicate(predicates, lookups)
 
     def matches(self, item: Any) -> bool:
-        """Evaluate whether `item` satisfies this query expression."""
+        """Evaluate whether `item` satisfies this query expression.
+
+        Example:
+            ```python
+            from brush_hog import BQ, BrushHog
+
+            inv = BrushHog.from_file("examples/invoices.json").find("invoices").each().first()
+            (BQ(status="overdue") & BQ(amount__gte=1000)).matches(inv)
+            # True
+            ```
+        """
         return self._predicate(item)
 
     def __call__(self, item: Any) -> bool:
