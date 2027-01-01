@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # 🌿 BrushHog
 
 *Zero-dependency, fluent Python 3.10+ queries for messy, deeply nested dictionaries and JSON payloads.*
@@ -21,15 +26,17 @@
 
 ## 📦 Installation
 
-```bash
-uv add brush-hog
-```
+=== "uv"
 
-Or with `pip`:
+    ```bash
+    uv add brush-hog
+    ```
 
-```bash
-pip install brush-hog
-```
+=== "pip"
+
+    ```bash
+    pip install brush-hog
+    ```
 
 ## 🚀 Quick Start
 
@@ -108,8 +115,9 @@ You can also load directly from disk with `BrushHog.from_file("examples/invoices
 !!! tip "Why `BQ`?"
     Boolean expressions use `BQ` (BrushHog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
-## 🧭 Next Steps
+## 🧭 Explore the Docs
 
-- 🌲 **[Queries & Pipelines](guide/queries.md)** — Entry points, deep traversal, reshaping, and terminal aggregations.
-- 🔎 **[Lookups & BQ Expressions](guide/lookups.md)** — Complete operator reference and boolean composition.
-- 📚 **[API Reference](reference/api.md)** — Auto-generated signatures and docstrings for every public class and method.
+- ✨ **[Features](features.md)** — Full capabilities and how BrushHog compares to raw loops, JSONPath, and Pandas.
+- 📘 **[Guides](guides/index.md)** — Working examples for inputs, traversal, filtering, reshaping, aggregations, and real-world cookbook recipes.
+- 📚 **[Reference](reference/api.md)** — Auto-generated API reference with full type signatures.
+- 📜 **[Changelog](changelog.md)** — Release history and notable changes.

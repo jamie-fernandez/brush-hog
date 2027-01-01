@@ -1,4 +1,9 @@
-# API Reference
+---
+hide:
+  - navigation
+---
+
+# 📚 API Reference
 
 ## `BrushHog`
 

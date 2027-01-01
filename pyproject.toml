@@ -38,7 +38,6 @@ dev = [
     "prek>=0.6.2",
 ]
 docs = [
-    "mike>=2.2.0",
     "mkdocs-material>=9.7.7",
     "mkdocstrings[python]>=1.0.6",
 ]

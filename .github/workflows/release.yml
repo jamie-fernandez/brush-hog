@@ -179,11 +179,9 @@ jobs:
     uses: ./.github/workflows/publish.yml
 
   deploy-docs:
-    name: Deploy versioned release docs
+    name: Deploy release docs
     needs: create-release
     if: needs.create-release.outputs.created == 'true'
     permissions:
       contents: write
     uses: ./.github/workflows/docs.yml
-    with:
-      tag_name: ${{ needs.create-release.outputs.tag_name }}
