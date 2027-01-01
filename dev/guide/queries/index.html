@@ -484,7 +484,7 @@
   <a href="#entry-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Entry Points
+        📥 Entry Points
       
     </span>
   </a>
@@ -495,7 +495,7 @@
   <a href="#navigation-deep-traversal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigation &amp; Deep Traversal
+        🧭 Navigation &amp; Deep Traversal
       
     </span>
   </a>
@@ -506,7 +506,7 @@
   <a href="#projection-reshaping" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Projection &amp; Reshaping
+        ✂️ Projection &amp; Reshaping
       
     </span>
   </a>
@@ -517,7 +517,7 @@
   <a href="#terminal-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Terminal Methods
+        📊 Terminal Methods
       
     </span>
   </a>
@@ -625,7 +625,7 @@
   <a href="#entry-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Entry Points
+        📥 Entry Points
       
     </span>
   </a>
@@ -636,7 +636,7 @@
   <a href="#navigation-deep-traversal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigation &amp; Deep Traversal
+        🧭 Navigation &amp; Deep Traversal
       
     </span>
   </a>
@@ -647,7 +647,7 @@
   <a href="#projection-reshaping" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Projection &amp; Reshaping
+        ✂️ Projection &amp; Reshaping
       
     </span>
   </a>
@@ -658,7 +658,7 @@
   <a href="#terminal-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Terminal Methods
+        📊 Terminal Methods
       
     </span>
   </a>
@@ -685,16 +685,20 @@
   
 
 
-<h1 id="queries-pipelines">Queries &amp; Pipelines<a class="headerlink" href="#queries-pipelines" title="Permanent link">&para;</a></h1>
-<p>Every <code>Bushwhacker</code> query is immutable and lazy. Calling a chainable method returns a new query without mutating or exhausting the original one.</p>
-<h2 id="entry-points">Entry Points<a class="headerlink" href="#entry-points" title="Permanent link">&para;</a></h2>
+<h1 id="queries-pipelines">🌲 Queries &amp; Pipelines<a class="headerlink" href="#queries-pipelines" title="Permanent link">&para;</a></h1>
+<p>Every <code>Bushwhacker</code> query is <strong>immutable</strong> and <strong>lazy</strong>. Calling a chainable method returns a new query without mutating or exhausting the original one, so you can safely branch and reuse base queries.</p>
+<div class="admonition note">
+<p class="admonition-title">Lazy short-circuiting</p>
+<p>Terminal methods like <code>.first()</code>, <code>.exists()</code>, and <code>.take(n)</code> pull only as many items from the underlying generator as needed—ideal for large JSON payloads.</p>
+</div>
+<h2 id="entry-points">📥 Entry Points<a class="headerlink" href="#entry-points" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>Bushwhacker(data)</code> — wrap any Python <code>dict</code>, <code>list</code>, or nested structure.</li>
 <li><code>Bushwhacker.from_json(raw)</code> — parse a JSON string or <code>bytes</code>.</li>
 <li><code>Bushwhacker.from_file(path)</code> — load a JSON file from disk.</li>
 <li><code>Bushwhacker.from_iter(items)</code> — start a stream from any iterable of records.</li>
 </ul>
-<h2 id="navigation-deep-traversal">Navigation &amp; Deep Traversal<a class="headerlink" href="#navigation-deep-traversal" title="Permanent link">&para;</a></h2>
+<h2 id="navigation-deep-traversal">🧭 Navigation &amp; Deep Traversal<a class="headerlink" href="#navigation-deep-traversal" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>.at(*keys, default=...)</code> / <code>.get(*keys, default=...)</code> — traverse dict keys and list indices.</li>
 <li><code>.find(key, max_depth=None)</code> — recursively find all values matching <code>key</code> at any depth.</li>
@@ -702,7 +706,7 @@
 <li><code>.walk(max_depth=None)</code> — lazily yield <code>(path_tuple, value)</code> pairs for every node (cycle-safe).</li>
 <li><code>.each()</code>, <code>.keys()</code>, <code>.values()</code>, <code>.entries()</code>, <code>.flatten(depth=1)</code>.</li>
 </ul>
-<h2 id="projection-reshaping">Projection &amp; Reshaping<a class="headerlink" href="#projection-reshaping" title="Permanent link">&para;</a></h2>
+<h2 id="projection-reshaping">✂️ Projection &amp; Reshaping<a class="headerlink" href="#projection-reshaping" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>.pluck(field)</code> — extract a single field or nested <code>a__b</code> path from each item.</li>
 <li><code>.select(*fields, **renames)</code> — build dicts containing only selected or renamed fields.</li>
@@ -710,7 +714,7 @@
 <li><code>.map(fn)</code>, <code>.flat_map(fn)</code>, <code>.tap(fn)</code> — transform or inspect items lazily.</li>
 <li><code>.unique(key=None)</code>, <code>.compact()</code>, <code>.sort_by(key, reverse=False)</code>, <code>.take(n)</code>, <code>.skip(n)</code>, <code>.slice(...)</code>.</li>
 </ul>
-<h2 id="terminal-methods">Terminal Methods<a class="headerlink" href="#terminal-methods" title="Permanent link">&para;</a></h2>
+<h2 id="terminal-methods">📊 Terminal Methods<a class="headerlink" href="#terminal-methods" title="Permanent link">&para;</a></h2>
 <p>Terminal methods execute the lazy pipeline:</p>
 <ul>
 <li><strong>Retrieval:</strong> <code>.all()</code>, <code>.first(default=None)</code>, <code>.last(default=None)</code>, <code>.one()</code></li>

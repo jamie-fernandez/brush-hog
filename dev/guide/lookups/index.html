@@ -512,7 +512,7 @@
   <a href="#lookup-operators" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lookup Operators
+        🧩 Lookup Operators
       
     </span>
   </a>
@@ -523,7 +523,7 @@
   <a href="#boolean-composition-with-bq" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Boolean Composition with BQ
+        🔗 Boolean Composition with BQ
       
     </span>
   </a>
@@ -603,7 +603,7 @@
   <a href="#lookup-operators" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lookup Operators
+        🧩 Lookup Operators
       
     </span>
   </a>
@@ -614,7 +614,7 @@
   <a href="#boolean-composition-with-bq" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Boolean Composition with BQ
+        🔗 Boolean Composition with BQ
       
     </span>
   </a>
@@ -641,9 +641,9 @@
   
 
 
-<h1 id="lookups-bq-expressions">Lookups &amp; <code>BQ</code> Expressions<a class="headerlink" href="#lookups-bq-expressions" title="Permanent link">&para;</a></h1>
+<h1 id="lookups-bq-expressions">🔎 Lookups &amp; <code>BQ</code> Expressions<a class="headerlink" href="#lookups-bq-expressions" title="Permanent link">&para;</a></h1>
 <p>Filter streams with <code>.where(*predicates, **lookups)</code> and <code>.exclude(*predicates, **lookups)</code>.</p>
-<h2 id="lookup-operators">Lookup Operators<a class="headerlink" href="#lookup-operators" title="Permanent link">&para;</a></h2>
+<h2 id="lookup-operators">🧩 Lookup Operators<a class="headerlink" href="#lookup-operators" title="Permanent link">&para;</a></h2>
 <p>Separate nested dictionary keys and list indices with double underscores (<code>__</code>), followed by an optional operator:</p>
 <table>
 <thead>
@@ -654,23 +654,23 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Comparison</strong></td>
+<td style="text-align: left;"><strong>🔢 Comparison</strong></td>
 <td style="text-align: left;"><code>eq</code> (default), <code>ne</code>, <code>gt</code>, <code>gte</code>, <code>lt</code>, <code>lte</code>, <code>between</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Membership</strong></td>
+<td style="text-align: left;"><strong>📋 Membership</strong></td>
 <td style="text-align: left;"><code>in</code>, <code>not_in</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>String</strong></td>
+<td style="text-align: left;"><strong>🔤 String</strong></td>
 <td style="text-align: left;"><code>iexact</code>, <code>contains</code>, <code>icontains</code>, <code>startswith</code>, <code>istartswith</code>, <code>endswith</code>, <code>iendswith</code>, <code>regex</code>, <code>iregex</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Existence &amp; Types</strong></td>
+<td style="text-align: left;"><strong>❓ Existence &amp; Types</strong></td>
 <td style="text-align: left;"><code>exists</code>, <code>isnull</code>, <code>isinstance</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Collections</strong></td>
+<td style="text-align: left;"><strong>📦 Collections</strong></td>
 <td style="text-align: left;"><code>has</code>, <code>has_any</code>, <code>has_all</code>, <code>len</code>, <code>len_gt</code>, <code>len_gte</code>, <code>len_lt</code>, <code>len_lte</code>, <code>empty</code></td>
 </tr>
 </tbody>
@@ -679,7 +679,11 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Bushwhacker</span><span class="o">.</span><span class="n">from_iter</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">__gte</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1"># [10, 20]</span>
 </code></pre></div>
-<h2 id="boolean-composition-with-bq">Boolean Composition with <code>BQ</code><a class="headerlink" href="#boolean-composition-with-bq" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Dirty-data resilience</p>
+<p>Type mismatches (such as comparing <code>"unknown" &gt;= 10</code>) or missing nested keys evaluate cleanly to <code>False</code> instead of raising <code>TypeError</code> or <code>KeyError</code>.</p>
+</div>
+<h2 id="boolean-composition-with-bq">🔗 Boolean Composition with <code>BQ</code><a class="headerlink" href="#boolean-composition-with-bq" title="Permanent link">&para;</a></h2>
 <p>Combine conditions with <code>&amp;</code> (AND), <code>|</code> (OR), and <code>~</code> (NOT) using <code>BQ</code> (named <code>BQ</code> so it never clashes with Django's <code>Q</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">bushwhacker</span><span class="w"> </span><span class="kn">import</span> <span class="n">BQ</span><span class="p">,</span> <span class="n">Bushwhacker</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
