@@ -98,12 +98,7 @@ class BrushHog:
 
         Example:
             ```python
-            import json
-            from pathlib import Path
-            from brush_hog import BrushHog
-
-            regions = json.loads(Path("examples/invoices.json").read_text())["regions"]
-            BrushHog.from_iter(regions).pluck("name").all()
+            BrushHog.from_iter(invoices["regions"]).pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -127,7 +122,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").at("regions", 0, "name").one()
+            BrushHog(invoices).at("regions", 0, "name").one()
             # 'us-east'
             ```
         """
@@ -152,7 +147,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("currency").all()
+            BrushHog(invoices).find("currency").all()
             # ['USD', 'USD', 'USD', 'EUR']
             ```
         """
@@ -173,7 +168,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find_where(status="disputed").pluck("id").all()
+            BrushHog(invoices).find_where(status="disputed").pluck("id").all()
             # ['inv-4']
             ```
         """
@@ -191,7 +186,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .walk()
                 .where(lambda pair: pair[1] == "EUR")
                 .map(lambda pair: pair[0])
@@ -214,7 +209,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").at("regions").each().pluck("name").all()
+            BrushHog(invoices).at("regions").each().pluck("name").all()
             # ['us-east', 'eu-central']
             ```
         """
@@ -235,7 +230,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").keys().all()
+            BrushHog(invoices).keys().all()
             # ['tenant', 'regions']
             ```
         """
@@ -252,9 +247,9 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().first()
+            BrushHog(invoices).find("invoices").each().first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0, 'currency': 'USD'}
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().take(1).values().all()
+            BrushHog(invoices).find("invoices").each().take(1).values().all()
             # ['inv-1', 'overdue', 4500.0, 'USD']
             ```
         """
@@ -271,7 +266,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().take(1).entries().all()
+            BrushHog(invoices).find("invoices").each().take(1).entries().all()
             # [('id', 'inv-1'), ('status', 'overdue'), ('amount', 4500.0), ('currency', 'USD')]
             ```
         """
@@ -288,7 +283,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").flatten().pluck("id").all()
+            BrushHog(invoices).find("invoices").flatten().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -307,7 +302,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().where(status="overdue").pluck("id").all()
+            BrushHog(invoices).find("invoices").each().where(status="overdue").pluck("id").all()
             # ['inv-1', 'inv-3']
             ```
         """
@@ -325,7 +320,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().exclude(status="paid").pluck("id").all()
+            BrushHog(invoices).find("invoices").each().exclude(status="paid").pluck("id").all()
             # ['inv-1', 'inv-3', 'inv-4']
             ```
         """
@@ -344,7 +339,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: inv["id"] if inv["status"] == "overdue" else None)
@@ -367,7 +362,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("currency").unique().all()
+            BrushHog(invoices).find("currency").unique().all()
             # ['USD', 'EUR']
             ```
         """
@@ -389,7 +384,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().take(2).pluck("id").all()
+            BrushHog(invoices).find("invoices").each().take(2).pluck("id").all()
             # ['inv-1', 'inv-2']
             ```
         """
@@ -408,7 +403,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().skip(2).pluck("id").all()
+            BrushHog(invoices).find("invoices").each().skip(2).pluck("id").all()
             # ['inv-3', 'inv-4']
             ```
         """
@@ -433,7 +428,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .slice(1, 3)
@@ -460,7 +455,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("accounts").each().pluck("id").all()
+            BrushHog(invoices).find("accounts").each().pluck("id").all()
             # ['acc-1', 'acc-2', 'acc-3']
             ```
         """
@@ -484,7 +479,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .take(2)
@@ -515,7 +510,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().omit("currency").first()
+            BrushHog(invoices).find("invoices").each().omit("currency").first()
             # {'id': 'inv-1', 'status': 'overdue', 'amount': 4500.0}
             ```
         """
@@ -534,7 +529,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .map(lambda inv: f"{inv['id']}:{inv['currency']}")
@@ -556,7 +551,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("accounts")
                 .each()
                 .flat_map(lambda acc: acc["invoices"])
@@ -579,7 +574,7 @@ class BrushHog:
         Example:
             ```python
             seen = []
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().pluck("id").tap(seen.append).all()
+            BrushHog(invoices).find("invoices").each().pluck("id").tap(seen.append).all()
             # seen == ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -597,7 +592,7 @@ class BrushHog:
         Example:
             ```python
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .sort_by("amount", reverse=True)
@@ -640,7 +635,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().pluck("id").all()
+            BrushHog(invoices).find("invoices").each().pluck("id").all()
             # ['inv-1', 'inv-2', 'inv-3', 'inv-4']
             ```
         """
@@ -651,7 +646,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().pluck("id").first()
+            BrushHog(invoices).find("invoices").each().pluck("id").first()
             # 'inv-1'
             ```
         """
@@ -662,7 +657,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().pluck("id").last()
+            BrushHog(invoices).find("invoices").each().pluck("id").last()
             # 'inv-4'
             ```
         """
@@ -676,7 +671,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().where(status="disputed").pluck("id").one()
+            BrushHog(invoices).find("invoices").each().where(status="disputed").pluck("id").one()
             # 'inv-4'
             ```
         """
@@ -696,7 +691,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().count()
+            BrushHog(invoices).find("invoices").each().count()
             # 4
             ```
         """
@@ -707,7 +702,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().where(currency="EUR").exists()
+            BrushHog(invoices).find("invoices").each().where(currency="EUR").exists()
             # True
             ```
         """
@@ -719,7 +714,7 @@ class BrushHog:
         Example:
             ```python
             grouped = (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .group_by("status")
@@ -744,7 +739,7 @@ class BrushHog:
         Example:
             ```python
             by_id = (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .index_by("id")
@@ -778,7 +773,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().sum("amount")
+            BrushHog(invoices).find("invoices").each().sum("amount")
             # 13999.0
             ```
         """
@@ -792,7 +787,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().avg("amount")
+            BrushHog(invoices).find("invoices").each().avg("amount")
             # 3499.75
             ```
         """
@@ -808,7 +803,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().min("amount")
+            BrushHog(invoices).find("invoices").each().min("amount")
             # 99.0
             ```
         """
@@ -827,7 +822,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().max("amount")
+            BrushHog(invoices).find("invoices").each().max("amount")
             # 8200.0
             ```
         """
@@ -846,7 +841,7 @@ class BrushHog:
 
         Example:
             ```python
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().stats("amount")
+            BrushHog(invoices).find("invoices").each().stats("amount")
             # {'count': 4, 'sum': 13999.0, 'avg': 3499.75, 'min': 99.0, 'max': 8200.0}
             ```
         """

@@ -11,7 +11,7 @@ class BrushHogError(Exception):
         from brush_hog import BrushHog, BrushHogError
 
         try:
-            BrushHog.from_file("examples/invoices.json").find("invoices").each().one()
+            BrushHog(invoices).find("invoices").each().one()
         except BrushHogError as exc:
             print(exc)
         ```
@@ -27,7 +27,7 @@ class NotFoundError(BrushHogError):
 
         try:
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .where(status="cancelled")
@@ -48,7 +48,7 @@ class MultipleResultsError(BrushHogError):
 
         try:
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .where(status="overdue")
@@ -69,7 +69,7 @@ class InvalidLookupError(BrushHogError):
 
         try:
             (
-                BrushHog.from_file("examples/invoices.json")
+                BrushHog(invoices)
                 .find("invoices")
                 .each()
                 .where(amount__between=(100,))

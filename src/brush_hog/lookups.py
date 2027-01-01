@@ -356,7 +356,7 @@ class BQ:
         from brush_hog import BQ, BrushHog
 
         (
-            BrushHog.from_file("examples/invoices.json")
+            BrushHog(invoices)
             .find("invoices")
             .each()
             .where((BQ(status="overdue") | BQ(status="disputed")) & ~BQ(currency="EUR"))
@@ -379,7 +379,7 @@ class BQ:
             ```python
             from brush_hog import BQ, BrushHog
 
-            inv = BrushHog.from_file("examples/invoices.json").find("invoices").each().first()
+            inv = BrushHog(invoices).find("invoices").each().first()
             (BQ(status="overdue") & BQ(amount__gte=1000)).matches(inv)
             # True
             ```
