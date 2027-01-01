@@ -689,11 +689,11 @@
 <hr />
 <h2 id="why-bushwhacker">✨ Why Bushwhacker?<a class="headerlink" href="#why-bushwhacker" title="Permanent link">&para;</a></h2>
 <ul>
-<li>🪶 <strong>Zero runtime dependencies:</strong> Pure Python 3.10+ standard library, ready for Django, Flask, FastAPI, or serverless functions.</li>
-<li>⚡ <strong>Lazy &amp; short-circuiting:</strong> Every chain step returns an immutable <code>Bushwhacker</code> backed by generators—<code>.first()</code>, <code>.exists()</code>, and <code>.take(n)</code> stop immediately on large payloads.</li>
-<li>🛡️ <strong>Dirty-data resilient:</strong> Missing keys, <code>None</code> values, mixed types, and cyclic references never crash queries or sorting.</li>
-<li>🔍 <strong>Django-friendly <code>BQ</code> expressions:</strong> Familiar <code>__</code> lookup syntax without clashing with Django's <code>Q</code>.</li>
-<li>🧬 <strong>Strictly typed:</strong> Ships PEP 561 <code>py.typed</code> annotations checked with <code>mypy --strict</code>.</li>
+<li>🪶 <strong>Zero dependencies</strong> — Pure Python 3.10+ standard library.</li>
+<li>⚡ <strong>Lazy &amp; short-circuiting</strong> — Immutable generator pipelines that stop early on <code>.first()</code>, <code>.exists()</code>, and <code>.take()</code>.</li>
+<li>🛡️ <strong>Dirty-data safe</strong> — Handles missing keys, <code>None</code>, mixed types, and cyclic data without crashing.</li>
+<li>🔍 <strong>Expressive filtering</strong> — Nested <code>__</code> lookups with composable <code>BQ</code> boolean expressions.</li>
+<li>🧬 <strong>Strictly typed</strong> — Full <code>py.typed</code> annotations verified with <code>mypy --strict</code>.</li>
 </ul>
 <h2 id="installation">📦 Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>add<span class="w"> </span>bushwhacker
@@ -718,8 +718,8 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">)</span>
 </code></pre></div>
 <div class="admonition tip">
-<p class="admonition-title">Safe alongside Django</p>
-<p><code>Bushwhacker</code> exports <code>BQ</code> instead of <code>Q</code> so you can import both <code>from django.db.models import Q</code> and <code>from bushwhacker import BQ, Bushwhacker</code> in the same file with zero naming conflicts.</p>
+<p class="admonition-title">Why <code>BQ</code>?</p>
+<p>Boolean expressions use <code>BQ</code> (Bushwhacker Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common <code>Q</code> imports.</p>
 </div>
 <h2 id="next-steps">🧭 Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>
