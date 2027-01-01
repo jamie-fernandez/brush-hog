@@ -9,7 +9,7 @@ from brush_hog.exceptions import (
 from brush_hog.lookups import BQ
 from brush_hog.query import BrushHog
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "BQ",
