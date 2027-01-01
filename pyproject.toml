@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "treebranch"
-version = "0.2.0"
+version = "1.0.0"
 description = "Zero-dependency fluent query library for large, nested Python dictionaries and JSON payloads."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 keywords = ["json", "dict", "query", "fluent", "jsonpath", "nested", "data"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -73,7 +73,7 @@ version_files = [
 ]
 update_changelog_on_bump = true
 changelog_incremental = true
-major_version_zero = true
+major_version_zero = false
 change_type_order = [
     "BREAKING CHANGE",
     "✨ Features",
