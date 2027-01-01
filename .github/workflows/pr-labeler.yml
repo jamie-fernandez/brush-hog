@@ -1,0 +1,88 @@
+name: PR Labeler
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  label:
+    name: Auto-label pull request
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+
+    steps:
+      - name: Apply labels from Conventional Commits and changed paths
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ["REPO"]
+          pr_number = os.environ["PR_NUMBER"]
+          pr_title = os.environ["PR_TITLE"]
+
+          commits_raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"repos/{repo}/pulls/{pr_number}/commits", "--jq", ".[].commit.message"],
+              text=True,
+          )
+          files_raw = subprocess.check_output(
+              ["gh", "api", "--paginate", f"repos/{repo}/pulls/{pr_number}/files", "--jq", ".[].filename"],
+              text=True,
+          )
+
+          messages = [pr_title, *[m for m in commits_raw.splitlines() if m.strip()]]
+          files = [f.strip() for f in files_raw.splitlines() if f.strip()]
+
+          type_map = {
+              "feat": "enhancement",
+              "fix": "bug",
+              "docs": "documentation",
+              "ci": "ci",
+              "refactor": "refactor",
+              "test": "tests",
+              "chore": "chore",
+          }
+
+          labels: set[str] = set()
+          cc_pattern = re.compile(r"^([a-z]+)(?:\([^)]+\))?(!)?:\s")
+          for msg in messages:
+              match = cc_pattern.match(msg.strip())
+              if match:
+                  cc_type, bang = match.group(1), match.group(2)
+                  if cc_type in type_map:
+                      labels.add(type_map[cc_type])
+                  if bang:
+                      labels.add("breaking-change")
+              if "BREAKING CHANGE:" in msg or "BREAKING-CHANGE:" in msg:
+                  labels.add("breaking-change")
+
+          for path in files:
+              if path.startswith(".github/workflows/"):
+                  labels.add("ci")
+              elif path.startswith("tests/"):
+                  labels.add("tests")
+              elif path == "SECURITY.md":
+                  labels.add("security")
+              elif path in {"README.md", "CONTRIBUTING.md", "AGENTS.md"} or path.startswith("docs/"):
+                  labels.add("documentation")
+
+          if labels:
+              cmd = ["gh", "pr", "edit", pr_number, "-R", repo]
+              for label in sorted(labels):
+                  cmd.extend(["--add-label", label])
+              subprocess.check_call(cmd)
+              print("Applied labels:", ", ".join(sorted(labels)))
+          else:
+              print("No matching labels to apply.")
+          PY

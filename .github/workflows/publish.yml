@@ -201,3 +201,4 @@ jobs:
           else
             gh api -X POST "repos/${REPO}/issues/${PR_NUMBER}/comments" -f body="$BODY"
           fi
+          gh pr edit "${PR_NUMBER}" -R "${REPO}" --add-label "release-candidate"
