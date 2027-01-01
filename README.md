@@ -132,7 +132,7 @@ pip install brush-hog
 | :--- | :--- |
 | **📥 Entry Points** | `BrushHog(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
 | **🌲 Deep Traversal** | `.at(*keys)`, `.find(key)`, `.find_where(...)`, `.walk()`, `.each()`, `.flatten()` |
-| **🔎 Filtering & `BQ`** | `.where()`, `.exclude()`, 25+ `__` operators (`gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt`, …), and `BQ` boolean logic |
+| **🔎 Filtering** | `.where()`, `.exclude()`, 25+ `__` operators (`gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt`, …), and `BQ` boolean logic |
 | **✂️ Reshaping** | `.pluck()`, `.select()`, `.omit()`, `.map()`, `.flat_map()`, `.unique()`, `.compact()`, `.sort_by()`, `.take()`, `.skip()`, `.slice()` |
 | **📊 Terminals** | `.all()`, `.first()`, `.last()`, `.one()`, `.count()`, `.exists()`, `.group_by()`, `.index_by()`, `.sum()`, `.avg()`, `.min()`, `.max()`, `.stats()` |
 
