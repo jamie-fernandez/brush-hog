@@ -1,0 +1,188 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-pr:
+    name: Open or update Release PR
+    if: >-
+      !contains(github.event.head_commit.message, 'chore(release): bump version') &&
+      !(startsWith(github.event.head_commit.message, 'Merge pull request') && contains(github.event.head_commit.message, 'release/next'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run Commitizen bump (files only)
+        id: bump
+        run: |
+          set +e
+          uv run cz bump --yes --changelog --files-only
+          STATUS=$?
+          set -e
+          if [ "$STATUS" -eq 21 ]; then
+            echo "No release-worthy commits since last tag."
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$STATUS" -ne 0 ]; then
+            exit "$STATUS"
+          fi
+          NEW_VERSION=$(uv run cz version --project)
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
+          echo "version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Push release branch and open or update Release PR
+        if: steps.bump.outputs.bumped == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_VERSION: ${{ steps.bump.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B release/next
+          git add pyproject.toml src/brush_hog/__init__.py CHANGELOG.md
+          git commit -m "chore(release): bump version to ${NEW_VERSION}"
+          git push --force origin release/next
+
+          PR_TITLE="chore(release): bump version to ${NEW_VERSION}"
+          PR_BODY=$(cat <<EOF
+          ## 🚀 Automated Release PR: \`v${NEW_VERSION}\`
+
+          Merging this PR into \`main\` will automatically:
+          1. Create and push tag \`v${NEW_VERSION}\`.
+          2. Publish the GitHub Release with notes from \`CHANGELOG.md\`.
+          3. Queue the **PyPI** publish workflow (waiting for your \`pypi\` environment approval).
+          4. Deploy versioned documentation (\`/stable/\`) to GitHub Pages.
+          EOF
+          )
+
+          EXISTING_PR=$(gh pr list -R "$REPO" --head release/next --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" -R "$REPO" --title "$PR_TITLE" --body "$PR_BODY"
+          else
+            gh pr create -R "$REPO" \
+              --base main \
+              --head release/next \
+              --title "$PR_TITLE" \
+              --body "$PR_BODY" \
+              --label "release"
+          fi
+
+  create-release:
+    name: Tag and publish GitHub Release
+    if: >-
+      github.event_name == 'push' &&
+      (
+        contains(github.event.head_commit.message, 'chore(release): bump version') ||
+        (startsWith(github.event.head_commit.message, 'Merge pull request') && contains(github.event.head_commit.message, 'release/next'))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      created: ${{ steps.release.outputs.created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Create git tag and GitHub Release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          VERSION=$(uv run cz version --project)
+          TAG="v${VERSION}"
+
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag ${TAG} already exists; skipping release creation."
+            echo "created=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          python3 - "$TAG" <<'PY' > release_notes.md
+          import re
+          import sys
+          from pathlib import Path
+
+          tag = sys.argv[1]
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          pattern = re.compile(
+              rf"^## {re.escape(tag)}\b.*?\n(.*?)(?=^## |\Z)",
+              re.MULTILINE | re.DOTALL,
+          )
+          match = pattern.search(text)
+          if match and match.group(1).strip():
+              print(match.group(1).strip())
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release ${TAG}"
+          git push origin "$TAG"
+
+          if [ -s release_notes.md ]; then
+            gh release create "$TAG" -R "$REPO" --title "$TAG" --notes-file release_notes.md
+          else
+            gh release create "$TAG" -R "$REPO" --title "$TAG" --generate-notes
+          fi
+
+          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "tag_name=${TAG}" >> "$GITHUB_OUTPUT"
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: create-release
+    if: needs.create-release.outputs.created == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/publish.yml
+
+  deploy-docs:
+    name: Deploy versioned release docs
+    needs: create-release
+    if: needs.create-release.outputs.created == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml
+    with:
+      tag_name: ${{ needs.create-release.outputs.tag_name }}

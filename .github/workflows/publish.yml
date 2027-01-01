@@ -6,6 +6,7 @@ on:
     types: [opened, synchronize, reopened]
   release:
     types: [published]
+  workflow_call:
   workflow_dispatch:
     inputs:
       repository:
@@ -23,7 +24,10 @@ permissions:
 jobs:
   build:
     name: Build sdist and wheel
-    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'release' ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -51,7 +55,10 @@ jobs:
 
   publish-pypi:
     name: Publish to PyPI
-    if: github.event_name == 'release' || github.event.inputs.repository == 'pypi'
+    if: >-
+      github.event_name == 'release' ||
+      github.event_name == 'workflow_call' ||
+      github.event.inputs.repository == 'pypi'
     needs: build
     runs-on: ubuntu-latest
     environment:

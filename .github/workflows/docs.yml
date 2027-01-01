@@ -7,6 +7,12 @@ on:
     branches: [main]
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      tag_name:
+        description: "Release tag (for example, v0.1.0)"
+        required: true
+        type: string
   workflow_dispatch:
 
 permissions:
@@ -66,7 +72,7 @@ jobs:
 
   deploy-release:
     name: Deploy versioned release docs
-    if: github.event_name == 'release'
+    if: github.event_name == 'release' || github.event_name == 'workflow_call'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -91,7 +97,7 @@ jobs:
 
       - name: Deploy release documentation with mike
         env:
-          TAG_NAME: ${{ github.event.release.tag_name }}
+          TAG_NAME: ${{ inputs.tag_name || github.event.release.tag_name }}
         run: |
           MINOR_VERSION=$(echo "${TAG_NAME#v}" | cut -d. -f1,2)
           uv run --group docs mike deploy --push --update-aliases "${MINOR_VERSION}" stable
