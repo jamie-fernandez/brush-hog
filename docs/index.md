@@ -33,6 +33,50 @@ pip install brush-hog
 
 ## 🚀 Quick Start
 
+Suppose you have a nested billing payload with regions, accounts, and invoices (see [`examples/invoices.json`](https://github.com/jamie-fernandez/brush-hog/blob/main/examples/invoices.json) and [`examples/quickstart.py`](https://github.com/jamie-fernandez/brush-hog/blob/main/examples/quickstart.py)):
+
+```python
+payload = {
+    "tenant": "acme-corp",
+    "regions": [
+        {
+            "name": "us-east",
+            "accounts": [
+                {
+                    "id": "acc-1",
+                    "tier": "enterprise",
+                    "invoices": [
+                        {"id": "inv-1", "status": "overdue", "amount": 4500.0, "currency": "USD"},
+                        {"id": "inv-2", "status": "paid", "amount": 1200.0, "currency": "USD"},
+                    ],
+                },
+                {
+                    "id": "acc-2",
+                    "tier": "starter",
+                    "invoices": [
+                        {"id": "inv-3", "status": "overdue", "amount": 99.0, "currency": "USD"},
+                    ],
+                },
+            ],
+        },
+        {
+            "name": "eu-central",
+            "accounts": [
+                {
+                    "id": "acc-3",
+                    "tier": "enterprise",
+                    "invoices": [
+                        {"id": "inv-4", "status": "disputed", "amount": 8200.0, "currency": "EUR"},
+                    ],
+                },
+            ],
+        },
+    ],
+}
+```
+
+Query all overdue or disputed invoices of at least `1000` across enterprise accounts, sorted highest first:
+
 ```python
 from brush_hog import BQ, BrushHog
 
@@ -49,6 +93,17 @@ flagged_invoices = (
     .all()
 )
 ```
+
+Result:
+
+```python
+[
+    {"id": "inv-4", "status": "disputed", "amount": 8200.0, "currency": "EUR"},
+    {"id": "inv-1", "status": "overdue", "amount": 4500.0, "currency": "USD"},
+]
+```
+
+You can also load directly from disk with `BrushHog.from_file("examples/invoices.json")`.
 
 !!! tip "Why `BQ`?"
     Boolean expressions use `BQ` (BrushHog Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.

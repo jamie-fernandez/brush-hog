@@ -91,7 +91,13 @@ flagged = (
     .select("id", "status", "amount", "currency")
     .all()
 )
+# [
+#     {"id": "inv-4", "status": "disputed", "amount": 8200.0, "currency": "EUR"},
+#     {"id": "inv-1", "status": "overdue", "amount": 4500.0, "currency": "USD"},
+# ]
 ```
+
+> See the full sample payload in [examples/invoices.json](examples/invoices.json) or run [examples/quickstart.py](examples/quickstart.py).
 
 ---
 
