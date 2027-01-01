@@ -13,11 +13,11 @@
 
 ## ✨ Why Bushwhacker?
 
-- 🪶 **Zero runtime dependencies:** Pure Python 3.10+ standard library, ready for Django, Flask, FastAPI, or serverless functions.
-- ⚡ **Lazy & short-circuiting:** Every chain step returns an immutable `Bushwhacker` backed by generators—`.first()`, `.exists()`, and `.take(n)` stop immediately on large payloads.
-- 🛡️ **Dirty-data resilient:** Missing keys, `None` values, mixed types, and cyclic references never crash queries or sorting.
-- 🔍 **Django-friendly `BQ` expressions:** Familiar `__` lookup syntax without clashing with Django's `Q`.
-- 🧬 **Strictly typed:** Ships PEP 561 `py.typed` annotations checked with `mypy --strict`.
+- 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
+- ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
+- 🛡️ **Dirty-data safe** — Handles missing keys, `None`, mixed types, and cyclic data without crashing.
+- 🔍 **Expressive filtering** — Nested `__` lookups with composable `BQ` boolean expressions.
+- 🧬 **Strictly typed** — Full `py.typed` annotations verified with `mypy --strict`.
 
 ## 📦 Installation
 
@@ -50,8 +50,8 @@ flagged_invoices = (
 )
 ```
 
-!!! tip "Safe alongside Django"
-    `Bushwhacker` exports `BQ` instead of `Q` so you can import both `from django.db.models import Q` and `from bushwhacker import BQ, Bushwhacker` in the same file with zero naming conflicts.
+!!! tip "Why `BQ`?"
+    Boolean expressions use `BQ` (Bushwhacker Query) so the symbol stays unmistakable anywhere in a file and avoids collisions with common `Q` imports.
 
 ## 🧭 Next Steps
 

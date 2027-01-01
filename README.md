@@ -97,11 +97,11 @@ flagged = (
 
 ## 🚀 Key Highlights
 
-- 🪶 **Zero runtime dependencies:** Pure Python 3.10+ standard library—drop it into Django, Flask, FastAPI, or AWS Lambda with zero bloat.
-- ⚡ **Lazy & short-circuiting:** Every chain step returns an immutable, reusable `Bushwhacker` backed by generators. `.first()`, `.exists()`, and `.take(n)` stop the moment they have enough items.
-- 🛡️ **Dirty-data resilient:** Missing keys, `None` values, mixed types (like `"unknown"` in a numeric field), and cyclic references never crash lookups or sorting.
-- 🔍 **Django-style `__` lookups & `BQ`:** Expressive filtering with `amount__gte=1000`, `name__icontains="acme"`, and composable `(BQ(...) | BQ(...)) & ~BQ(...)` expressions—named `BQ` so it never clashes with Django's `Q`.
-- 🧬 **Strictly typed (`py.typed`):** Ships full PEP 561 type annotations verified with `mypy --strict`.
+- 🪶 **Zero dependencies** — Pure Python 3.10+ standard library.
+- ⚡ **Lazy & short-circuiting** — Immutable generator pipelines that stop early on `.first()`, `.exists()`, and `.take()`.
+- 🛡️ **Dirty-data safe** — Handles missing keys, `None`, mixed types, and cyclic data without crashing.
+- 🔍 **Expressive filtering** — Nested `__` lookups with composable `BQ` boolean expressions.
+- 🧬 **Strictly typed** — Full `py.typed` annotations verified with `mypy --strict`.
 
 ---
 
