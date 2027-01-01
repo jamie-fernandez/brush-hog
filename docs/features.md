@@ -1,4 +1,6 @@
 ---
+title: Features — Why Choose TreeBranch Over JSONPath or Pandas
+description: Zero runtime dependencies, lazy short-circuiting pipelines, dirty-data safety, cycle-safe traversal, and mypy strict typing for nested Python JSON.
 hide:
   - navigation
 ---

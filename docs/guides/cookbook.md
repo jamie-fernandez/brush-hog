@@ -1,3 +1,8 @@
+---
+title: Python Nested JSON Cookbook — Alternatives to JSONPath & Pandas
+description: Copy-paste Python recipes to extract keys at arbitrary depth, flatten nested JSON without Pandas, sort dicts with None, and deduplicate unhashable dicts.
+---
+
 # 🍳 Cookbook
 
 Common nested-JSON problems people reach for recursive functions, JSONPath, or Pandas to solve—handled in a few lines of zero-dependency Python.

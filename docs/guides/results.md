@@ -1,3 +1,7 @@
+---
+description: Execute lazy TreeBranch queries and compute counts, groups, indexes, sums, averages, and summary stats on nested Python data.
+---
+
 # 📊 Results & Aggregations
 
 Terminal methods execute the lazy pipeline and return concrete Python values.

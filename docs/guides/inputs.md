@@ -1,3 +1,7 @@
+---
+description: Load Python dictionaries, JSON strings, JSON files, and iterables into TreeBranch using from_json, from_file, and from_iter.
+---
+
 # 📥 Inputs
 
 `TreeBranch` provides four entry points depending on how your data arrives.

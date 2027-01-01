@@ -1,4 +1,6 @@
 ---
+title: TreeBranch — Zero-Dependency Python Nested JSON & Dict Queries
+description: Query, filter, reshape, and aggregate messy, deeply nested Python dictionaries and JSON payloads with zero dependencies and strict typing.
 hide:
   - navigation
 ---

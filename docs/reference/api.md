@@ -1,4 +1,6 @@
 ---
+title: API Reference — TreeBranch, TQ, and Exceptions
+description: Complete Python API reference for TreeBranch, TQ boolean expressions, and custom exceptions with runnable JSON examples.
 hide:
   - navigation
 ---

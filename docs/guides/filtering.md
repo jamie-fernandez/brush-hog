@@ -1,3 +1,7 @@
+---
+description: Filter nested Python dictionaries with 25+ double-underscore lookup operators and composable TQ boolean expressions without KeyError or TypeError.
+---
+
 # 🔎 Filtering & Operators
 
 Filter streams with `.where(*predicates, **lookups)` to keep matching items and `.exclude(*predicates, **lookups)` to drop them.

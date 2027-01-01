@@ -1,3 +1,7 @@
+---
+description: Pluck nested fields, rename projected dicts, deduplicate unhashable dicts, and sort dirty JSON with None values safely in Python.
+---
+
 # ✂️ Reshaping
 
 Extract, rename, deduplicate, sort, and slice streams cleanly without writing manual list comprehensions.

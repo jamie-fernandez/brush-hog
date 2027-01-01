@@ -1,3 +1,7 @@
+---
+description: Navigate nested Python dicts and JSON trees safely at any depth with at, find, find_where, walk, each, and flatten.
+---
+
 # 🌲 Traversal
 
 Navigate fixed paths, search arbitrarily nested trees, and iterate safely over ragged JSON structures.

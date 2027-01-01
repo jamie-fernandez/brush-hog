@@ -1,3 +1,7 @@
+---
+description: Step-by-step Python guides for loading, traversing, filtering, reshaping, and aggregating nested dictionaries and JSON with TreeBranch.
+---
+
 # 📘 Guides
 
 Practical, runnable guides for every part of `TreeBranch`—from loading data to solving real-world nested JSON problems.
