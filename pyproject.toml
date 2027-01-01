@@ -9,16 +9,34 @@ description = "Zero-dependency fluent query library for large, nested Python dic
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-keywords = ["json", "dict", "query", "fluent", "jsonpath", "nested", "data"]
+keywords = [
+    "json",
+    "dict",
+    "dictionary",
+    "query",
+    "fluent",
+    "jsonpath",
+    "jmespath",
+    "nested",
+    "flatten",
+    "filter",
+    "traversal",
+    "pipeline",
+    "zero-dependency",
+    "data",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
     "Typing :: Typed",
 ]
 dependencies = []
@@ -28,6 +46,7 @@ Homepage = "https://github.com/jamie-fernandez/treebranch"
 Documentation = "https://jamie-fernandez.github.io/treebranch/"
 Repository = "https://github.com/jamie-fernandez/treebranch"
 Issues = "https://github.com/jamie-fernandez/treebranch/issues"
+Changelog = "https://jamie-fernandez.github.io/treebranch/changelog/"
 
 [dependency-groups]
 dev = [
