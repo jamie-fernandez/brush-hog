@@ -177,6 +177,8 @@ jobs:
       id-token: write
       pull-requests: write
     uses: ./.github/workflows/publish.yml
+    with:
+      publish_pypi: true
 
   deploy-docs:
     name: Deploy release docs

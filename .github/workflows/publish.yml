@@ -7,6 +7,12 @@ on:
   release:
     types: [published]
   workflow_call:
+    inputs:
+      publish_pypi:
+        description: "Build and publish to production PyPI"
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       repository:
@@ -27,7 +33,7 @@ jobs:
     if: >-
       github.event_name == 'release' ||
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'workflow_call'
+      inputs.publish_pypi == true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -57,7 +63,7 @@ jobs:
     name: Publish to PyPI
     if: >-
       github.event_name == 'release' ||
-      github.event_name == 'workflow_call' ||
+      inputs.publish_pypi == true ||
       github.event.inputs.repository == 'pypi'
     needs: build
     runs-on: ubuntu-latest
