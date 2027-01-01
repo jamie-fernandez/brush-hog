@@ -130,11 +130,12 @@ pip install brush-hog
 
 | Area | Highlights |
 | :--- | :--- |
-| **📥 Inputs** | `BrushHog(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
-| **🌲 Traversal** | `.at(*keys)`, `.find(key)`, `.find_where(...)`, `.walk()`, `.each()`, `.flatten()` |
-| **🔎 Filtering** | `.where()`, `.exclude()`, 25+ `__` operators (`gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt`, …), and `BQ` boolean logic |
-| **✂️ Reshaping** | `.pluck()`, `.select()`, `.omit()`, `.map()`, `.flat_map()`, `.unique()`, `.compact()`, `.sort_by()`, `.take()`, `.skip()`, `.slice()` |
-| **📊 Terminals** | `.all()`, `.first()`, `.last()`, `.one()`, `.count()`, `.exists()`, `.group_by()`, `.index_by()`, `.sum()`, `.avg()`, `.min()`, `.max()`, `.stats()` |
+| **Inputs** | `BrushHog(data)`, `.from_json(raw)`, `.from_file(path)`, `.from_iter(items)` |
+| **Traversal** | `.at(*keys)`, `.find(key)`, `.find_where(...)`, `.walk()`, `.each()`, `.flatten()` |
+| **Filtering** | `.where()`, `.exclude()`, and composable `BQ` boolean expressions (`&`, `\|`, `~`) |
+| **Operators** | 25+ `__` lookups including `gte`, `between`, `icontains`, `regex`, `exists`, `isnull`, `has_all`, `len_gt` |
+| **Reshaping** | `.pluck()`, `.select()`, `.omit()`, `.map()`, `.flat_map()`, `.unique()`, `.compact()`, `.sort_by()`, `.take()`, `.skip()`, `.slice()` |
+| **Terminals** | `.all()`, `.first()`, `.last()`, `.one()`, `.count()`, `.exists()`, `.group_by()`, `.index_by()`, `.sum()`, `.avg()`, `.min()`, `.max()`, `.stats()` |
 
 👉 **Explore the full guides and API reference in the [Documentation](https://jamie-fernandez.github.io/brush-hog/).**
 
