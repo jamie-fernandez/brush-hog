@@ -52,6 +52,7 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.superfences
   - pymdownx.inlinehilite
+  - pymdownx.snippets
   - toc:
       permalink: true
 
@@ -61,3 +62,4 @@ nav:
       - Queries & Pipelines: guide/queries.md
       - Lookups & BQ Expressions: guide/lookups.md
   - API Reference: reference/api.md
+  - Changelog: changelog.md

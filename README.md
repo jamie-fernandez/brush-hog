@@ -21,6 +21,8 @@
   ·
   <a href="https://jamie-fernandez.github.io/brush-hog/dev/reference/api/"><strong>📚 API Reference</strong></a>
   ·
+  <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/CHANGELOG.md"><strong>📜 Changelog</strong></a>
+  ·
   <a href="https://github.com/jamie-fernandez/brush-hog/issues"><strong>🐛 Report a Bug</strong></a>
   ·
   <a href="https://github.com/jamie-fernandez/brush-hog/blob/main/CONTRIBUTING.md"><strong>🤝 Contributing</strong></a>
